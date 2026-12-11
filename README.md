@@ -12,15 +12,31 @@ Built for the **Claude Student Builds** showcase.
 
 ## Screenshots
 
-A day with LIVED: choose a book, live one idea, report back, and Lumi adapts tomorrow.
+From first launch to your journal: Lumi gets to know you, builds a 14-day path, and turns each day into one idea and one small action.
 
-| Choose | Morning | Do | Check in |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/01-books.png" width="180"> | <img src="docs/screenshots/02-today.png" width="180"> | <img src="docs/screenshots/03-lesson-action.png" width="180"> | <img src="docs/screenshots/04-evening-checkin.png" width="180"> |
+**1 · Getting started**
 
-| Report | Adapt | Progress | Lumi |
+| Welcome | Your name | Why this book | A real moment |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/05-evening-report.png" width="180"> | <img src="docs/screenshots/06-coach-note.png" width="180"> | <img src="docs/screenshots/07-progress.png" width="180"> | <img src="docs/screenshots/08-me.png" width="180"> |
+| <img src="docs/screens/01-welcome.png" width="180"> | <img src="docs/screens/02-name.png" width="180"> | <img src="docs/screens/03-why-this-book.png" width="180"> | <img src="docs/screens/04-a-moment.png" width="180"> |
+
+**2 · Lumi gets to know you**
+
+| Hardest part | Real progress | Field notes | Your 14 days |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screens/05-hardest-part.png" width="180"> | <img src="docs/screens/06-real-progress.png" width="180"> | <img src="docs/screens/07-field-notes.png" width="180"> | <img src="docs/screens/08-your-path.png" width="180"> |
+
+**3 · A day with LIVED**
+
+| Reminders | Today | Reflect | One action |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screens/09-reminders.png" width="180"> | <img src="docs/screens/10-today.png" width="180"> | <img src="docs/screens/11-reflect.png" width="180"> | <img src="docs/screens/12-one-action.png" width="180"> |
+
+**4 · Seeing your progress**
+
+| Path | Graphs | Journal | You & Lumi |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screens/13-learning-path.png" width="180"> | <img src="docs/screens/14-graphs.png" width="180"> | <img src="docs/screens/15-journal.png" width="180"> | <img src="docs/screens/16-me.png" width="180"> |
 
 ## Launch books
 
