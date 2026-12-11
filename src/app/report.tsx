@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { coach } from '@/coach';
 import { Button, Caption, Choice, Heading, Label, LinkText, Row, Screen, Small, Title, TopBar, Writing } from '@/components/ui';
 import { actionFor, useApp, type Status } from '@/state/store';
+import { useTimeSpent } from '@/state/useTimeSpent';
 import { spacing } from '@/theme';
 
 const CHOICES: Status[] = ['Done', 'Partly', 'Skipped'];
@@ -12,6 +13,7 @@ const EXTRAS = ['What helped?', 'What got in the way?', 'What surprised you?'];
 
 export default function Report() {
   const { book, current, records, updateDay } = useApp();
+  useTimeSpent(current);
   const params = useLocalSearchParams<{ status?: Status }>();
   const [status, setStatus] = useState<Status | undefined>(params.status);
   const [open, setOpen] = useState<string[]>([]);

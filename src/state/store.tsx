@@ -20,6 +20,8 @@ export type DayRecord = {
   reportedAt?: string;
   reportExtras?: Record<string, string>;
   note?: CoachOutput<'adapt'>;
+  notes?: { date: string; at: string; text: string; applied: boolean }[]; // extra journal notes
+  seconds?: number; // time spent in the lesson and report
 };
 export type Records = Record<number, DayRecord>;
 
@@ -115,6 +117,14 @@ function useStore() {
       return { ...s, days: { ...s.days, [s.bookId]: { ...days, [day]: { ...days[day], ...change } } } };
     });
 
+  const addTime = (day: number, seconds: number) =>
+    setSaved((s) => {
+      if (!s.bookId || seconds < 1) return s;
+      const days = s.days[s.bookId] ?? {};
+      const record = { ...days[day], seconds: (days[day]?.seconds ?? 0) + seconds };
+      return { ...s, days: { ...s.days, [s.bookId]: { ...days, [day]: record } } };
+    });
+
   return {
     loaded,
     saved,
@@ -126,6 +136,7 @@ function useStore() {
     isEvening: now().getHours() >= 17,
     chooseBook: (bookId: string) => setSaved((s) => ({ ...s, bookId })),
     updateDay,
+    addTime,
     jumpToTomorrow: () => {
       const testDayOffset = (saved.testDayOffset ?? 0) + 1;
       setDayOffset(testDayOffset);

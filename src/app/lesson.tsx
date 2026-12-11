@@ -6,6 +6,7 @@ import { Lumi } from '@/components/Lumi';
 import { Body, Button, Caption, Label, Row, Screen, Small, Tag, Title, TopBar, Writing } from '@/components/ui';
 import { clock, today } from '@/lib/date';
 import { actionFor, useApp } from '@/state/store';
+import { useTimeSpent } from '@/state/useTimeSpent';
 import { useTheme } from '@/state/useTheme';
 import { spacing, typography } from '@/theme';
 
@@ -14,6 +15,7 @@ const MINUTES = ['1 min', '2 min', '1 min'];
 
 export default function Lesson() {
   const { book, current, records, missedYesterday, updateDay } = useApp();
+  useTimeSpent(current);
   const theme = useTheme();
   const [step, setStep] = useState(0);
   const [showOptional, setShowOptional] = useState(false);
