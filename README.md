@@ -44,13 +44,21 @@ This is an **early working build**, under active development.
 - Lumi's Coach's Note, which adjusts tomorrow's action based on what you report
 - Streak with a weekly freeze, and Lumi's moods (never guilt-tripping)
 - Progress graphs: things done over days, completion rate, 7-day rolling average, time vs budget
+- Journal inside Progress
+- Discovery interview and Reader Profile
+- SOS button on Today
 - Answers saved on the phone as you type
 - Theme and Lumi artwork from the design system
 
 **In progress**
-- Journal, discovery interview and Reader Profile, SOS button, weekly review
+- Weekly review
 - Local reminders (max 3 a day)
-- AI coach behind a swappable `coach.generate()` interface, with no API keys stored in the app
+- Dark theme for The Psychology of Money
+
+**What won't be included (for now)**
+- **Real AI coach:** this needs a server and an API key. Until then, the coach uses simple built-in rules behind a swappable `coach.generate()` interface, and no API keys are stored in the app.
+- **Accounts or a server:** no cloud sync or accountability partner. Everything stays on your phone.
+- **Later additions:** PDF or photo import, more books and longer programmes.
 
 ## Run it
 

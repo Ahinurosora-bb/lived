@@ -7,7 +7,7 @@ import { useApp } from '@/state/store';
 import { spacing } from '@/theme';
 
 export default function MeScreen() {
-  const { book, current, streak, reader, name, jumpToTomorrow } = useApp();
+  const { book, current, streak, reader, name, reminders, jumpToTomorrow } = useApp();
   return (
     <Screen>
       <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.lg }}>
@@ -26,6 +26,10 @@ export default function MeScreen() {
           <LinkText title={reader.profile ? 'Read or correct it' : 'Start the interview'} onPress={() => router.push(reader.profile ? '/profile' : '/interview')} />
         </>
       )}
+      <Rule />
+      <Label>Reminders</Label>
+      <Small>{reminders.on ? 'On. Lumi sends at most three a day.' : 'Off. Lumi can send a quiet word, at most three a day.'}</Small>
+      <LinkText title={reminders.on ? 'Change the times' : 'Set up reminders'} onPress={() => router.push('/reminders')} />
       <Rule />
       <Label>Days in a row</Label>
       <Body>{String(streak.count)}</Body>

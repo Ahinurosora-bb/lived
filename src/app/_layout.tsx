@@ -16,7 +16,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { StoreProvider } from '@/state/store';
-import { colors } from '@/theme';
+import { useReminders } from '@/state/useReminders';
+import { useTheme } from '@/state/useTheme';
 
 // Keep the splash screen up until the fonts are ready.
 SplashScreen.preventAutoHideAsync();
@@ -42,10 +43,19 @@ export default function RootLayout() {
 
   return (
     <StoreProvider>
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface } }}
-      />
+      <App />
     </StoreProvider>
+  );
+}
+
+// Inside the store, so it can follow the book being read.
+function App() {
+  const theme = useTheme();
+  useReminders();
+  return (
+    <>
+      <StatusBar style={theme.dark ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.surface } }} />
+    </>
   );
 }

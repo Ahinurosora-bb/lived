@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import type { CoachOutput, PlannedAction, Profile, Status, WeeklyReview } from '@/coach/types';
 import { books, type Book } from '@/content';
 import { addDays, now, setDayOffset, today } from '@/lib/date';
+import { changeReminders, defaultReminders, type ReminderSettings } from '@/lib/reminders';
 import { getStreak } from '@/lib/streak';
 
 export type { Status };
@@ -42,6 +43,7 @@ type Saved = {
   name?: string;
   readers?: Record<string, Reader>;
   reviews?: Record<string, Record<number, WeeklyReview>>; // by book, then week
+  reminders?: ReminderSettings;
   pauses?: Pause[];
   testDayOffset?: number; // testing only, see the Me tab
 };
@@ -174,6 +176,9 @@ function useStore() {
     reviews: (book && saved.reviews?.[book.id]) || {},
     saveReview: (week: number, review: WeeklyReview) =>
       setSaved((s) => (s.bookId ? { ...s, reviews: { ...s.reviews, [s.bookId]: { ...s.reviews?.[s.bookId], [week]: review } } } : s)),
+    reminders: saved.reminders ?? defaultReminders,
+    setReminders: (change: Partial<ReminderSettings>) =>
+      setSaved((s) => ({ ...s, reminders: changeReminders(s.reminders ?? defaultReminders, change, new Date()) })),
     addPause: (pause: Pause) => setSaved((s) => ({ ...s, pauses: [...(s.pauses ?? []), pause] })),
     jumpToTomorrow: () => {
       const testDayOffset = (saved.testDayOffset ?? 0) + 1;
