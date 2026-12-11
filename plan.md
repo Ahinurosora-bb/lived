@@ -364,6 +364,8 @@ Lumi is an original book fairy with translucent wings, short brown hair and an o
 States: **Happy**, **Waiting**, **Curious**, **Thoughtful**, **Gently concerned**, **Celebrating**.
 She is never sad, angry, disappointed or judgemental. Size is small (a 32–48 px avatar, up to 96 px on Welcome); she supports the content, never dominates it.
 
+- **Me page:** Lumi is the reader's profile photo (128 px), dressed for the current book.
+
 ### 7.7 Motion
 Calm and purposeful: gentle screen transitions, the takeaway highlight drawing in, writing areas expanding, the timeline filling, small mascot expression changes, a restrained completion "stamp". No confetti, bouncing or constant motion.
 
@@ -429,7 +431,7 @@ The main graph on Progress: **"Things done over days"** — a 14-day chart of ac
 
 ---
 
-## 11. Technical direction (planning only, not implemented yet)
+## 11. Technical direction (the app is built; the real AI server is not)
 
 - Expo (React Native) + TypeScript + Expo Router.
 - Local-first storage on the device; Supabase later for accounts and sync.

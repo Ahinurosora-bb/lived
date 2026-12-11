@@ -1,68 +1,34 @@
 # LIVED
 
-**Don't just read it. Live it.**
+A mobile app that turns self-help books into 14-day personal learning programmes.
 
-LIVED turns self-help books into personalised 14-day programmes. Instead of finishing a book and forgetting it, you practise one idea a day:
+> Some books change the way you think. Let's change the way you live.
 
-- **Morning (≤5 min):** Learn one idea → Reflect on your own life → Do one small action (≤10 min)
-- **Evening (≤3 min):** Report what actually happened: Done, Partly or Skipped
-- **Lumi**, an original book-fairy mascot, keeps you company and gives a streak with gentle reminders. She is never guilt-tripping.
+Each day takes about 5 to 8 minutes:
 
-Built for the **Claude Student Builds** showcase.
+1. **Learn** one idea from the book.
+2. **Reflect** on one question, in your own words.
+3. **Do** one small action in real life.
+4. **Report** in the evening: Done, Partly or Skipped.
 
-## Screenshots
+Lumi, a small book fairy, then writes a Coach's Note and fits tomorrow's action to what really happened. The learning goal never changes, only the exercise does.
 
-A day with LIVED: choose a book, live one idea, report back, and Lumi adapts tomorrow.
+## What's inside
 
-| Choose | Morning | Do | Check in |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/01-books.png" width="180"> | <img src="docs/screenshots/02-today.png" width="180"> | <img src="docs/screenshots/03-lesson-action.png" width="180"> | <img src="docs/screenshots/04-evening-checkin.png" width="180"> |
-
-| Report | Adapt | Progress | Lumi |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/05-evening-report.png" width="180"> | <img src="docs/screenshots/06-coach-note.png" width="180"> | <img src="docs/screenshots/07-progress.png" width="180"> | <img src="docs/screenshots/08-me.png" width="180"> |
-
-## Launch books
-
-| Book | Programme |
-|---|---|
-| *Atomic Habits*, James Clear | 14 days |
-| *The Psychology of Money*, Morgan Housel | 14 days (educational only, not investment advice) |
-| *The Subtle Art of Not Giving a F\*ck*, Mark Manson | 14 days |
-| *How to Break Up with Your Phone*, Catherine Price | 14 days |
-
-All 56 lessons are written in original wording. Each one cites the chapter or section of the book it draws on. No book text and no book files are included in this repo.
-
-## Status
-
-This is an **early working build**, under active development.
-
-**Working now**
-- 4 tabs: Today, Books, Progress, Me
-- Lesson flow with Learn, Reflect and Do steps for all 56 lessons
-- Evening report (Done / Partly / Skipped)
-- Lumi's Coach's Note, which adjusts tomorrow's action based on what you report
-- Streak with a weekly freeze, and Lumi's moods (never guilt-tripping)
-- Progress graphs: things done over days, completion rate, 7-day rolling average, time vs budget
-- Journal inside Progress
-- Discovery interview and Reader Profile
-- SOS button on Today
-- Answers saved on the phone as you type
-- Theme and Lumi artwork from the design system
-
-**In progress**
-- Weekly review
-- Local reminders (max 3 a day)
-- Dark theme for The Psychology of Money
-
-**What won't be included (for now)**
-- **Real AI coach:** this needs a server and an API key. Until then, the coach uses simple built-in rules behind a swappable `coach.generate()` interface, and no API keys are stored in the app.
-- **Accounts or a server:** no cloud sync or accountability partner. Everything stays on your phone.
-- **Later additions:** PDF or photo import, more books and longer programmes.
+- **Four programmes**: *Atomic Habits*, *How to Break Up with Your Phone*, *The Psychology of Money* (dark theme) and *The Subtle Art of Not Giving a F\*ck*
+- **Discovery interview** and a Reader Profile you can correct
+- **Coach's Note** after every report, and a lasting tip after Day 3
+- **Streak** with one automatic freeze a week
+- **Progress**: learning path, "Things done over days", 7-day average, rates and time against the 8-minute budget
+- **Journal** with search and filters, a weekly diary and Lumi's weekly letter
+- **SOS**: three quick questions for a difficult moment, different for each book
+- **Reminders**: local notifications, at most 3 a day, never during quiet hours
+- **Short on time** mode, milestone stamps and a final page for each finished book
+- **Add your own book** from pasted notes
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) (LTS) and the **Expo Go** app on your phone.
+You need [Node.js](https://nodejs.org) (a current LTS version) and the **Expo Go** app on your phone.
 
 ```bash
 git clone https://github.com/Ahinurosora-bb/lived.git
@@ -71,24 +37,59 @@ npm install
 npx expo start
 ```
 
-Scan the QR code with your phone (Camera app on iPhone, Expo Go on Android). Your phone and computer must be on the same Wi-Fi. If they can't connect, use `npx expo start --tunnel`.
+Keep the phone and computer on the same Wi-Fi. Then scan the QR code with the iPhone Camera app, or from inside Expo Go on Android.
 
-## Tech
+- **"You need to be signed in"**: run `npx expo login`, and sign in to the same account in Expo Go.
+- **The phone can't connect**: try `npx expo start --tunnel`.
+- **Something looks out of date**: run `npx expo start --clear`.
 
-Expo (React Native), TypeScript, Expo Router, and local-first storage.
+To test several days quickly, open **Me → Testing only → Jump to tomorrow**. It only appears while developing.
 
-## Project files
+## Check the code
 
-| File | What it is |
+```bash
+npx tsc --noEmit   # types
+npm test           # streak, progress, reminders, coach and own-book rules
+```
+
+## How it's built
+
+Expo, React Native, TypeScript and Expo Router. Everything is saved on the phone; there are no accounts.
+
+| Folder | What it holds |
 |---|---|
-| `plan.md` | Product blueprint: screens, learning design and success measures |
-| `DESIGN.md` | Design system exported from Google Stitch |
-| `CLAUDE.md` | Build rules and milestones for Claude Code |
-| `content/` | The four 14-day programmes (JSON) |
-| `design/stitch/` | Stitch screen designs and mockups |
+| `src/app/` | Screens |
+| `src/components/` | Shared pieces of the interface |
+| `src/lib/` | Plain rules: streak, statistics, reminders, dates |
+| `src/state/` | Saved data and the current theme |
+| `src/coach/` | The coach |
+| `src/theme/` | Colours, fonts and spacing from `DESIGN.md` |
+| `content/` | The four programmes, in original wording |
+| `design/stitch/` | Design references |
 
-## How it was made
+`plan.md` is the product spec and `DESIGN.md` is the visual system.
 
-- **Planning:** ChatGPT and Claude
-- **UI design:** Google Stitch
-- **Building:** Claude Code
+## The coach
+
+Every screen asks for coaching through one function: `coach.generate(task, input)`.
+
+Today a **fake coach** answers. It uses simple word rules on the phone, with no internet and no AI. To use a real one later:
+
+1. Make a small server function (for example a Supabase Edge Function) that keeps the API key secret.
+2. It receives `POST { "task": "...", "input": { ... } }` and returns the JSON described in `src/coach/types.ts`. The tasks are `adapt`, `followUp`, `profile` and `weeklyReview`.
+3. Create a file called `.env` containing `EXPO_PUBLIC_COACH_URL=https://your-server`, and restart Expo.
+
+Every answer is checked. If the server is slow, offline or wrong, the plan's own content is used.
+
+**Never put an API key in this app or in an `EXPO_PUBLIC_` variable.** Anyone can read those. The server should also limit who can call it, so nobody else can use up your key.
+
+## Not built yet
+
+- A real AI coach (needs a server and a key)
+- PDF and photo import for your own book
+- Accounts, cloud sync and an accountability partner
+- 28 and 42-day programmes
+
+## Notes
+
+The lessons are written in original wording and are not a replacement for the books. LIVED is not affiliated with their authors or publishers. Money lessons are educational, not financial advice. LIVED is not a medical or crisis service.

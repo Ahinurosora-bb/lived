@@ -223,7 +223,7 @@ Every active book shifts the surface polarity, accent tokens, and companion colo
 ## Lumi Mascot System (Original Book Fairy)
 
 Lumi is a stylized 2D editorial fairy companion with translucent wings, expressive proportions, and book-matched outfits (see `design/stitch/lived_mascot_exploration/screen.jpeg` for the 4-pose reference sheet):
-- **Placement**: `32px–48px` circular avatar (`rounded-full object-cover object-top border border-ink`) in `Today`, `LessonLearn`, `CoachNote`, `Journal`, `WeeklyDiary`, `MoneyToday`, and `SOS`.
+- **Placement**: `32px–48px` circular avatar (`rounded-full object-cover object-top border border-ink`) in `Today`, `LessonLearn`, `CoachNote`, `Journal`, `WeeklyDiary`, `MoneyToday`, and `SOS`. The `Me` page shows her as a `128px` profile photo, in the outfit of the book being read. A small badge shows her mood.
 - **Welcome (`S01`)**: use Lumi (up to `96px`) in place of the ink drop shown in the Stitch export.
 - **Originality**: Lumi is LIVED's own character. Never copy the characters, outfits or look of an existing brand.
 - **Rule**: Never render Lumi as a generic blob or floating chat bubble; keep her grounded inside header badges, margin notes, or reflection cards.
