@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { Lumi } from '@/components/Lumi';
 import { Body, Button, Caption, Label, Row, Screen, Small, Tag, Title, TopBar, Writing } from '@/components/ui';
-import { clock, today } from '@/lib/date';
+import { clock, now, today } from '@/lib/date';
 import { actionFor, useApp } from '@/state/store';
 import { useTimeSpent } from '@/state/useTimeSpent';
 import { useTheme } from '@/state/useTheme';
@@ -87,7 +87,7 @@ export default function Lesson() {
             label={day.question}
             value={reflection}
             saved={record.reflectedAt && `Saved · ${clock(record.reflectedAt)}`}
-            onChange={(reflection) => updateDay(current, { reflection, reflectedAt: new Date().toISOString() })}
+            onChange={(reflection) => updateDay(current, { reflection, reflectedAt: now().toISOString() })}
           />
           <Pressable
             accessibilityRole="button"

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { coach } from '@/coach';
 import { Button, Caption, Choice, Heading, Label, LinkText, Row, Screen, Small, Title, TopBar, Writing } from '@/components/ui';
+import { now } from '@/lib/date';
 import { actionFor, useApp, type Status } from '@/state/store';
 import { useTimeSpent } from '@/state/useTimeSpent';
 import { spacing } from '@/theme';
@@ -29,7 +30,7 @@ export default function Report() {
     if (!status) return;
     setSending(true);
     // The report is saved first, so nothing is lost if the coach can't answer.
-    const reported = { status, reportedAt: new Date().toISOString() };
+    const reported = { status, reportedAt: now().toISOString() };
     updateDay(current, reported);
     try {
       const note = await coach.generate('adapt', {

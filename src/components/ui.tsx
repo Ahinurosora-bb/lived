@@ -8,24 +8,27 @@ import { fonts, radius, spacing, typography } from '@/theme';
 
 // Small building blocks shared by every screen. They follow the current book's theme.
 
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+export function Screen({ children, footer, background }: { children: ReactNode; footer?: ReactNode; background?: ReactNode }) {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.surface }}
-      automaticallyAdjustKeyboardInsets
-      keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{
-        flexGrow: 1,
-        padding: spacing.pageMargin,
-        paddingTop: insets.top + spacing.lg,
-        paddingBottom: insets.bottom + spacing.section,
-        gap: spacing.md,
-      }}>
-      {children}
-      {footer ? <View style={{ marginTop: 'auto', paddingTop: spacing.lg, gap: spacing.sm }}>{footer}</View> : null}
-    </ScrollView>
+    <View style={{ flex: 1, backgroundColor: theme.surface }}>
+      {background}
+      <ScrollView
+        style={{ flex: 1 }}
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{
+          flexGrow: 1,
+          padding: spacing.pageMargin,
+          paddingTop: insets.top + spacing.lg,
+          paddingBottom: insets.bottom + spacing.section,
+          gap: spacing.md,
+        }}>
+        {children}
+        {footer ? <View style={{ marginTop: 'auto', paddingTop: spacing.lg, gap: spacing.sm }}>{footer}</View> : null}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -81,7 +84,11 @@ export function Rule() {
 }
 
 export function Row({ children, style, ...rest }: { children: ReactNode; style?: object; accessibilityLabel?: string }) {
-  return <View {...rest} style={[{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }, style]}>{children}</View>;
+  return (
+    <View {...rest} style={[{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }, style]}>
+      {children}
+    </View>
+  );
 }
 
 export function Tag({ children }: { children: ReactNode }) {
@@ -118,13 +125,8 @@ export function Button({ title, onPress, disabled }: { title: string; onPress: (
 export function LinkText({ title, onPress, center }: { title: string; onPress: () => void; center?: boolean }) {
   const theme = useTheme();
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={{ minHeight: 44, justifyContent: 'center', alignSelf: center ? 'center' : 'flex-start' }}>
-      <Text style={[typography.bodyMd, { color: theme.text, textDecorationLine: 'underline', textDecorationColor: theme.outline }]}>
-        {title}
-      </Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={{ minHeight: 44, justifyContent: 'center', alignSelf: center ? 'center' : 'flex-start' }}>
+      <Text style={[typography.bodyMd, { color: theme.text, textDecorationLine: 'underline', textDecorationColor: theme.outline }]}>{title}</Text>
     </Pressable>
   );
 }
@@ -175,7 +177,19 @@ export function TopBar({ title, onBack = goBack, backLabel = 'Close', right }: {
 const LINE = 32;
 
 // Lined paper for writing on. The parent saves every change.
-export function Writing({ value, onChange, label, lines = 6, saved }: { value: string; onChange: (text: string) => void; label: string; lines?: number; saved?: string }) {
+export function Writing({
+  value,
+  onChange,
+  label,
+  lines = 6,
+  saved,
+}: {
+  value: string;
+  onChange: (text: string) => void;
+  label: string;
+  lines?: number;
+  saved?: string;
+}) {
   const theme = useTheme();
   return (
     <View style={{ borderWidth: 1, borderColor: theme.rule, borderRadius: radius.default, backgroundColor: theme.raised, padding: spacing.md }}>

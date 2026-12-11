@@ -117,6 +117,12 @@ function useStore() {
       return { ...s, days: { ...s.days, [s.bookId]: { ...days, [day]: { ...days[day], ...change } } } };
     });
 
+  // Real-life observations, added from the Journal.
+  const addNote = (day: number, text: string, applied: boolean) =>
+    updateDay(day, {
+      notes: [...(records[day]?.notes ?? []), { date: today(), at: now().toISOString(), text, applied }],
+    });
+
   const addTime = (day: number, seconds: number) =>
     setSaved((s) => {
       if (!s.bookId || seconds < 1) return s;
@@ -137,6 +143,7 @@ function useStore() {
     chooseBook: (bookId: string) => setSaved((s) => ({ ...s, bookId })),
     updateDay,
     addTime,
+    addNote,
     jumpToTomorrow: () => {
       const testDayOffset = (saved.testDayOffset ?? 0) + 1;
       setDayOffset(testDayOffset);

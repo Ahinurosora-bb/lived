@@ -1,17 +1,21 @@
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { StatusBar, ThingsDoneChart, TimeChart } from '@/components/Charts';
 import { PathList } from '@/components/PathList';
 import { Body, Caption, Choice, Heading, Label, Row, Rule, Screen, Title } from '@/components/ui';
 import { today } from '@/lib/date';
+import { getEntries } from '@/lib/journal';
 import { getProgress, getStamps, STAMPS } from '@/lib/progress';
 import { useApp } from '@/state/store';
 import { useTheme } from '@/state/useTheme';
 import { spacing } from '@/theme';
 
 export default function ProgressScreen() {
-  const { book, records, current } = useApp();
+  const { book, records, current, saved } = useApp();
+  const theme = useTheme();
   const [view, setView] = useState<'Path' | 'Graphs'>('Path');
 
   if (!book) {
@@ -23,15 +27,29 @@ export default function ProgressScreen() {
     );
   }
 
+  const entries = getEntries(saved.days);
+  const openJournal = (day?: number) => router.push({ pathname: '/progress/journal', params: day ? { day } : {} });
+
   return (
     <Screen>
       <Label>{`Progress · ${book.shortTitle}`}</Label>
       <Title>{view === 'Path' ? 'Learning path' : 'Showing up & learning'}</Title>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => openJournal()}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, borderTopWidth: 1, borderBottomWidth: 1, borderColor: theme.rule }}>
+        <MaterialIcons name="menu-book" size={22} color={theme.accentText} />
+        <View style={{ flex: 1 }}>
+          <Heading>Journal</Heading>
+          <Caption>{entries.length ? `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} in your words` : 'Your first entry comes with today’s lesson'}</Caption>
+        </View>
+        <MaterialIcons name="arrow-forward" size={18} color={theme.muted} />
+      </Pressable>
       <Row>
         <Choice title="Path" selected={view === 'Path'} onPress={() => setView('Path')} />
         <Choice title="Graphs" selected={view === 'Graphs'} onPress={() => setView('Graphs')} />
       </Row>
-      {view === 'Path' ? <PathList book={book} records={records} current={current} /> : <Graphs />}
+      {view === 'Path' ? <PathList book={book} records={records} current={current} onOpen={openJournal} /> : <Graphs />}
     </Screen>
   );
 }
