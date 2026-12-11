@@ -28,7 +28,7 @@ export default function BooksScreen() {
             else router.push('/interview');
           }}
           style={{ flexDirection: 'row', gap: spacing.md, paddingTop: spacing.md, borderTopWidth: 1, borderColor: theme.rule }}>
-          <View style={{ width: 76, height: 114, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: bookThemes[b.id].cover }}>
+          <View style={{ width: 84, height: 122, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: bookThemes[b.id].cover }}>
             <Text style={{ fontFamily: fonts.display, fontSize: 14, lineHeight: 16, color: bookThemes[b.id].onCover }}>{b.shortTitle}</Text>
           </View>
           <View style={{ flex: 1, gap: spacing.xs }}>
