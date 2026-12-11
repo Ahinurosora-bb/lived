@@ -78,32 +78,65 @@ export const motion = {
   surfaceEnter: { duration: 240, bezier: [0.2, 0, 0, 1] },
 } as const;
 
-type BookTheme = {
+// How one book colours the app. Every screen reads these through useTheme().
+export type BookTheme = {
+  dark: boolean;
   surface: string;
-  surfaceRaised: string;
+  raised: string;
   text: string;
-  accent: string;
-  highlight: string;
+  muted: string;
+  rule: string;
+  outline: string;
+  accent: string; // fills: dots, bars, markers
+  accentText: string; // small text in the accent, always readable
+  tint: string; // highlights and tags
+  onTint: string;
+  button: string;
+  onButton: string;
+  tabActive: string;
+  cover: string;
+  onCover: string;
 };
 
-const paperBook = {
+const paper = {
+  dark: false,
   surface: colors.surface,
-  surfaceRaised: colors.surfaceRaised,
+  raised: colors.surfaceRaised,
   text: colors.onSurface,
+  muted: colors.onSurfaceVariant,
+  rule: colors.outlineVariant,
+  outline: colors.outline,
+  onTint: colors.ink,
+  button: colors.primary,
+  onButton: colors.onPrimary,
+  onCover: colors.softWhite,
 };
 
-// DESIGN.md covers Atomic Habits, Psychology of Money and user-added books.
-// The Phone and Subtle Art pairings come from plan.md section 2.
-export const bookThemes = {
-  atomicHabits: { ...paperBook, accent: colors.slateBlue, highlight: colors.paleSlate },
-  psychologyOfMoney: {
-    surface: colors.obsidian,
-    surfaceRaised: colors.obsidianSurface,
-    text: colors.softWhite,
-    accent: colors.labMint,
-    highlight: colors.mutedGold,
+const withAccent = (accent: string, tint: string): BookTheme => ({
+  ...paper,
+  accent,
+  accentText: accent,
+  tabActive: accent,
+  cover: accent,
+  tint,
+});
+
+// DESIGN.md covers the pairings; the keys are the book ids in content/.
+export const bookThemes: Record<string, BookTheme> = {
+  'atomic-habits': withAccent(colors.slateBlue, colors.paleSlate),
+  'break-up-with-your-phone': withAccent(colors.forestGreen, colors.mutedSage),
+  'subtle-art': {
+    ...withAccent(colors.terracotta, colors.dustyRose),
+    // Terracotta is too light for small text on paper, so text stays ink.
+    accentText: colors.ink,
+    tabActive: colors.ink,
+    onCover: colors.onTerracotta,
   },
-  breakUpWithYourPhone: { ...paperBook, accent: colors.forestGreen, highlight: colors.mutedSage },
-  subtleArt: { ...paperBook, accent: colors.terracotta, highlight: colors.dustyRose },
-  userAdded: { ...paperBook, accent: colors.darkOlive, highlight: colors.mutedSage },
-} satisfies Record<string, BookTheme>;
+  'psychology-of-money': {
+    ...withAccent(colors.darkOlive, colors.mutedGold),
+    cover: colors.mutedGold,
+    onCover: colors.ink,
+  },
+};
+
+export const defaultTheme = bookThemes['atomic-habits'];

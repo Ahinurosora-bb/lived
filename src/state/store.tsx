@@ -1,62 +1,120 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
-import { books } from '@/content';
+import type { CoachOutput, PlannedAction, Status } from '@/coach/types';
+import { books, type Book } from '@/content';
+import { now, today } from '@/lib/date';
 
-export type Status = 'Done' | 'Partly' | 'Skipped';
-export type DayRecord = { date?: string; reflection?: string; status?: Status; report?: string };
-type Saved = { bookId: string | null; days: Record<string, Record<number, DayRecord>> };
+export type { Status };
+
+export type DayRecord = {
+  date?: string; // the day the lesson was finished
+  reflection?: string;
+  reflectedAt?: string;
+  optional?: Record<string, string>; // answers to the optional questions
+  action?: PlannedAction & { adjusted: boolean }; // what was really assigned
+  status?: Status;
+  report?: string;
+  reportedAt?: string;
+  reportExtras?: Record<string, string>;
+  note?: CoachOutput<'adapt'>;
+};
+export type Records = Record<number, DayRecord>;
+
+type Saved = {
+  bookId: string | null;
+  days: Record<string, Records>;
+};
 
 const KEY = 'lived-v1';
 const empty: Saved = { bookId: null, days: {} };
 
-export const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
+// What the reader is asked to do on a day, after any adjustment from the day before.
+export function actionFor(book: Book, records: Records, day: number) {
+  const done = records[day]?.action;
+  if (done) return done;
+  const changed = records[day - 1]?.note?.nextAction;
+  const { what, when, how } = book.days[day - 1].action;
+  return changed ? { ...changed, adjusted: true } : { what, when, how, adjusted: false };
+}
 
 function useStore() {
   const [saved, setSaved] = useState<Saved>(empty);
   const [loaded, setLoaded] = useState(false);
+  const [, refresh] = useState(0);
+  const latest = useRef(saved);
+  latest.current = saved;
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
-      .then((raw) => raw && setSaved({ ...empty, ...JSON.parse(raw) }))
+      .then(async (raw) => {
+        if (!raw) return;
+        try {
+          setSaved({ ...empty, ...JSON.parse(raw) });
+        } catch {
+          // Never throw away the reader's words: keep the unreadable copy.
+          await AsyncStorage.setItem(`${KEY}-backup`, raw);
+        }
+      })
       .catch(console.warn)
       .finally(() => setLoaded(true));
   }, []);
 
-  // Save after every change, but never before the old data has been read.
+  // Save shortly after each change, but never before the old data has been read.
   useEffect(() => {
-    if (loaded) AsyncStorage.setItem(KEY, JSON.stringify(saved)).catch(console.warn);
+    if (!loaded) return;
+    const timer = setTimeout(() => {
+      AsyncStorage.setItem(KEY, JSON.stringify(saved)).catch(console.warn);
+    }, 300);
+    return () => clearTimeout(timer);
   }, [saved, loaded]);
 
+  // Save at once when leaving the app, and check the date when coming back.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refresh((n) => n + 1);
+      else if (loaded) AsyncStorage.setItem(KEY, JSON.stringify(latest.current)).catch(console.warn);
+    });
+    const minute = setInterval(() => refresh((n) => n + 1), 60_000);
+    return () => {
+      sub.remove();
+      clearInterval(minute);
+    };
+  }, [loaded]);
+
   const book = books.find((b) => b.id === saved.bookId) ?? null;
-  const records = (book && saved.days[book.id]) || {};
+  const records: Records = (book && saved.days[book.id]) || {};
 
   // The day moves on once it has been reported and a new date has begun.
   let current = 1;
   while (current < 14 && records[current]?.status && records[current]?.date !== today()) current++;
 
+  const updateDay = (day: number, change: DayRecord) =>
+    setSaved((s) => {
+      if (!s.bookId) return s;
+      const days = s.days[s.bookId] ?? {};
+      return { ...s, days: { ...s.days, [s.bookId]: { ...days, [day]: { ...days[day], ...change } } } };
+    });
+
   return {
     loaded,
+    saved,
     book,
     records,
     current,
+    isEvening: now().getHours() >= 17,
     chooseBook: (bookId: string) => setSaved((s) => ({ ...s, bookId })),
-    updateDay: (day: number, change: DayRecord) =>
-      setSaved((s) => {
-        if (!s.bookId) return s;
-        const days = s.days[s.bookId] ?? {};
-        return { ...s, days: { ...s.days, [s.bookId]: { ...days, [day]: { ...days[day], ...change } } } };
-      }),
+    updateDay,
   };
 }
 
 const Context = createContext<ReturnType<typeof useStore> | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  return <Context.Provider value={useStore()}>{children}</Context.Provider>;
+  const store = useStore();
+  // Wait for saved data so the app never flashes an empty state.
+  return <Context.Provider value={store}>{store.loaded ? children : null}</Context.Provider>;
 }
 
 export function useApp() {

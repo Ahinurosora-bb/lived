@@ -1,78 +1,108 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Body, Button, Label, Rule, Screen, Small, Title, Writing } from '@/components/ui';
-import { looks } from '@/content';
-import { useApp, type Status } from '@/state/store';
-import { colors, radius, spacing, typography } from '@/theme';
+import { Lumi } from '@/components/Lumi';
+import { Body, Button, Caption, Choice, Heading, Label, LinkText, Row, Screen, Small, Tag, Title } from '@/components/ui';
+import { now, shortDate, today } from '@/lib/date';
+import { actionFor, useApp, type Status } from '@/state/store';
+import { useTheme } from '@/state/useTheme';
+import { fonts, spacing, typography } from '@/theme';
+
+const CHOICES: Status[] = ['Done', 'Partly', 'Skipped'];
 
 export default function TodayScreen() {
-  const { book, records, current, updateDay } = useApp();
-  const [status, setStatus] = useState<Status | null>(null);
+  const { book, records, current, isEvening } = useApp();
+  const theme = useTheme();
 
   if (!book) {
     return (
-      <Screen>
+      <Screen footer={<Button title="Choose a book" onPress={() => router.push('/books')} />}>
         <Label>LIVED</Label>
-        <Title>Some books change the way you think.</Title>
-        <Body>Let’s change the way you live. Choose a book to begin.</Body>
-        <Button title="Choose a book" onPress={() => router.push('/books')} />
+        <Title>Some books change the way you think. Let’s change the way you live.</Title>
+        <Body>Turn the ideas you read into the habits you practise, one day at a time.</Body>
       </Screen>
     );
   }
 
   const day = book.days[current - 1];
   const record = records[current] ?? {};
+  const action = actionFor(book, records, current);
+  const hour = now().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  // Ask in the evening, or at any time if the lesson was from an earlier day.
+  const reportDue = !!record.date && !record.status && (isEvening || record.date !== today());
+  const noteDay = record.note ? current : records[current - 1]?.note ? current - 1 : null;
 
   return (
     <Screen>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-        <Image source={looks[book.id].lumi} accessibilityLabel="Lumi" style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.ink }} />
-        <Label>{`Day ${current} of 14 · ${day.stage}`}</Label>
-      </View>
-      <Small>{book.shortTitle}</Small>
-      {record.status ? (
-        <>
-          <Title>{current === 14 ? 'You lived this book.' : 'That’s today done.'}</Title>
-          <Body>{record.status === 'Skipped' ? 'Thanks for being honest. That’s useful.' : 'Nicely done. One small action, really lived.'}</Body>
-          {current < 14 && <Small>{`Tomorrow: ${book.days[current].title}`}</Small>}
-        </>
-      ) : record.date ? (
-        <>
-          <Label>Today’s one action</Label>
-          <Title>{day.action.what}</Title>
-          <Small>{day.action.when}</Small>
-          <Rule />
-          <Body>How did it go?</Body>
-          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-            {(['Done', 'Partly', 'Skipped'] as const).map((s) => (
-              <Pressable
-                key={s}
-                accessibilityRole="button"
-                accessibilityState={{ selected: status === s }}
-                onPress={() => setStatus(s)}
-                style={{ flex: 1, minHeight: 52, alignItems: 'center', justifyContent: 'center', borderRadius: radius.default, borderWidth: status === s ? 2 : 1, borderColor: status === s ? colors.ink : colors.outlineVariant, backgroundColor: colors.surfaceRaised }}>
-                <Text style={{ ...typography.bodyMd, color: colors.ink }}>{s}</Text>
-              </Pressable>
-            ))}
-          </View>
-          {status && (
+      <Row>
+        <Lumi />
+        <View>
+          <Label>{`${shortDate(today())} · Day ${current} of 14`}</Label>
+          <Caption>{book.shortTitle}</Caption>
+        </View>
+      </Row>
+      <Title style={{ fontFamily: fonts.displayItalic }}>{`${greeting}.`}</Title>
+
+      <View style={{ flexDirection: 'row', gap: spacing.md, borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.lg }}>
+        <View style={{ width: 44, alignItems: 'center', gap: spacing.md }}>
+          <Heading style={{ color: theme.accentText }}>{String(current).padStart(2, '0')}</Heading>
+          <View style={{ width: 1, flex: 1, backgroundColor: theme.rule }} />
+        </View>
+
+        <View style={{ flex: 1, gap: spacing.md }}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <Label style={{ color: theme.accentText, flexShrink: 1 }}>{day.principle}</Label>
+            <Caption>{day.stage}</Caption>
+          </Row>
+
+          {record.status ? (
             <>
-              <Body>What happened?</Body>
-              <Writing label="What happened?" value={record.report ?? ''} onChange={(t) => updateDay(current, { report: t })} />
-              <Button title="Save my report" disabled={!record.report?.trim()} onPress={() => { updateDay(current, { status }); setStatus(null); }} />
+              <Title>{current === 14 ? 'You lived this book.' : 'That’s today done.'}</Title>
+              {current < 14 && <Body style={{ color: theme.muted }}>{`Tomorrow: ${book.days[current].title}`}</Body>}
+            </>
+          ) : record.date ? (
+            <>
+              <Tag>{record.date === today() ? 'Assigned this morning' : `Assigned ${shortDate(record.date)}`}</Tag>
+              <Title>{action.what}</Title>
+              <Body style={{ color: theme.muted }}>{action.when}</Body>
+              {reportDue ? (
+                <>
+                  <Row style={{ justifyContent: 'space-between', paddingTop: spacing.md }}>
+                    <Heading>How did it go?</Heading>
+                    <Caption>2 min</Caption>
+                  </Row>
+                  <Row>
+                    {CHOICES.map((status) => (
+                      <Choice key={status} title={status} selected={false} onPress={() => router.push({ pathname: '/report', params: { status } })} />
+                    ))}
+                  </Row>
+                </>
+              ) : (
+                <>
+                  <Small>This evening, tell Lumi how it went.</Small>
+                  <LinkText title="Already done? Report now" onPress={() => router.push('/report')} />
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <Title>{day.title}</Title>
+              <Body style={{ color: theme.muted }}>{day.teaser}</Body>
+              <Caption>5 min</Caption>
+              <Button title="Start today’s lesson" onPress={() => router.push('/lesson')} />
             </>
           )}
-        </>
-      ) : (
-        <>
-          <Title>{day.title}</Title>
-          <Body>{day.teaser}</Body>
-          <Small>5 min</Small>
-          <Button title="Start today’s lesson" onPress={() => router.push('/lesson')} />
-        </>
-      )}
+
+          {noteDay && (
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.sm }}>
+              <LinkText title="Coach’s note" onPress={() => router.push({ pathname: '/note', params: { day: noteDay } })} />
+              {action.adjusted && <Caption style={{ color: theme.accentText }}>{`Adjusted from Day ${current - 1}`}</Caption>}
+            </View>
+          )}
+        </View>
+      </View>
+      <View style={{ height: typography.caption.lineHeight }} />
     </Screen>
   );
 }
