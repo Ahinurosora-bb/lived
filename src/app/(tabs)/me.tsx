@@ -24,7 +24,10 @@ export default function MeScreen() {
           <Rule />
           <Label>Reader profile</Label>
           <Small>{reader.profile ? 'What Lumi understood about you, for this book.' : 'A few questions help Lumi fit the book to your life.'}</Small>
-          <LinkText title={reader.profile ? 'Read or correct it' : 'Start the interview'} onPress={() => router.push(reader.profile ? '/profile' : '/interview')} />
+          <LinkText
+            title={reader.profile ? 'Read or correct it' : 'Start the interview'}
+            onPress={() => router.push(reader.profile ? '/profile' : '/interview')}
+          />
         </>
       )}
       <Rule />
@@ -34,9 +37,17 @@ export default function MeScreen() {
       <Rule />
       <Label>Days in a row</Label>
       <Body>{String(streak.count)}</Body>
-      <Small>{streak.freezeLeft ? 'One streak freeze is ready this week. It covers a missed day by itself.' : 'Your streak freeze covered a missed day. A new one arrives next week.'}</Small>
+      <Small>
+        {streak.freezeLeft
+          ? 'One streak freeze is ready this week. It covers a missed day by itself.'
+          : 'Your streak freeze covered a missed day. A new one arrives next week.'}
+      </Small>
       <Rule />
-      <Small>{coach.isOnline ? 'Your journal is saved on this phone. Your interview answers and recent reports are sent to your coach when Lumi writes to you.' : 'Your words are saved only on this phone.'}</Small>
+      <Small>
+        {coach.isOnline
+          ? 'Your journal is saved on this phone. Your interview answers and recent reports are sent to your coach when Lumi writes to you.'
+          : 'Your words are saved only on this phone.'}
+      </Small>
       {__DEV__ && (
         <>
           <Rule />

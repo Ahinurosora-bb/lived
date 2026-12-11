@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { StatusBar, ThingsDoneChart, TimeChart } from '@/components/Charts';
+import { Milestones } from '@/components/Milestones';
 import { PathList } from '@/components/PathList';
 import { Body, Caption, Choice, Heading, Label, Row, Rule, Screen, Title } from '@/components/ui';
 import { today } from '@/lib/date';
@@ -14,7 +15,7 @@ import { useTheme } from '@/state/useTheme';
 import { spacing } from '@/theme';
 
 export default function ProgressScreen() {
-  const { book, records, current, saved } = useApp();
+  const { book, records, current, saved, library } = useApp();
   const theme = useTheme();
   const [view, setView] = useState<'Path' | 'Graphs'>('Path');
 
@@ -27,7 +28,7 @@ export default function ProgressScreen() {
     );
   }
 
-  const entries = getEntries(saved.days);
+  const entries = getEntries(saved.days, library);
   const openJournal = (day?: number) => router.push({ pathname: '/progress/journal', params: day ? { day } : {} });
 
   return (
@@ -37,11 +38,21 @@ export default function ProgressScreen() {
       <Pressable
         accessibilityRole="button"
         onPress={() => openJournal()}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, borderTopWidth: 1, borderBottomWidth: 1, borderColor: theme.rule }}>
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.md,
+          paddingVertical: spacing.md,
+          borderTopWidth: 1,
+          borderBottomWidth: 1,
+          borderColor: theme.rule,
+        }}>
         <MaterialIcons name="menu-book" size={22} color={theme.accentText} />
         <View style={{ flex: 1 }}>
           <Heading>Journal</Heading>
-          <Caption>{entries.length ? `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} in your words` : 'Your first entry comes with today’s lesson'}</Caption>
+          <Caption>
+            {entries.length ? `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} in your words` : 'Your first entry comes with today’s lesson'}
+          </Caption>
         </View>
         <MaterialIcons name="arrow-forward" size={18} color={theme.muted} />
       </Pressable>
@@ -87,6 +98,10 @@ function Graphs() {
       <TimeChart progress={p} />
       <Rule />
 
+      <Label>Milestones</Label>
+      <Milestones records={records} />
+      <Rule />
+
       <Label>What you’re learning</Label>
       <Caption>{STAMPS.join(' → ')}</Caption>
       {learned.length === 0 && <Body>Your first principle appears after today’s lesson.</Body>}
@@ -94,14 +109,28 @@ function Graphs() {
         const stamps = getStamps(records[d.day]);
         const earned = STAMPS.filter((_, i) => stamps[i]);
         return (
-          <View key={d.day} accessible accessibilityLabel={`${d.principle}: ${earned.join(', ')}`} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.md }}>
+          <View
+            key={d.day}
+            accessible
+            accessibilityLabel={`${d.principle}: ${earned.join(', ')}`}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.md }}>
             <View style={{ flex: 1, gap: spacing.xs }}>
               <Body>{d.principle}</Body>
               <Caption>{`${d.principleId} · ${earned[earned.length - 1]}`}</Caption>
             </View>
             <Row style={{ gap: spacing.xs }}>
               {stamps.map((on, i) => (
-                <View key={STAMPS[i]} style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1, borderColor: on ? theme.accent : theme.outline, backgroundColor: on ? theme.accent : 'transparent' }} />
+                <View
+                  key={STAMPS[i]}
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: 6,
+                    borderWidth: 1,
+                    borderColor: on ? theme.accent : theme.outline,
+                    backgroundColor: on ? theme.accent : 'transparent',
+                  }}
+                />
               ))}
             </Row>
           </View>

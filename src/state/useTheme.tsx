@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 
-import { bookThemes, defaultTheme, type BookTheme } from '@/theme';
+import { themeFor, type BookTheme } from '@/theme';
 
 import { useApp } from './store';
 
@@ -15,5 +15,5 @@ export function ThemeOverride({ theme, children }: { theme: BookTheme; children:
 export function useTheme() {
   const { book } = useApp();
   const override = useContext(Override);
-  return override ?? (book && bookThemes[book.id]) ?? defaultTheme;
+  return override ?? themeFor(book?.id);
 }

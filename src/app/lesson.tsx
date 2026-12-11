@@ -1,4 +1,4 @@
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -17,6 +17,8 @@ export default function Lesson() {
   const { book, current, records, missedYesterday, updateDay } = useApp();
   useTimeSpent(current);
   const theme = useTheme();
+  // Short on time: the summary and a smaller action, about two minutes.
+  const short = useLocalSearchParams<{ short?: string }>().short === 'yes';
   const [step, setStep] = useState(0);
   const [showOptional, setShowOptional] = useState(false);
   if (!book) return <Redirect href="/books" />;
@@ -24,7 +26,8 @@ export default function Lesson() {
   const day = book.days[current - 1];
   const record = records[current] ?? {};
   const reflection = record.reflection ?? '';
-  const action = actionFor(book, records, current, missedYesterday);
+  const planned = actionFor(book, records, current, missedYesterday);
+  const action = short && !record.action ? { ...day.easier, how: 'Keep it tiny. A small day still counts.', adjusted: true } : planned;
 
   const tip = records[3]?.note?.lastingTip; // learned during the first three days
 
@@ -35,7 +38,7 @@ export default function Lesson() {
 
   const footer =
     step === 0 ? (
-      <Button title="Continue to reflect" onPress={() => setStep(1)} />
+      <Button title={short ? 'See today’s small action' : 'Continue to reflect'} onPress={() => setStep(short ? 2 : 1)} />
     ) : step === 1 ? (
       <Button title="See your assignment" disabled={!reflection.trim()} onPress={() => setStep(2)} />
     ) : (
@@ -45,15 +48,15 @@ export default function Lesson() {
   return (
     <Screen key={step} footer={footer}>
       <TopBar
-        title={`Day ${current} · ${STEPS.join(' · ')}`}
+        title={short ? `Day ${current} · Short version` : `Day ${current} · ${STEPS.join(' · ')}`}
         right={MINUTES[step]}
-        backLabel={step ? STEPS[step - 1] : 'Close'}
-        onBack={step ? () => setStep(step - 1) : undefined}
+        backLabel={step === 0 ? 'Close' : short ? 'Learn' : STEPS[step - 1]}
+        onBack={step ? () => setStep(short ? 0 : step - 1) : undefined}
       />
-      <Row accessibilityLabel={`Step ${step + 1} of 3`}>
-        {STEPS.map((name, i) => (
-          <View key={name} style={{ flex: 1, height: 2, backgroundColor: i <= step ? theme.accent : theme.rule }} />
-        ))}
+      <Row accessibilityLabel={short ? `Step ${step ? 2 : 1} of 2` : `Step ${step + 1} of 3`}>
+        {STEPS.map((name, i) =>
+          short && i === 1 ? null : <View key={name} style={{ flex: 1, height: 2, backgroundColor: i <= step ? theme.accent : theme.rule }} />,
+        )}
       </Row>
 
       {step === 0 && (
@@ -65,15 +68,19 @@ export default function Lesson() {
             </View>
             <Lumi mood="Curious" />
           </Row>
-          {day.explanation.map((paragraph) => (
+          {(short ? day.explanation.slice(0, 1) : day.explanation).map((paragraph) => (
             <Body key={paragraph}>{paragraph}</Body>
           ))}
-          <View style={{ borderLeftWidth: 2, borderLeftColor: theme.accent, paddingLeft: spacing.md, gap: spacing.xs }}>
-            <Label>For example</Label>
-            <Small>{day.example}</Small>
-          </View>
-          <Label>Why it matters</Label>
-          <Small style={{ color: theme.text }}>{day.why}</Small>
+          {!short && (
+            <>
+              <View style={{ borderLeftWidth: 2, borderLeftColor: theme.accent, paddingLeft: spacing.md, gap: spacing.xs }}>
+                <Label>For example</Label>
+                <Small>{day.example}</Small>
+              </View>
+              <Label>Why it matters</Label>
+              <Small style={{ color: theme.text }}>{day.why}</Small>
+            </>
+          )}
           <View style={{ backgroundColor: theme.tint, padding: spacing.sm, borderRadius: 4 }}>
             <Body style={{ color: theme.onTint }}>{day.takeaway}</Body>
           </View>
@@ -95,7 +102,15 @@ export default function Lesson() {
             accessibilityRole="button"
             accessibilityState={{ expanded: showOptional }}
             onPress={() => setShowOptional(!showOptional)}
-            style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, borderBottomWidth: 1, borderColor: theme.rule }}>
+            style={{
+              minHeight: 44,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              borderTopWidth: 1,
+              borderBottomWidth: 1,
+              borderColor: theme.rule,
+            }}>
             <Small>Optional: 2 more questions</Small>
             <Small>{showOptional ? '–' : '+'}</Small>
           </Pressable>
@@ -118,7 +133,7 @@ export default function Lesson() {
         <>
           <Row style={{ justifyContent: 'space-between' }}>
             <Label style={{ color: theme.accentText }}>Today’s one action</Label>
-            <Tag>{action.adjusted ? 'Adjusted by Lumi' : day.type}</Tag>
+            <Tag>{short ? 'Short version' : action.adjusted ? 'Adjusted by Lumi' : day.type}</Tag>
           </Row>
           <Title>{action.what}</Title>
           <ActionRow label="When" text={action.when} />

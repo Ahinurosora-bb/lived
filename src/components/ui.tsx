@@ -175,7 +175,19 @@ export function TopBar({ title, onBack = goBack, backLabel = 'Close', right }: {
 }
 
 // A single line of text.
-export function Field({ label, value, onChange, placeholder, keyboard }: { label: string; value: string; onChange: (text: string) => void; placeholder?: string; keyboard?: 'numeric' }) {
+export function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  keyboard,
+}: {
+  label: string;
+  value: string;
+  onChange: (text: string) => void;
+  placeholder?: string;
+  keyboard?: 'numeric';
+}) {
   const theme = useTheme();
   return (
     <View style={{ gap: spacing.xs }}>

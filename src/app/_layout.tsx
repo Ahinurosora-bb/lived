@@ -1,12 +1,5 @@
-import {
-  CormorantGaramond_500Medium,
-  CormorantGaramond_500Medium_Italic,
-} from '@expo-google-fonts/cormorant-garamond';
-import {
-  Newsreader_400Regular,
-  Newsreader_400Regular_Italic,
-  Newsreader_500Medium,
-} from '@expo-google-fonts/newsreader';
+import { CormorantGaramond_500Medium, CormorantGaramond_500Medium_Italic } from '@expo-google-fonts/cormorant-garamond';
+import { Newsreader_400Regular, Newsreader_400Regular_Italic, Newsreader_500Medium } from '@expo-google-fonts/newsreader';
 import { PTMono_400Regular } from '@expo-google-fonts/pt-mono';
 import { PTSans_400Regular } from '@expo-google-fonts/pt-sans';
 import { useFonts } from 'expo-font';

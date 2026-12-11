@@ -9,7 +9,8 @@ export default function PathPreview() {
   const { book, records, current } = useApp();
   if (!book) return <Redirect href="/books" />;
   return (
-    <Screen footer={
+    <Screen
+      footer={
         <>
           <Button title="Start Day 1" onPress={() => router.replace('/')} />
           <LinkText center title="Let Lumi remind me" onPress={() => router.push('/reminders')} />

@@ -44,6 +44,7 @@ type Saved = {
   readers?: Record<string, Reader>;
   reviews?: Record<string, Record<number, WeeklyReview>>; // by book, then week
   reminders?: ReminderSettings;
+  ownBooks?: Book[]; // made from the reader's notes
   pauses?: Pause[];
   testDayOffset?: number; // testing only, see the Me tab
 };
@@ -61,6 +62,13 @@ export function actionFor(book: Book, records: Records, day: number, afterMiss =
   // "Never miss twice": after a missed day, the next action is the smaller one.
   if (afterMiss) return { ...easier, how: 'Keep it tiny. Beginning again is the whole goal.', adjusted: true };
   return { what: action.what, when: action.when, how: action.how, adjusted: false };
+}
+
+// The day moves on once it has been reported and a new date has begun.
+export function dayFor(records: Records) {
+  let day = 1;
+  while (day < 14 && records[day]?.status && records[day]?.date !== today()) day++;
+  return day;
 }
 
 function useStore() {
@@ -109,12 +117,11 @@ function useStore() {
     };
   }, [loaded]);
 
-  const book = books.find((b) => b.id === saved.bookId) ?? null;
+  const library = [...books, ...(saved.ownBooks ?? [])];
+  const book = library.find((b) => b.id === saved.bookId) ?? null;
   const records: Records = (book && saved.days[book.id]) || {};
 
-  // The day moves on once it has been reported and a new date has begun.
-  let current = 1;
-  while (current < 14 && records[current]?.status && records[current]?.date !== today()) current++;
+  const current = dayFor(records);
 
   // The streak belongs to the reader, so it counts every book.
   const allRecords = Object.values(saved.days).flatMap((days) => Object.values(days));
@@ -164,6 +171,9 @@ function useStore() {
     name: saved.name?.trim() ?? '',
     setName: (name: string) => setSaved((s) => ({ ...s, name })),
     book,
+    library,
+    addBook: (own: Book) => setSaved((s) => ({ ...s, ownBooks: [...(s.ownBooks ?? []), own], bookId: own.id })),
+    removeBook: (id: string) => setSaved((s) => ({ ...s, ownBooks: s.ownBooks?.filter((b) => b.id !== id), bookId: s.bookId === id ? null : s.bookId })),
     records,
     current,
     streak,

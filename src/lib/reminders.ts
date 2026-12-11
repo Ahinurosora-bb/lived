@@ -70,10 +70,20 @@ export function planReminders({ now, settings, name, bookTitle, lessonDone, repo
       day.push({ id: `daily-${date}-morning`, at: at(settings.morning), title: 'Your page is ready', body: start(`five quiet minutes with ${bookTitle}?`) });
     }
     if (!(isToday && reported) && !sent.includes('evening')) {
-      day.push({ id: `daily-${date}-evening`, at: at(settings.evening), title: 'How did it go?', body: start('tell me about today. Done, partly or skipped, it all helps.') });
+      day.push({
+        id: `daily-${date}-evening`,
+        at: at(settings.evening),
+        title: 'How did it go?',
+        body: start('tell me about today. Done, partly or skipped, it all helps.'),
+      });
     }
     if (settings.afternoon !== null && !(isToday && lessonDone) && !sent.includes('afternoon')) {
-      day.push({ id: `daily-${date}-afternoon`, at: at(settings.afternoon), title: 'Still here when you are', body: start('a small step still fits into today.') });
+      day.push({
+        id: `daily-${date}-afternoon`,
+        at: at(settings.afternoon),
+        title: 'Still here when you are',
+        body: start('a small step still fits into today.'),
+      });
     }
 
     const room = Math.max(0, MAX_PER_DAY - pauses.filter((p) => toKey(p) === date).length);

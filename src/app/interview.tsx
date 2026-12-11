@@ -10,8 +10,16 @@ import { useTheme } from '@/state/useTheme';
 type Question = { id: string; question: string; context: string };
 
 const WHY: Question = { id: 'whyNow', question: 'Why did you choose this book now?', context: 'There’s no right answer. A few honest sentences are enough.' };
-const MOMENT: Question = { id: 'moment', question: 'Describe a recent moment you wish you’d handled differently.', context: 'Small moments are the most useful ones.' };
-const PROGRESS: Question = { id: 'progress', question: 'What would real progress look like in an ordinary day?', context: 'Not a perfect day. Just a normal one that went a little better.' };
+const MOMENT: Question = {
+  id: 'moment',
+  question: 'Describe a recent moment you wish you’d handled differently.',
+  context: 'Small moments are the most useful ones.',
+};
+const PROGRESS: Question = {
+  id: 'progress',
+  question: 'What would real progress look like in an ordinary day?',
+  context: 'Not a perfect day. Just a normal one that went a little better.',
+};
 const DEFAULT_FOLLOW_UP = { question: 'What usually happens just before a moment like that?', context: 'A time, a place or a feeling is plenty.' };
 
 export default function Interview() {
@@ -65,11 +73,20 @@ export default function Interview() {
       key={step}
       footer={
         <>
-          <Button title={busy ? 'Lumi is reading…' : last ? 'See what Lumi understood' : 'Continue'} disabled={busy || (!onName && !answer.trim())} onPress={next} />
+          <Button
+            title={busy ? 'Lumi is reading…' : last ? 'See what Lumi understood' : 'Continue'}
+            disabled={busy || (!onName && !answer.trim())}
+            onPress={next}
+          />
           <LinkText center title="Skip the interview" onPress={skip} />
         </>
       }>
-      <TopBar title={`Discovery · ${book.shortTitle}`} right={`${step + 1} of ${total}`} backLabel={step ? 'Back' : 'Close'} onBack={step ? () => setStep(step - 1) : goBack} />
+      <TopBar
+        title={`Discovery · ${book.shortTitle}`}
+        right={`${step + 1} of ${total}`}
+        backLabel={step ? 'Back' : 'Close'}
+        onBack={step ? () => setStep(step - 1) : goBack}
+      />
       <View style={{ height: 3, backgroundColor: theme.rule }}>
         <View style={{ height: 3, width: `${((step + 1) / total) * 100}%`, backgroundColor: theme.accent }} />
       </View>

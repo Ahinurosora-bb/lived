@@ -52,7 +52,9 @@ export default function Reminders() {
       ) : (
         <>
           <Button title="Turn on reminders" onPress={turnOn} />
-          {blocked && <Small>Notifications are off for this app. In Expo Go, open your phone’s Settings, choose Expo Go, then Notifications, and allow them.</Small>}
+          {blocked && (
+            <Small>Notifications are off for this app. In Expo Go, open your phone’s Settings, choose Expo Go, then Notifications, and allow them.</Small>
+          )}
         </>
       )}
     </Screen>
@@ -66,7 +68,16 @@ function Time({ label, value, onChange }: { label: string; value: number; onChan
       accessibilityRole="button"
       accessibilityLabel={`${label}: ${words}`}
       onPress={() => onChange(awake(value + by))}
-      style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.outline, borderRadius: radius.default, backgroundColor: theme.raised }}>
+      style={{
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: theme.outline,
+        borderRadius: radius.default,
+        backgroundColor: theme.raised,
+      }}>
       <Body>{sign}</Body>
     </Pressable>
   );

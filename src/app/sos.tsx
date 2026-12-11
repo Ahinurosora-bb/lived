@@ -45,7 +45,12 @@ function Questions({ book }: { book: Book }) {
         setMessage('Your pause is saved. Notifications are off, so I can’t remind you. You can allow them in your phone’s settings.');
         return;
       }
-      await schedule(`sos-${at.getTime()}`, at, 'Your 24 hours are up', item.trim() ? `Do you still want ${item.trim()}? You decide.` : 'Do you still want it? You decide.');
+      await schedule(
+        `sos-${at.getTime()}`,
+        at,
+        'Your 24 hours are up',
+        item.trim() ? `Do you still want ${item.trim()}? You decide.` : 'Do you still want it? You decide.',
+      );
       setMessage('Set. I’ll remind you this time tomorrow.');
     } catch (error) {
       console.warn(error);
@@ -79,7 +84,9 @@ function Questions({ book }: { book: Book }) {
         </View>
       ))}
       {finished && (
-        <View accessibilityLiveRegion="polite" style={{ marginTop: spacing.md, padding: spacing.md, gap: spacing.sm, borderRadius: radius.default, backgroundColor: colors.mutedGold }}>
+        <View
+          accessibilityLiveRegion="polite"
+          style={{ marginTop: spacing.md, padding: spacing.md, gap: spacing.sm, borderRadius: radius.default, backgroundColor: colors.mutedGold }}>
           <Text style={[typography.labelMd, { color: colors.ink }]}>NEXT STEP</Text>
           <Text accessibilityRole="header" style={[typography.headlineMd, { color: colors.ink }]}>
             {step.title}

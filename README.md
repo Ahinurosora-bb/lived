@@ -14,13 +14,13 @@ Built for the **Claude Student Builds** showcase.
 
 A day with LIVED: choose a book, live one idea, report back, and Lumi adapts tomorrow.
 
-| Choose a book | Morning: today's lesson | One small action | Evening check-in |
+| Choose | Morning | Do | Check in |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/01-books.png" width="200"> | <img src="docs/screenshots/02-today.png" width="200"> | <img src="docs/screenshots/03-lesson-action.png" width="200"> | <img src="docs/screenshots/04-evening-checkin.png" width="200"> |
+| <img src="docs/screenshots/01-books.png" width="180"> | <img src="docs/screenshots/02-today.png" width="180"> | <img src="docs/screenshots/03-lesson-action.png" width="180"> | <img src="docs/screenshots/04-evening-checkin.png" width="180"> |
 
-| Evening report | Coach's Note: Lumi adapts tomorrow | Your path | You & Lumi |
+| Report | Adapt | Progress | Lumi |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/05-evening-report.png" width="200"> | <img src="docs/screenshots/06-coach-note.png" width="200"> | <img src="docs/screenshots/07-progress.png" width="200"> | <img src="docs/screenshots/08-me.png" width="200"> |
+| <img src="docs/screenshots/05-evening-report.png" width="180"> | <img src="docs/screenshots/06-coach-note.png" width="180"> | <img src="docs/screenshots/07-progress.png" width="180"> | <img src="docs/screenshots/08-me.png" width="180"> |
 
 ## Launch books
 

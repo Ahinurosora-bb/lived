@@ -65,7 +65,10 @@ export function ThingsDoneChart({ progress }: { progress: Progress }) {
         })}
         {/* A pale outline under the line keeps it visible on top of dark bars. */}
         {progress.average.length > 1 &&
-          [{ color: theme.raised, width: 5 }, { color: theme.text, width: 2 }].map(({ color, width }) => (
+          [
+            { color: theme.raised, width: 5 },
+            { color: theme.text, width: 2 },
+          ].map(({ color, width }) => (
             <Polyline
               key={width}
               points={progress.average.map((a) => `${x(a.day) + BAR / 2},${y(a.value)}`).join(' ')}
@@ -108,7 +111,13 @@ export function TimeChart({ progress }: { progress: Progress }) {
           <Tap key={d.day} day={d.day} onPress={setPicked} />
         ))}
       </Frame>
-      <Caption>{day ? `Day ${day.day}: ${day.minutes ? `${day.minutes.toFixed(1)} min` : 'no time yet'}` : progress.averageMinutes >= 0.1 ? `About ${progress.averageMinutes.toFixed(1)} min on the days you opened a lesson. Tap a day.` : 'Your time appears here after a lesson.'}</Caption>
+      <Caption>
+        {day
+          ? `Day ${day.day}: ${day.minutes ? `${day.minutes.toFixed(1)} min` : 'no time yet'}`
+          : progress.averageMinutes >= 0.1
+            ? `About ${progress.averageMinutes.toFixed(1)} min on the days you opened a lesson. Tap a day.`
+            : 'Your time appears here after a lesson.'}
+      </Caption>
     </View>
   );
 }
@@ -125,7 +134,9 @@ export function StatusBar({ progress }: { progress: Progress }) {
     <View style={{ gap: spacing.sm }}>
       <View style={{ flexDirection: 'row', height: 10, gap: 2 }}>
         {parts.some((p) => p.count) ? (
-          parts.filter((p) => p.count).map((p) => <View key={p.name} style={{ flex: p.count, borderRadius: 2, borderWidth: 1, borderColor: theme.accent, backgroundColor: p.fill }} />)
+          parts
+            .filter((p) => p.count)
+            .map((p) => <View key={p.name} style={{ flex: p.count, borderRadius: 2, borderWidth: 1, borderColor: theme.accent, backgroundColor: p.fill }} />)
         ) : (
           <View style={{ flex: 1, borderRadius: 2, backgroundColor: theme.rule }} />
         )}

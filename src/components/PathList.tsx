@@ -23,7 +23,15 @@ export function PathList({ book, records, current, onOpen }: { book: Book; recor
         return (
           <View key={day.day}>
             {newStage && (
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: spacing.sm, marginTop: i ? spacing.md : 0, borderBottomWidth: 1, borderBottomColor: theme.rule }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  paddingVertical: spacing.sm,
+                  marginTop: i ? spacing.md : 0,
+                  borderBottomWidth: 1,
+                  borderBottomColor: theme.rule,
+                }}>
                 <Label style={isCurrent ? { color: theme.accentText } : undefined}>{day.stage}</Label>
                 <Caption>{range}</Caption>
               </View>
@@ -57,7 +65,9 @@ export function PathList({ book, records, current, onOpen }: { book: Book; recor
                 )}
                 <Caption>{`${day.principle} · ${day.principleId}`}</Caption>
               </View>
-              {finished && <MaterialIcons name={record.status === 'Skipped' ? 'remove' : 'check'} size={18} color={theme.muted} accessibilityLabel={record.status} />}
+              {finished && (
+                <MaterialIcons name={record.status === 'Skipped' ? 'remove' : 'check'} size={18} color={theme.muted} accessibilityLabel={record.status} />
+              )}
               {isCurrent && <MaterialIcons name="bookmark" size={18} color={theme.accent} />}
             </Pressable>
           </View>

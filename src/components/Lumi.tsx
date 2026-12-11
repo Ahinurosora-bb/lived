@@ -28,7 +28,19 @@ export function Lumi({ size = 44, mood, label = 'Lumi' }: { size?: number; mood?
       <Image source={outfitFor(book?.id)} style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 1, borderColor: border }} />
       {mood && (
         <View
-          style={{ position: 'absolute', right: -4, bottom: -4, width: badge, height: badge, borderRadius: badge / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.raised, borderWidth: 1, borderColor: border }}>
+          style={{
+            position: 'absolute',
+            right: -4,
+            bottom: -4,
+            width: badge,
+            height: badge,
+            borderRadius: badge / 2,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: theme.raised,
+            borderWidth: 1,
+            borderColor: border,
+          }}>
           <MaterialIcons name={BADGES[mood]} size={badge * 0.65} color={theme.text} />
         </View>
       )}

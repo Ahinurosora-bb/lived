@@ -86,7 +86,14 @@ export default function Review() {
                     key={d.day}
                     accessible
                     accessibilityLabel={`Day ${d.day}: ${status}`}
-                    style={{ width: 14, height: 14, borderRadius: 4, borderWidth: 1, borderColor: theme.accent, backgroundColor: status === 'Done' ? theme.accent : status === 'Partly' ? theme.tint : 'transparent' }}
+                    style={{
+                      width: 14,
+                      height: 14,
+                      borderRadius: 4,
+                      borderWidth: 1,
+                      borderColor: theme.accent,
+                      backgroundColor: status === 'Done' ? theme.accent : status === 'Partly' ? theme.tint : 'transparent',
+                    }}
                   />
                 );
               })}

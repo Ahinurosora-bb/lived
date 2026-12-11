@@ -49,7 +49,15 @@ export default function Note() {
         </Section>
       )}
 
-      <View style={{ borderWidth: 1, borderColor: theme.outline, borderRadius: radius.default, backgroundColor: theme.raised, padding: spacing.md, gap: spacing.xs }}>
+      <View
+        style={{
+          borderWidth: 1,
+          borderColor: theme.outline,
+          borderRadius: radius.default,
+          backgroundColor: theme.raised,
+          padding: spacing.md,
+          gap: spacing.xs,
+        }}>
         <Label style={{ color: theme.accentText }}>Unchanged objective</Label>
         <Small style={{ color: theme.text }}>{`${lesson.objective}.`}</Small>
       </View>
@@ -60,7 +68,15 @@ export default function Note() {
 function Section({ margin, children, line }: { margin: ReactNode; children: ReactNode; line?: boolean }) {
   const theme = useTheme();
   return (
-    <View style={{ flexDirection: 'row', gap: spacing.md, paddingTop: line ? spacing.lg : 0, paddingBottom: spacing.sm, borderTopWidth: line ? 1 : 0, borderTopColor: theme.rule }}>
+    <View
+      style={{
+        flexDirection: 'row',
+        gap: spacing.md,
+        paddingTop: line ? spacing.lg : 0,
+        paddingBottom: spacing.sm,
+        borderTopWidth: line ? 1 : 0,
+        borderTopColor: theme.rule,
+      }}>
       <View style={{ width: spacing.marginCol }}>{margin}</View>
       <View style={{ flex: 1, gap: spacing.sm }}>{children}</View>
     </View>

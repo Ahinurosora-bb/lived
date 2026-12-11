@@ -92,15 +92,30 @@ export default function TodayScreen() {
               <Body style={{ color: theme.muted }}>{day.teaser}</Body>
               <Caption>5 min</Caption>
               <Button title="Start today’s lesson" onPress={() => router.push('/lesson')} />
+              <LinkText title="Short on time? 2 min" onPress={() => router.push({ pathname: '/lesson', params: { short: 'yes' } })} />
             </>
           )}
 
+          {current === 14 && !!record.status && (
+            <LinkText title={book.outcome} onPress={() => router.push({ pathname: '/outcome', params: { book: book.id } })} />
+          )}
           {!!record.status && current % 7 === 0 && (
-            <Button title={`Read your Week ${current / 7} letter`} onPress={() => router.push({ pathname: '/progress/review', params: { week: current / 7 } })} />
+            <Button
+              title={`Read your Week ${current / 7} letter`}
+              onPress={() => router.push({ pathname: '/progress/review', params: { week: current / 7 } })}
+            />
           )}
 
           {noteDay && (
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.sm }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderTopWidth: 1,
+                borderTopColor: theme.rule,
+                paddingTop: spacing.sm,
+              }}>
               <LinkText title="Coach’s note" onPress={() => router.push({ pathname: '/note', params: { day: noteDay } })} />
               {action.adjusted && noteDay === current - 1 && <Caption style={{ color: theme.accentText }}>{`Adjusted from Day ${noteDay}`}</Caption>}
             </View>

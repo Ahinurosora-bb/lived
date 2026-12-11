@@ -12,7 +12,15 @@ export function SOSButton({ title }: { title: string }) {
       accessibilityRole="button"
       accessibilityLabel={`SOS: ${title}`}
       onPress={() => router.push('/sos')}
-      style={{ maxWidth: 140, minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.sm, borderRadius: radius.default, borderWidth: 1, borderColor: theme.accentText }}>
+      style={{
+        maxWidth: 140,
+        minHeight: 44,
+        justifyContent: 'center',
+        paddingHorizontal: spacing.sm,
+        borderRadius: radius.default,
+        borderWidth: 1,
+        borderColor: theme.accentText,
+      }}>
       <Text style={[typography.caption, { color: theme.accentText, textAlign: 'center' }]}>{title}</Text>
     </Pressable>
   );

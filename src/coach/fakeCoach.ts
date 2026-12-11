@@ -51,9 +51,7 @@ function planTomorrow({ status, principle, tomorrow }: CoachInput<'adapt'>, obst
   if (status === 'Done') {
     return {
       noticing: `You took “${principle.toLowerCase()}” off the page and into your day. That part is yours now.`,
-      change: tomorrow
-        ? 'Nothing needs to change. Tomorrow’s plan stays just as it is.'
-        : 'This was the last day. Keep the parts that felt most like you.',
+      change: tomorrow ? 'Nothing needs to change. Tomorrow’s plan stays just as it is.' : 'This was the last day. Keep the parts that felt most like you.',
       nextAction: null,
     };
   }

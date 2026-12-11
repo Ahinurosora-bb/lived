@@ -153,7 +153,9 @@ export const bookThemes: Record<string, BookTheme> = {
   },
 };
 
+// Books the reader adds use the blue theme.
 export const defaultTheme = bookThemes['atomic-habits'];
+export const themeFor = (bookId?: string) => bookThemes[bookId ?? ''] ?? defaultTheme;
 
 // The calm, dark SOS screen (design/stitch/s13_sos_psychology_of_money).
 export const sosTheme: BookTheme = {
