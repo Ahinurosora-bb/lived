@@ -33,11 +33,15 @@ export type Reader = {
   skipped?: boolean;
 };
 
+// A 24-hour wait, started from the SOS screen.
+export type Pause = { at: string; until: string; item: string; price: string };
+
 type Saved = {
   bookId: string | null;
   days: Record<string, Records>;
   name?: string;
   readers?: Record<string, Reader>;
+  pauses?: Pause[];
   testDayOffset?: number; // testing only, see the Me tab
 };
 
@@ -166,6 +170,7 @@ function useStore() {
     updateDay,
     addTime,
     addNote,
+    addPause: (pause: Pause) => setSaved((s) => ({ ...s, pauses: [...(s.pauses ?? []), pause] })),
     jumpToTomorrow: () => {
       const testDayOffset = (saved.testDayOffset ?? 0) + 1;
       setDayOffset(testDayOffset);

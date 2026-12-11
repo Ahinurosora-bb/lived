@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { Welcome } from '@/components/Welcome';
 import { Lumi } from '@/components/Lumi';
+import { SOSButton } from '@/components/SOSButton';
 import { StreakDots } from '@/components/StreakDots';
 import { Body, Button, Caption, Choice, Heading, Label, LinkText, Row, Screen, Small, Tag, Title } from '@/components/ui';
 import { now, shortDate, today } from '@/lib/date';
@@ -31,10 +32,13 @@ export default function TodayScreen() {
 
   return (
     <Screen>
-      <View style={{ gap: spacing.xs }}>
-        <Label>{`${shortDate(today())} · Day ${current} of 14`}</Label>
-        <StreakDots streak={streak} />
-      </View>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <View style={{ flex: 1, gap: spacing.xs }}>
+          <Label>{`${shortDate(today())} · Day ${current} of 14`}</Label>
+          <StreakDots streak={streak} />
+        </View>
+        <SOSButton title={book.sos.button} />
+      </Row>
       <Title style={{ fontFamily: fonts.displayItalic }}>{name ? `${greeting}, ${name}.` : `${greeting}.`}</Title>
       <Row style={{ gap: spacing.md }}>
         <Lumi size={48} mood={mood} />

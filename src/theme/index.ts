@@ -140,3 +140,23 @@ export const bookThemes: Record<string, BookTheme> = {
 };
 
 export const defaultTheme = bookThemes['atomic-habits'];
+
+// The calm, dark SOS screen (design/stitch/s13_sos_psychology_of_money).
+export const sosTheme: BookTheme = {
+  dark: true,
+  surface: colors.ink,
+  raised: colors.ink,
+  text: colors.softWhite,
+  muted: 'rgba(255, 254, 250, 0.72)',
+  rule: 'rgba(255, 254, 250, 0.2)',
+  outline: 'rgba(255, 254, 250, 0.4)',
+  accent: colors.mutedGold,
+  accentText: colors.mutedGold,
+  tint: 'rgba(201, 169, 98, 0.22)',
+  onTint: colors.softWhite,
+  button: colors.ink,
+  onButton: colors.softWhite,
+  tabActive: colors.mutedGold,
+  cover: colors.mutedGold,
+  onCover: colors.ink,
+};
