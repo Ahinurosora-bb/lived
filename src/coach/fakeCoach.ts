@@ -136,4 +136,43 @@ function profile({ whyNow, moment, followUp, progress, firstDays }: CoachInput<'
   };
 }
 
-export const fakeCoach: { [T in TaskName]: (input: CoachInput<T>) => CoachOutput<T> } = { adapt, followUp, profile };
+// ---- Weekly review ----
+
+function weeklyReview({ name, week, days, nextFocus }: CoachInput<'weeklyReview'>): CoachOutput<'weeklyReview'> {
+  const done = days.filter((d) => d.status === 'Done');
+  const harder = days.filter((d) => d.status !== 'Done');
+  const hello = name ? `${name}, you` : 'You';
+  const principles = days.map((d) => d.principle.toLowerCase());
+  const helped = days.find((d) => d.helped.trim());
+  const hindered = harder.find((d) => d.hindered.trim());
+
+  // The obstacle that came up most often, if any came up twice.
+  const words = harder.map((d) => `${d.report} ${d.hindered}`);
+  const counts = OBSTACLES.map((o) => ({ o, n: words.filter((w) => o.words.test(w)).length })).sort((a, b) => b.n - a.n);
+
+  const quoteFrom = (d?: { report: string }) => (d && d.report.trim() && d.report.trim().length <= 160 ? [d.report.trim()] : []);
+
+  return {
+    explored: `${hello} spent ${week === 1 ? 'your first week' : 'this week'} with ${principles.slice(0, 2).join(', ')} and ${principles[principles.length - 1]}. You came back to report on ${days.length} days.`,
+    helped: helped
+      ? `You told me what helped with ${helped.principle.toLowerCase()}: “${helped.helped.trim()}”`
+      : done.length
+        ? `${done[done.length - 1].principle} seems to have found a place in your day.`
+        : 'You kept telling me the truth, even on days that didn’t go to plan. That is what makes the next plan better.',
+    hard: hindered
+      ? `On ${hindered.principle.toLowerCase()}, you said this got in the way: “${hindered.hindered.trim()}”`
+      : harder.length
+        ? `${harder[0].principle} had less room. Nothing about that needs fixing at once.`
+        : 'Nothing stood out as hard this week. Keep the actions small anyway.',
+    pattern:
+      counts[0].n >= 2
+        ? counts[0].o.noticing
+        : done.length >= 5
+          ? 'Small actions seem to suit you. I would keep them small, even when you feel ready for more.'
+          : 'I can’t see one clear pattern yet, and I would rather say so than guess.',
+    focus: nextFocus,
+    quotes: [...quoteFrom(done[0]), ...quoteFrom(harder[0])],
+  };
+}
+
+export const fakeCoach: { [T in TaskName]: (input: CoachInput<T>) => CoachOutput<T> } = { adapt, followUp, profile, weeklyReview };

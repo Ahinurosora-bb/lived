@@ -14,7 +14,7 @@ import { colors, fonts, radius, spacing, typography } from '@/theme';
 
 // Based on design/stitch/s10_journal: a bullet-journal day, then every entry.
 export default function Journal() {
-  const { book, records, saved } = useApp();
+  const { book, records, saved, reviews } = useApp();
   const params = useLocalSearchParams<{ day?: string }>();
   const written = Object.keys(records).map(Number).filter((d) => records[d].date || records[d].reflection?.trim());
   const [chosen, setChosen] = useState<number | null>(null);
@@ -34,10 +34,21 @@ export default function Journal() {
             <View>{written.includes(day + 1) && <LinkText title={`Day ${day + 1} →`} onPress={() => setChosen(day + 1)} />}</View>
           </Row>
           <AddNote key={day} day={day} />
+          <LinkText title="See the whole week" onPress={() => router.push({ pathname: '/progress/week', params: { week: day > 7 ? 2 : 1 } })} />
         </>
       ) : (
         <Title>Journal</Title>
       )}
+      {Object.keys(reviews).map((week) => (
+        <Pressable
+          key={week}
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/progress/review', params: { week } })}
+          style={{ borderWidth: 1, borderColor: colors.mutedGold, borderRadius: radius.default, padding: spacing.md, gap: spacing.xs }}>
+          <Label>{`A letter from Lumi · Week ${week}`}</Label>
+          <Quote>{reviews[Number(week)].explored}</Quote>
+        </Pressable>
+      ))}
       <AllEntries entries={entries} />
     </Screen>
   );

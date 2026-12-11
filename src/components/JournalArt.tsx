@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, Path, Pattern, Polygon, Rect } from 'react-native-svg';
 
@@ -9,15 +9,16 @@ const art = { coral: '#E8998D', blush: '#F2B5A7', lavender: '#B6AEDB', sage: '#A
 
 export function DotGrid() {
   const theme = useTheme();
+  const id = `dots${useId().replace(/\W/g, '')}`; // unique, as two journal screens can be open
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Svg width="100%" height="100%">
         <Defs>
-          <Pattern id="dots" width={16} height={16} patternUnits="userSpaceOnUse">
+          <Pattern id={id} width={16} height={16} patternUnits="userSpaceOnUse">
             <Circle cx={8} cy={8} r={1} fill={theme.dark ? theme.rule : art.dot} />
           </Pattern>
         </Defs>
-        <Rect width="100%" height="100%" fill="url(#dots)" />
+        <Rect width="100%" height="100%" fill={`url(#${id})`} />
       </Svg>
     </View>
   );

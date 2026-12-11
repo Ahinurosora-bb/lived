@@ -29,7 +29,27 @@ export const profileSchema = z.object({
 });
 export type Profile = z.infer<typeof profileSchema>;
 
+// The weekly mentor letter. `quotes` must be the reader's exact words.
+export const weeklyReviewSchema = z.object({
+  explored: z.string().min(1),
+  helped: z.string().min(1),
+  hard: z.string().min(1),
+  pattern: z.string().min(1),
+  focus: z.string().min(1),
+  quotes: z.array(z.string()).max(2),
+});
+export type WeeklyReview = z.infer<typeof weeklyReviewSchema>;
+
 export type CoachTasks = {
+  weeklyReview: {
+    input: {
+      name: string;
+      week: number;
+      days: { principle: string; status: Status; report: string; helped: string; hindered: string }[];
+      nextFocus: string;
+    };
+    output: WeeklyReview;
+  };
   followUp: {
     input: { bookTitle: string; answer: string };
     output: z.infer<typeof followUpSchema>;
@@ -58,4 +78,5 @@ export const outputSchemas: { [T in TaskName]: z.ZodType<CoachOutput<T>> } = {
   adapt: adaptSchema,
   followUp: followUpSchema,
   profile: profileSchema,
+  weeklyReview: weeklyReviewSchema,
 };

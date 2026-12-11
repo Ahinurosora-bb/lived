@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
-import type { CoachOutput, PlannedAction, Profile, Status } from '@/coach/types';
+import type { CoachOutput, PlannedAction, Profile, Status, WeeklyReview } from '@/coach/types';
 import { books, type Book } from '@/content';
 import { addDays, now, setDayOffset, today } from '@/lib/date';
 import { getStreak } from '@/lib/streak';
@@ -41,6 +41,7 @@ type Saved = {
   days: Record<string, Records>;
   name?: string;
   readers?: Record<string, Reader>;
+  reviews?: Record<string, Record<number, WeeklyReview>>; // by book, then week
   pauses?: Pause[];
   testDayOffset?: number; // testing only, see the Me tab
 };
@@ -170,6 +171,9 @@ function useStore() {
     updateDay,
     addTime,
     addNote,
+    reviews: (book && saved.reviews?.[book.id]) || {},
+    saveReview: (week: number, review: WeeklyReview) =>
+      setSaved((s) => (s.bookId ? { ...s, reviews: { ...s.reviews, [s.bookId]: { ...s.reviews?.[s.bookId], [week]: review } } } : s)),
     addPause: (pause: Pause) => setSaved((s) => ({ ...s, pauses: [...(s.pauses ?? []), pause] })),
     jumpToTomorrow: () => {
       const testDayOffset = (saved.testDayOffset ?? 0) + 1;

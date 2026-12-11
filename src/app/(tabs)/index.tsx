@@ -95,6 +95,10 @@ export default function TodayScreen() {
             </>
           )}
 
+          {!!record.status && current % 7 === 0 && (
+            <Button title={`Read your Week ${current / 7} letter`} onPress={() => router.push({ pathname: '/progress/review', params: { week: current / 7 } })} />
+          )}
+
           {noteDay && (
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.sm }}>
               <LinkText title="Coach’s note" onPress={() => router.push({ pathname: '/note', params: { day: noteDay } })} />
