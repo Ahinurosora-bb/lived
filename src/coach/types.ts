@@ -16,7 +16,28 @@ export const adaptSchema = z.object({
   nextAction: actionSchema.nullable(),
 });
 
+// One extra interview question that picks up on an answer.
+export const followUpSchema = z.object({ question: z.string().min(1), context: z.string().min(1) });
+
+// The Reader Profile. `patterns` are always shown as guesses.
+export const profileSchema = z.object({
+  whyNow: z.string().min(1),
+  situations: z.string().min(1),
+  patterns: z.string().min(1),
+  obstacles: z.string().min(1),
+  start: z.string().min(1),
+});
+export type Profile = z.infer<typeof profileSchema>;
+
 export type CoachTasks = {
+  followUp: {
+    input: { bookTitle: string; answer: string };
+    output: z.infer<typeof followUpSchema>;
+  };
+  profile: {
+    input: { bookTitle: string; whyNow: string; moment: string; followUp: string; progress: string; firstDays: string[] };
+    output: Profile;
+  };
   adapt: {
     input: {
       status: Status;
@@ -35,4 +56,6 @@ export type CoachOutput<T extends TaskName> = CoachTasks[T]['output'];
 
 export const outputSchemas: { [T in TaskName]: z.ZodType<CoachOutput<T>> } = {
   adapt: adaptSchema,
+  followUp: followUpSchema,
+  profile: profileSchema,
 };

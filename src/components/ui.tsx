@@ -174,6 +174,25 @@ export function TopBar({ title, onBack = goBack, backLabel = 'Close', right }: {
   );
 }
 
+// A single line of text.
+export function Field({ label, value, onChange, placeholder, keyboard }: { label: string; value: string; onChange: (text: string) => void; placeholder?: string; keyboard?: 'numeric' }) {
+  const theme = useTheme();
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <Label>{label}</Label>
+      <TextInput
+        value={value}
+        onChangeText={onChange}
+        accessibilityLabel={label}
+        placeholder={placeholder}
+        placeholderTextColor={theme.muted}
+        keyboardType={keyboard}
+        style={{ fontFamily: fonts.reading, fontSize: 18, minHeight: 44, color: theme.text, borderBottomWidth: 1, borderBottomColor: theme.outline }}
+      />
+    </View>
+  );
+}
+
 const LINE = 32;
 
 // Lined paper for writing on. The parent saves every change.

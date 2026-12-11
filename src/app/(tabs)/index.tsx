@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { Welcome } from '@/components/Welcome';
 import { Lumi } from '@/components/Lumi';
 import { StreakDots } from '@/components/StreakDots';
 import { Body, Button, Caption, Choice, Heading, Label, LinkText, Row, Screen, Small, Tag, Title } from '@/components/ui';
@@ -13,18 +14,10 @@ import { fonts, spacing, typography } from '@/theme';
 const CHOICES: Status[] = ['Done', 'Partly', 'Skipped'];
 
 export default function TodayScreen() {
-  const { book, records, current, isEvening, streak, missedYesterday } = useApp();
+  const { book, records, current, isEvening, streak, missedYesterday, name } = useApp();
   const theme = useTheme();
 
-  if (!book) {
-    return (
-      <Screen footer={<Button title="Choose a book" onPress={() => router.push('/books')} />}>
-        <Label>LIVED</Label>
-        <Title>Some books change the way you think. Let’s change the way you live.</Title>
-        <Body>Turn the ideas you read into the habits you practise, one day at a time.</Body>
-      </Screen>
-    );
-  }
+  if (!book) return <Welcome />;
 
   const day = book.days[current - 1];
   const record = records[current] ?? {};
@@ -42,7 +35,7 @@ export default function TodayScreen() {
         <Label>{`${shortDate(today())} · Day ${current} of 14`}</Label>
         <StreakDots streak={streak} />
       </View>
-      <Title style={{ fontFamily: fonts.displayItalic }}>{`${greeting}.`}</Title>
+      <Title style={{ fontFamily: fonts.displayItalic }}>{name ? `${greeting}, ${name}.` : `${greeting}.`}</Title>
       <Row style={{ gap: spacing.md }}>
         <Lumi size={48} mood={mood} />
         <Small style={{ flex: 1 }}>{line}</Small>

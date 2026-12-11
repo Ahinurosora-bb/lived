@@ -8,11 +8,11 @@ import { useTheme } from '@/state/useTheme';
 import { bookThemes, fonts, radius, spacing, typography } from '@/theme';
 
 export default function BooksScreen() {
-  const { book, current, chooseBook } = useApp();
+  const { book, current, saved, chooseBook } = useApp();
   const theme = useTheme();
   return (
     <Screen>
-      <Title>Your shelf</Title>
+      <Title>{book ? 'Your shelf' : 'What are you reading?'}</Title>
       <Label>Tap a book to live it</Label>
       {books.map((b) => (
         <Pressable
@@ -21,7 +21,11 @@ export default function BooksScreen() {
           accessibilityState={{ selected: b.id === book?.id }}
           onPress={() => {
             chooseBook(b.id);
-            router.navigate('/');
+            // A new book starts with a short interview. A book in progress opens on Today.
+            const reader = saved.readers?.[b.id];
+            const started = reader?.profile || reader?.skipped || Object.keys(saved.days[b.id] ?? {}).length > 0;
+            if (started) router.navigate('/');
+            else router.push('/interview');
           }}
           style={{ flexDirection: 'row', gap: spacing.md, paddingTop: spacing.md, borderTopWidth: 1, borderColor: theme.rule }}>
           <View style={{ width: 76, height: 114, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: bookThemes[b.id].cover }}>

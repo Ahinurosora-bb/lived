@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
-import type { CoachOutput, PlannedAction, Status } from '@/coach/types';
+import type { CoachOutput, PlannedAction, Profile, Status } from '@/coach/types';
 import { books, type Book } from '@/content';
 import { addDays, now, setDayOffset, today } from '@/lib/date';
 import { getStreak } from '@/lib/streak';
@@ -25,9 +25,19 @@ export type DayRecord = {
 };
 export type Records = Record<number, DayRecord>;
 
+// What the reader told Lumi before starting a book.
+export type Reader = {
+  answers: Record<string, string>;
+  followUp?: CoachOutput<'followUp'>;
+  profile?: Profile;
+  skipped?: boolean;
+};
+
 type Saved = {
   bookId: string | null;
   days: Record<string, Records>;
+  name?: string;
+  readers?: Record<string, Reader>;
   testDayOffset?: number; // testing only, see the Me tab
 };
 
@@ -131,9 +141,21 @@ function useStore() {
       return { ...s, days: { ...s.days, [s.bookId]: { ...days, [day]: record } } };
     });
 
+  const reader: Reader = (book && saved.readers?.[book.id]) || { answers: {} };
+  const updateReader = (change: Partial<Reader>) =>
+    setSaved((s) => {
+      if (!s.bookId) return s;
+      const before = s.readers?.[s.bookId] ?? { answers: {} };
+      return { ...s, readers: { ...s.readers, [s.bookId]: { ...before, ...change } } };
+    });
+
   return {
     loaded,
     saved,
+    reader,
+    updateReader,
+    name: saved.name?.trim() ?? '',
+    setName: (name: string) => setSaved((s) => ({ ...s, name })),
     book,
     records,
     current,

@@ -72,4 +72,68 @@ function adapt({ status, words, principle, tomorrow }: CoachInput<'adapt'>): Coa
   };
 }
 
-export const fakeCoach: { [T in TaskName]: (input: CoachInput<T>) => CoachOutput<T> } = { adapt };
+// ---- Discovery interview ----
+
+const TOPICS: { words: RegExp; mention: string; question: string; pattern: string; obstacle: string }[] = [
+  {
+    words: /\b(phone|instagram|scroll(ing|ed)?|youtube|reels?|social media|whatsapp)\b/i,
+    mention: 'your phone',
+    question: 'When does it usually start?',
+    pattern: 'Your phone may be filling the small gaps before you get to choose what goes there.',
+    obstacle: 'A phone within reach at the moments that matter.',
+  },
+  {
+    words: /\b(money|spen[dt](ing)?|b(uy|ought)|shopping|sav(e|ing|ings)|expensive)\b/i,
+    mention: 'money',
+    question: 'What was going on just before you decided?',
+    pattern: 'Some spending decisions may be about a feeling more than the thing itself.',
+    obstacle: 'Decisions made quickly, in the moment.',
+  },
+  {
+    words: /\b(stud(y|ying|ies)|exams?|college|class(es)?|assignments?|work|office|deadlines?)\b/i,
+    mention: 'your work or studies',
+    question: 'Which part of the day feels hardest to begin?',
+    pattern: 'Starting may cost you more energy than the task itself.',
+    obstacle: 'Full days that leave little room for something new.',
+  },
+  {
+    words: /\b(sleep|night|bed|late|tired|morning|wake|woke)\b/i,
+    mention: 'that time of day',
+    question: 'What usually happens in the half hour before?',
+    pattern: 'Your energy may decide more than your intentions do.',
+    obstacle: 'Being tired at the moment you planned to act.',
+  },
+  {
+    words: /\b(friends?|famil(y|ies)|people|partner|parents?|compar(e|ing|ed)|said yes)\b/i,
+    mention: 'other people',
+    question: 'What did you want to say or do in that moment?',
+    pattern: 'You may be giving other people’s expectations more weight than your own.',
+    obstacle: 'Wanting to keep everyone comfortable.',
+  },
+];
+
+// The reader's first sentence, in their own words.
+function firstSentence(text: string) {
+  const sentence = text.trim().split(/(?<=[.!?])\s|\n/)[0];
+  return sentence.length > 160 ? `${sentence.slice(0, 157).trimEnd()}…` : sentence;
+}
+
+function followUp({ answer }: CoachInput<'followUp'>): CoachOutput<'followUp'> {
+  const topic = TOPICS.find((t) => t.words.test(answer));
+  return topic
+    ? { question: `You mentioned ${topic.mention}. ${topic.question}`, context: 'A time, a place or a feeling is plenty.' }
+    : { question: 'What usually happens just before a moment like that?', context: 'Think of where you are, who is there, or how you feel.' };
+}
+
+function profile({ whyNow, moment, followUp, progress, firstDays }: CoachInput<'profile'>): CoachOutput<'profile'> {
+  const topic = TOPICS.find((t) => t.words.test(`${moment} ${followUp}`));
+  return {
+    whyNow: `In your words: “${firstSentence(whyNow)}”`,
+    situations: `“${firstSentence(moment)}” And just around it: “${firstSentence(followUp)}”`,
+    patterns: topic?.pattern ?? 'The moment itself may matter less than what happens right before it.',
+    obstacles: topic?.obstacle ?? 'I don’t know yet. Your first three evening reports will tell us.',
+    start: `Three small days to learn what fits: ${firstDays.join(', ')}. We’re heading towards “${firstSentence(progress)}”`,
+  };
+}
+
+export const fakeCoach: { [T in TaskName]: (input: CoachInput<T>) => CoachOutput<T> } = { adapt, followUp, profile };
