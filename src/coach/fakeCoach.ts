@@ -1,4 +1,4 @@
-import type { CoachInput, CoachOutput, TaskName } from './types';
+import type { CoachInput, CoachOutput, TaskName } from './types.ts';
 
 // A stand-in for the AI coach: simple keyword rules, no network.
 // It always answers in the same shape the real coach will use.
@@ -33,9 +33,21 @@ const OBSTACLES: Obstacle[] = [
   },
 ];
 
-function adapt({ status, words, principle, tomorrow }: CoachInput<'adapt'>): CoachOutput<'adapt'> {
-  const obstacle = OBSTACLES.find((o) => o.words.test(words));
+function adapt(input: CoachInput<'adapt'>): CoachOutput<'adapt'> {
+  const { day, status, words, recent } = input;
+  const hard = [...recent, { status, words }].filter((r) => r.status !== 'Done');
+  const times = (o: Obstacle) => hard.filter((r) => o.words.test(r.words)).length;
+  const obstacle = status === 'Done' ? undefined : OBSTACLES.find((o) => o.words.test(words));
+  const note = planTomorrow(input, obstacle);
 
+  if (obstacle && times(obstacle) > 1) note.noticing = `This has come up more than once. ${note.noticing}`;
+
+  // Three-day calibration: what got in the way most often shapes Days 4 to 14.
+  const common = day === 3 ? [...OBSTACLES].sort((a, b) => times(b) - times(a))[0] : undefined;
+  return { ...note, lastingTip: common && times(common) > 0 ? common.tip : null };
+}
+
+function planTomorrow({ status, principle, tomorrow }: CoachInput<'adapt'>, obstacle?: Obstacle): Omit<CoachOutput<'adapt'>, 'lastingTip'> {
   if (status === 'Done') {
     return {
       noticing: `You took “${principle.toLowerCase()}” off the page and into your day. That part is yours now.`,

@@ -10,10 +10,12 @@ export const actionSchema = z.object({
 export type PlannedAction = z.infer<typeof actionSchema>;
 
 // The Coach's Note. `nextAction` is null when tomorrow's plan stays as it is.
+// `lastingTip` is set after Day 3 (the calibration) and shown on Days 4 to 14.
 export const adaptSchema = z.object({
   noticing: z.string().min(1),
   change: z.string().min(1),
   nextAction: actionSchema.nullable(),
+  lastingTip: z.string().min(1).nullable(),
 });
 
 // One extra interview question that picks up on an answer.
@@ -60,8 +62,10 @@ export type CoachTasks = {
   };
   adapt: {
     input: {
+      day: number;
       status: Status;
       words: string;
+      recent: { status: Status; words: string }[]; // the last few reports, never the whole journal
       principle: string;
       // Missing on day 14, when there is no tomorrow to adjust.
       tomorrow?: { objective: string; action: PlannedAction; easier: { what: string; when: string } };

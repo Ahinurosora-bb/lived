@@ -26,6 +26,8 @@ export default function Lesson() {
   const reflection = record.reflection ?? '';
   const action = actionFor(book, records, current, missedYesterday);
 
+  const tip = records[3]?.note?.lastingTip; // learned during the first three days
+
   const finish = () => {
     updateDay(current, { date: today(), action });
     router.replace('/');
@@ -121,6 +123,7 @@ export default function Lesson() {
           <Title>{action.what}</Title>
           <ActionRow label="When" text={action.when} />
           <ActionRow label="How" text={action.how} />
+          {current > 3 && tip && tip !== action.how && <ActionRow label="For you" text={tip} />}
           <ActionRow label="Why" text={day.action.why} />
           <ActionRow label="Notice" text={day.action.notice} />
           <ActionRow label="Effort" text={`Up to ${day.action.minutes} min`} />

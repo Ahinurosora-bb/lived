@@ -41,6 +41,14 @@ export default function Note() {
         <Body>{note.change}</Body>
       </Section>
 
+      {note.lastingTip && (
+        <Section line margin={<Body style={{ color: theme.accentText }}>3</Body>}>
+          <Label>From your first three days</Label>
+          <Body>{note.lastingTip}</Body>
+          <Caption>I’ll keep this beside every action from here.</Caption>
+        </Section>
+      )}
+
       <View style={{ borderWidth: 1, borderColor: theme.outline, borderRadius: radius.default, backgroundColor: theme.raised, padding: spacing.md, gap: spacing.xs }}>
         <Label style={{ color: theme.accentText }}>Unchanged objective</Label>
         <Small style={{ color: theme.text }}>{`${lesson.objective}.`}</Small>

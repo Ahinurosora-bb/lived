@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { coach } from '@/coach';
 import { Lumi } from '@/components/Lumi';
 import { Body, Label, LinkText, Rule, Screen, Small, Title } from '@/components/ui';
 import { useApp } from '@/state/store';
@@ -35,7 +36,7 @@ export default function MeScreen() {
       <Body>{String(streak.count)}</Body>
       <Small>{streak.freezeLeft ? 'One streak freeze is ready this week. It covers a missed day by itself.' : 'Your streak freeze covered a missed day. A new one arrives next week.'}</Small>
       <Rule />
-      <Small>Your words are saved only on this phone.</Small>
+      <Small>{coach.isOnline ? 'Your journal is saved on this phone. Your interview answers and recent reports are sent to your coach when Lumi writes to you.' : 'Your words are saved only on this phone.'}</Small>
       {__DEV__ && (
         <>
           <Rule />

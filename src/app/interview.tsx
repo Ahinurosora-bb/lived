@@ -83,6 +83,7 @@ export default function Interview() {
         <>
           <Title>{question.question}</Title>
           <Small>{question.context}</Small>
+          {coach.isOnline && <Small>Your answers are sent to your coach’s server to write your profile.</Small>}
           <Writing label={question.question} value={answer} onChange={(text) => updateReader({ answers: { ...reader.answers, [question.id]: text } })} />
         </>
       )}
