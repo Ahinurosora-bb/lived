@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { coach } from '@/coach';
+import { SupportLine } from '@/components/SupportLine';
 import { Button, Field, goBack, LinkText, Screen, Small, Title, TopBar, Writing } from '@/components/ui';
 import { useApp } from '@/state/store';
 import { useTheme } from '@/state/useTheme';
@@ -102,6 +103,7 @@ export default function Interview() {
           <Small>{question.context}</Small>
           {coach.isOnline && <Small>Your answers are sent to your coach’s server to write your profile.</Small>}
           <Writing label={question.question} value={answer} onChange={(text) => updateReader({ answers: { ...reader.answers, [question.id]: text } })} />
+          <SupportLine text={answer} />
         </>
       )}
     </Screen>

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { Lumi } from '@/components/Lumi';
+import { SupportLine } from '@/components/SupportLine';
 import { Body, Button, Caption, Label, Quote, Row, Screen, Small, Title, TopBar } from '@/components/ui';
 import { useApp } from '@/state/store';
 import { useTheme } from '@/state/useTheme';
@@ -27,6 +28,8 @@ export default function Note() {
         <Label>You reported</Label>
         <Quote>{record.report ?? ''}</Quote>
       </Section>
+
+      <SupportLine text={[record.reflection, record.report, ...Object.values(record.reportExtras ?? {})].join(' ')} />
 
       <Section line margin={<Lumi mood="Thoughtful" />}>
         <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>

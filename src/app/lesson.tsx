@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Lumi } from '@/components/Lumi';
+import { SupportLine } from '@/components/SupportLine';
 import { Body, Button, Caption, Label, Row, Screen, Small, Tag, Title, TopBar, Writing } from '@/components/ui';
 import { clock, now, today } from '@/lib/date';
 import { actionFor, useApp } from '@/state/store';
@@ -98,6 +99,7 @@ export default function Lesson() {
             saved={record.reflectedAt && `Saved · ${clock(record.reflectedAt)}`}
             onChange={(reflection) => updateDay(current, { reflection, reflectedAt: now().toISOString() })}
           />
+          <SupportLine text={[reflection, ...Object.values(record.optional ?? {})].join(' ')} />
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ expanded: showOptional }}

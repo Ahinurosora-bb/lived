@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { coach } from '@/coach';
+import { SupportLine } from '@/components/SupportLine';
 import { Button, Caption, Choice, Heading, Label, LinkText, Row, Screen, Small, Title, TopBar, Writing } from '@/components/ui';
 import { now } from '@/lib/date';
 import { actionFor, useApp, type DayRecord, type Status } from '@/state/store';
@@ -66,6 +67,7 @@ export default function Report() {
       <Heading style={{ paddingTop: spacing.md }}>What happened?</Heading>
       <Writing label="What happened?" lines={4} value={words} onChange={(report) => updateDay(current, { report })} />
 
+      <SupportLine text={allWords(record)} />
       {coach.isOnline && <Caption>Lumi reads this report and your last two to plan tomorrow. They are sent to your coach’s server.</Caption>}
       <Label>Optional</Label>
       {EXTRAS.map((question) =>

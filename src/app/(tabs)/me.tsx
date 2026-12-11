@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { coach } from '@/coach';
@@ -8,7 +9,8 @@ import { useApp } from '@/state/store';
 import { spacing } from '@/theme';
 
 export default function MeScreen() {
-  const { book, current, streak, reader, name, reminders, jumpToTomorrow } = useApp();
+  const { book, current, streak, reader, name, reminders, jumpToTomorrow, deleteEverything } = useApp();
+  const [confirming, setConfirming] = useState(false);
   return (
     <Screen>
       <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.lg }}>
@@ -48,6 +50,22 @@ export default function MeScreen() {
           ? 'Your journal is saved on this phone. Your interview answers and recent reports are sent to your coach when Lumi writes to you.'
           : 'Your words are saved only on this phone.'}
       </Small>
+      {confirming ? (
+        <>
+          <Body>Delete your journal, profile and progress from this phone? This can’t be undone.</Body>
+          <LinkText
+            title="Yes, delete everything"
+            onPress={() => {
+              setConfirming(false);
+              deleteEverything();
+              router.navigate('/');
+            }}
+          />
+          <LinkText title="Keep my words" onPress={() => setConfirming(false)} />
+        </>
+      ) : (
+        <LinkText title="Delete all my data" onPress={() => setConfirming(true)} />
+      )}
       {__DEV__ && (
         <>
           <Rule />

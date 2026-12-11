@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import type { CoachOutput, PlannedAction, Profile, Status, WeeklyReview } from '@/coach/types';
 import { books, type Book } from '@/content';
 import { addDays, now, setDayOffset, today } from '@/lib/date';
+import { cancelAll } from '@/lib/notifications';
 import { changeReminders, defaultReminders, type ReminderSettings } from '@/lib/reminders';
 import { getStreak } from '@/lib/streak';
 
@@ -190,6 +191,12 @@ function useStore() {
     setReminders: (change: Partial<ReminderSettings>) =>
       setSaved((s) => ({ ...s, reminders: changeReminders(s.reminders ?? defaultReminders, change, new Date()) })),
     addPause: (pause: Pause) => setSaved((s) => ({ ...s, pauses: [...(s.pauses ?? []), pause] })),
+    // Removes everything: journal, profile, own books and waiting reminders.
+    deleteEverything: async () => {
+      setDayOffset(0);
+      setSaved(empty);
+      await Promise.all([AsyncStorage.multiRemove([KEY, `${KEY}-backup`]), cancelAll('sos-')]).catch(console.warn);
+    },
     jumpToTomorrow: () => {
       const testDayOffset = (saved.testDayOffset ?? 0) + 1;
       setDayOffset(testDayOffset);
