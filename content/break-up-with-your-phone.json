@@ -1,0 +1,548 @@
+{
+  "id": "break-up-with-your-phone",
+  "title": "How to Break Up with Your Phone",
+  "shortTitle": "Break Up with Your Phone",
+  "author": "Catherine Price",
+  "description": "Build a calmer, more intentional relationship with your phone.",
+  "outcome": "Your phone agreement",
+  "sos": {
+    "button": "Urge? Pause.",
+    "title": "Urge? Pause.",
+    "intro": "One slow breath first. Then three questions.",
+    "asksForItem": false,
+    "questions": [
+      {
+        "text": "Do you know what you are picking it up for?",
+        "source": "Part II, Week 1 · What for?",
+        "pauseIf": "no"
+      },
+      {
+        "text": "Are you feeling bored, stuck or anxious?",
+        "source": "Part II, Week 1 · Why now?",
+        "pauseIf": "yes"
+      },
+      {
+        "text": "Is there something else you would rather do?",
+        "source": "Part II, Week 1 · What else?",
+        "pauseIf": "yes"
+      }
+    ],
+    "pause": {
+      "title": "Put it down for five minutes.",
+      "body": "Leave it face down in another spot. Breathe, look around, and do the other thing first. The phone will still be there.",
+      "source": "Part II, Week 1"
+    },
+    "proceed": {
+      "title": "Go ahead, on purpose.",
+      "body": "You know why you are here. Do that one thing, then put the phone away.",
+      "source": "Part II, Week 1"
+    },
+    "remindTomorrow": false
+  },
+  "days": [
+    {
+      "day": 1,
+      "stage": "Recognise",
+      "principleId": "PH-P01",
+      "principle": "Know your numbers",
+      "title": "Guess, then look",
+      "teaser": "Find out how much of your day your phone really takes.",
+      "explanation": [
+        "Most of us are poor judges of our own phone use. Picking it up has become so automatic that the moments do not register, a bit like blinking.",
+        "The book begins with a comparison. You guess first, then look at the real number. There is nothing to fix today and nobody to impress. The gap between the two is simply interesting, and curiosity is a better place to start than guilt."
+      ],
+      "example": "One person guessed an hour a day. The phone's own report said nearly three.",
+      "why": "You can only choose differently about time you can see.",
+      "takeaway": "Start with a fact, not a feeling.",
+      "question": "What is your guess: how many pickups today, and how many hours?",
+      "context": "Guess before you check. Wrong guesses are useful.",
+      "optional": [
+        "When do you think you use it most?",
+        "What number would you be happy with?"
+      ],
+      "objective": "Compare how much you think you use your phone with how much you do",
+      "action": {
+        "what": "Open your phone's screen-time report and write down today's pickups and hours.",
+        "when": "After you finish this lesson",
+        "how": "On iPhone: Settings, Screen Time. On Android: Digital Wellbeing.",
+        "why": "A real number gives you a starting point.",
+        "notice": "How far off was your guess?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Write down your guess only. Check the real number tomorrow.",
+        "when": "Right now, before you close the app"
+      },
+      "source": "Part II, Week 1",
+      "type": "From the book"
+    },
+    {
+      "day": 2,
+      "stage": "Recognise",
+      "principleId": "PH-P02",
+      "principle": "Love and dislike",
+      "title": "What you love and what you do not",
+      "teaser": "This is a relationship. Describe it honestly.",
+      "explanation": [
+        "Phones are not the enemy. They find the way home, hold our photos and bring far-off people close. They also take things: attention, sleep, the thread of a thought.",
+        "The book asks you to write down both sides. Knowing what you love tells you what to protect. Knowing what you do not love tells you where to begin. A good ending here is not \"no phone\". It is a phone that earns its place."
+      ],
+      "example": "\"I love video calls with my grandmother. I do not love the half hour that vanishes afterwards.\"",
+      "why": "Clear likes and dislikes make later choices easier.",
+      "takeaway": "Keep what you love. Question the rest.",
+      "question": "What do you love about your phone, and what do you not?",
+      "context": "Try for two of each.",
+      "optional": [
+        "How do you feel after a long session on it?",
+        "What did you do before you had it?"
+      ],
+      "objective": "Separate what your phone gives you from what it takes",
+      "action": {
+        "what": "Choose one thing you love about your phone and use it for only that, then put it down.",
+        "when": "The next time you pick it up for fun",
+        "how": "Say the purpose before you unlock it.",
+        "why": "It shows you the phone can be a tool.",
+        "notice": "Was it easy to stop at one thing?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Say out loud why you are picking up your phone, once.",
+        "when": "The next time you unlock it"
+      },
+      "source": "Part II, Week 1",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 3,
+      "stage": "Understand",
+      "principleId": "PH-P03",
+      "principle": "Notice the urge",
+      "title": "Catch the reach",
+      "teaser": "Notice the second before your hand moves.",
+      "explanation": [
+        "Before every pickup there is usually a feeling. Boredom, worry, loneliness, a hard sentence in an essay. The phone arrives as an answer before we have heard the question.",
+        "For one day, the practice is to notice. What were you doing? What did you feel just before, and just after? Also notice your body: the bent neck, the held breath. You are not trying to stop. You are learning your own pattern."
+      ],
+      "example": "\"I reach for it whenever a page gets difficult. It is not boredom. It is effort.\"",
+      "why": "Once you know the trigger, you can answer the real need.",
+      "takeaway": "The urge is information.",
+      "question": "Think of your last pickup. What were you feeling just before it?",
+      "context": "Bored, curious, anxious, lonely, stuck...",
+      "optional": [
+        "Did the phone fix that feeling?",
+        "Where are you when it happens most?"
+      ],
+      "objective": "Notice the situations and feelings that lead to phone use",
+      "action": {
+        "what": "Wrap an elastic band round your phone. Each time you feel it, ask: \"Why now?\"",
+        "when": "From your next pickup until bedtime",
+        "how": "You can still use the phone. Just notice first.",
+        "why": "A small bump wakes you up from autopilot.",
+        "notice": "Which feeling showed up most often?",
+        "minutes": 1
+      },
+      "easier": {
+        "what": "Notice just one pickup and name the feeling before it.",
+        "when": "The next time you are waiting for something"
+      },
+      "source": "Part II, Week 1",
+      "type": "From the book"
+    },
+    {
+      "day": 4,
+      "stage": "Reflect",
+      "principleId": "PH-P04",
+      "principle": "What for, why now, what else",
+      "title": "Three small questions",
+      "teaser": "What for? Why now? What else?",
+      "explanation": [
+        "When you feel the pull, the book suggests a short check made of three questions. What am I picking this up for? Why now, and not in ten minutes? What else could I do instead?",
+        "You may still decide to pick it up, and that is fine. The aim is to turn a reflex into a choice. Even a two-second pause is enough for the thinking part of you to arrive."
+      ],
+      "example": "\"What for? To see if they replied. Why now? I am nervous. What else? Walk to the window.\" Sometimes the window wins.",
+      "why": "A pause gives you your choice back.",
+      "takeaway": "Ask before you unlock.",
+      "question": "What else could you do in the moments when you usually scroll?",
+      "context": "Make a short list for your future self.",
+      "optional": [
+        "Which of the three questions is hardest for you?",
+        "What are you usually hoping to find?"
+      ],
+      "objective": "Put a pause between the urge and the phone",
+      "action": {
+        "what": "Change your lock screen to three words: \"What? Why? Else?\"",
+        "when": "The next time you have two quiet minutes",
+        "how": "Write it on paper, photograph it and set it as wallpaper.",
+        "why": "The reminder sits exactly where the habit happens.",
+        "notice": "Did you answer the questions, or rush past?",
+        "minutes": 4
+      },
+      "easier": {
+        "what": "Ask the three questions once before unlocking.",
+        "when": "When you next sit down on public transport or in a chair"
+      },
+      "source": "Part II, Week 1",
+      "type": "From the book"
+    },
+    {
+      "day": 5,
+      "stage": "Practise",
+      "principleId": "PH-P05",
+      "principle": "Take back social media",
+      "title": "Move social media out of reach",
+      "teaser": "You can keep the account and lose the shortcut.",
+      "explanation": [
+        "Feeds are built to have no natural end. The book compares them to junk food: fine in small amounts, hard to stop once open, and rarely as satisfying as we hoped.",
+        "Its suggestion is to delete the apps, not the accounts. You can still visit through a browser, on purpose. The extra steps are the point. They give you time to ask whether you want to."
+      ],
+      "example": "Someone deleted one app for a weekend, and noticed their thumb still tapping the empty space where it had been.",
+      "why": "A few extra seconds are enough to break a reflex.",
+      "takeaway": "Add steps between you and the feed.",
+      "question": "Which app would you miss least if it vanished for a day?",
+      "context": "And which one takes the most from you?",
+      "optional": [
+        "What are you hoping for when you open it?",
+        "What real-life fun beats it easily?"
+      ],
+      "objective": "Make social media a deliberate choice",
+      "action": {
+        "what": "Remove one social app from your phone until tomorrow evening. Your account stays.",
+        "when": "Right after your next meal",
+        "how": "Check you know your password first. Use the browser if you need it.",
+        "why": "You will learn how much was habit.",
+        "notice": "How often did your thumb go looking for it?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Move one social app off your home screen and into a folder on the last page.",
+        "when": "Before you next leave the house"
+      },
+      "source": "Part II, Week 1",
+      "type": "From the book"
+    },
+    {
+      "day": 6,
+      "stage": "Practise",
+      "principleId": "PH-P06",
+      "principle": "Plan real-life joy",
+      "title": "Fill the space with something real",
+      "teaser": "Empty time goes to the phone unless it has a better offer.",
+      "explanation": [
+        "If you simply use your phone less, you get a gap. Gaps are uncomfortable, and the fastest way to fill one is to pick the phone back up.",
+        "So the book asks what you enjoy when no screen is involved. Things you loved as a child, people you want to see, a skill you keep meaning to learn. Having an answer ready makes the gap something to look forward to."
+      ],
+      "example": "A list on the fridge: draw badly, call Dad, walk to the river, learn one card trick.",
+      "why": "It is easier to move towards something than away from something.",
+      "takeaway": "Plan the fun, or the phone will.",
+      "question": "What have you always loved doing that needs no screen?",
+      "context": "Think back to when you were ten, too.",
+      "optional": [
+        "Who would you like to see more?",
+        "When did you last lose track of time happily?"
+      ],
+      "objective": "Know what you want to do with the time you get back",
+      "action": {
+        "what": "Do one thing from your list for ten minutes, with your phone in another room.",
+        "when": "When you would normally start scrolling",
+        "how": "Choose something you can begin without buying or planning.",
+        "why": "Real enjoyment is the best replacement.",
+        "notice": "How long did ten minutes feel?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Write three off-phone things you enjoy and stick the list near your bed.",
+        "when": "After dinner"
+      },
+      "source": "Part II, Week 1",
+      "type": "From the book"
+    },
+    {
+      "day": 7,
+      "stage": "Practise",
+      "principleId": "PH-P07",
+      "principle": "Get physical",
+      "title": "Come back to your body",
+      "teaser": "You are more than a head looking at a screen.",
+      "explanation": [
+        "Time on a phone is oddly bodiless. We forget we have shoulders until they ache.",
+        "The book suggests doing something physical and enjoyable, not as exercise to tick off but as a way to feel present. A walk without the phone is enough. Notice your feet, the air, the sounds. Movement also supports the kind of focus that scrolling wears down."
+      ],
+      "example": "A ten-minute walk with empty pockets. The first two feel strange. Then you hear birds.",
+      "why": "Being in your body makes it easier to notice what you need.",
+      "takeaway": "Go for a walk with empty pockets.",
+      "question": "How does your body feel after a long time on your phone?",
+      "context": "Neck, eyes, breath, mood.",
+      "optional": [
+        "What movement do you enjoy?",
+        "Where could you go for ten minutes?"
+      ],
+      "objective": "Use movement to reconnect with the moment",
+      "action": {
+        "what": "Take a ten-minute walk or stretch without your phone.",
+        "when": "When you finish work or class",
+        "how": "Tell someone where you are going if you need to. Leave the phone behind.",
+        "why": "It proves you can be unreachable for ten minutes.",
+        "notice": "What did you notice that you would have missed?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Stand up, roll your shoulders and take five slow breaths away from your phone.",
+        "when": "The next time you put your phone down"
+      },
+      "source": "Part II, Week 1",
+      "type": "From the book"
+    },
+    {
+      "day": 8,
+      "stage": "Practise",
+      "principleId": "PH-P08",
+      "principle": "Quiet notifications",
+      "title": "Say no to notifications",
+      "teaser": "Let your phone wait for you, not the other way round.",
+      "explanation": [
+        "A buzz is a small promise that something new is waiting. It might be nothing, and that uncertainty is exactly what makes it hard to ignore. Over time even a silent phone on the table keeps us half listening.",
+        "The book's advice is bold: turn nearly all of them off. Keep calls, messages from real people and calendar reminders. Everything else can wait until you choose to look."
+      ],
+      "example": "After one evening of switching things off, a phone that buzzed eighty times a day buzzed nine times.",
+      "why": "Each alert you remove is a decision you get back.",
+      "takeaway": "Only people get to interrupt you.",
+      "question": "Which notifications have truly helped you this week?",
+      "context": "Be strict. Helped, not entertained.",
+      "optional": [
+        "Which one makes you most anxious?",
+        "Who do you really need to hear from at once?"
+      ],
+      "objective": "Decide what is allowed to interrupt you",
+      "action": {
+        "what": "Turn off notifications for every app except calls, messages, calendar and LIVED if you like it.",
+        "when": "During your next break",
+        "how": "Settings, Notifications. Go down the list quickly.",
+        "why": "Fewer cues mean fewer automatic pickups.",
+        "notice": "Did the quiet feel calm or strange?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "Turn off notifications for the next two apps that buzz.",
+        "when": "Each time one of them buzzes"
+      },
+      "source": "Part II, Week 2",
+      "type": "From the book"
+    },
+    {
+      "day": 9,
+      "stage": "Practise",
+      "principleId": "PH-P09",
+      "principle": "Tidy your apps",
+      "title": "Tidy your home screen",
+      "teaser": "Keep tools in front. Put temptations away.",
+      "explanation": [
+        "Some apps help you do a thing and let you go. Maps, camera, the bank. Others are designed to keep you. They do not belong side by side.",
+        "The book sorts apps by two questions: does it improve my life, and does it steal my attention? Only helpful, low-temptation tools get the home screen. The tempting ones move to a folder further back, or go."
+      ],
+      "example": "A first page with eight plain tools and a lot of wallpaper. Unlock, use, leave.",
+      "why": "What you see first is what you do first.",
+      "takeaway": "Give your home screen only to tools.",
+      "question": "Which apps help you, and which ones keep you?",
+      "context": "Name a few of each.",
+      "optional": [
+        "Which app would you not install again today?",
+        "What do you open without meaning to?"
+      ],
+      "objective": "Arrange your phone so that tools come before temptations",
+      "action": {
+        "what": "Clear your home screen so that only useful tools remain.",
+        "when": "While you wait for something today",
+        "how": "Long-press, remove from home screen. Nothing needs deleting.",
+        "why": "A calm first screen gives you a second to think.",
+        "notice": "What did your thumb try to open first?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "Move your single most tempting app to the last page.",
+        "when": "The next time you open it"
+      },
+      "source": "Part II, Week 2",
+      "type": "From the book"
+    },
+    {
+      "day": 10,
+      "stage": "Practise",
+      "principleId": "PH-P10",
+      "principle": "Change where it charges",
+      "title": "Change where it sleeps",
+      "teaser": "The bedroom is the easiest place to win.",
+      "explanation": [
+        "If your phone is within reach of your pillow, it will be the last thing you see at night and the first in the morning. That is not weakness. It is distance.",
+        "So change the distance. Give the phone a charging place outside the bedroom, or at least across the room. If it is your alarm, a cheap clock does the same job without the feed attached."
+      ],
+      "example": "A charger moved to the kitchen. A book moved to the pillow. Both got used.",
+      "why": "Changing one location protects two parts of your day.",
+      "takeaway": "Give your phone its own bed, in another room.",
+      "question": "What are the last and first things you do with your phone each day?",
+      "context": "Describe last night and this morning.",
+      "optional": [
+        "What would you like those moments to be?",
+        "What makes moving the charger difficult?"
+      ],
+      "objective": "Change the phone's night-time environment",
+      "action": {
+        "what": "Charge your phone outside your bedroom tonight.",
+        "when": "When you start getting ready for bed",
+        "how": "Set up an alarm clock, or leave the phone loud in the hallway.",
+        "why": "Distance does what willpower cannot.",
+        "notice": "How was your first ten minutes awake?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Charge your phone across the room, where you must stand up to reach it.",
+        "when": "When you get into bed"
+      },
+      "source": "Part II, Week 2",
+      "type": "From the book"
+    },
+    {
+      "day": 11,
+      "stage": "Internalise",
+      "principleId": "PH-P11",
+      "principle": "Better triggers",
+      "title": "Set up better triggers",
+      "teaser": "Make it easy to do what you say you want to do.",
+      "explanation": [
+        "Taking cues away is half the job. The other half is adding cues for what you would rather be doing.",
+        "If you want to read at night, the book goes on the pillow. If you want to play music, the guitar comes out of its case. The book describes this as moving from a negative goal, less phone, to a positive one: living the way you meant to."
+      ],
+      "example": "A sketchbook left open with a pencil on top gets drawn in. A closed one on a shelf does not.",
+      "why": "A good trigger quietly invites you into the life you want.",
+      "takeaway": "Put the invitation where you will see it.",
+      "question": "What do you keep saying you would do if you had time?",
+      "context": "Choose one thing that would make an ordinary evening better.",
+      "optional": [
+        "What object belongs to it?",
+        "When does your hand usually go looking for the phone?"
+      ],
+      "objective": "Create a trigger for something you would rather do",
+      "action": {
+        "what": "Put one object you would rather use exactly where your phone normally sits.",
+        "when": "Before your evening starts",
+        "how": "A book, a puzzle, a pen and paper, an instrument.",
+        "why": "Your hand will find it instead.",
+        "notice": "Did you pick it up?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Leave one book or notebook open on your table.",
+        "when": "When you get up from the table"
+      },
+      "source": "Part II, Week 2",
+      "type": "From the book"
+    },
+    {
+      "day": 12,
+      "stage": "Internalise",
+      "principleId": "PH-P12",
+      "principle": "No-phone zones",
+      "title": "Draw a no-phone zone",
+      "teaser": "A clear rule saves a hundred small decisions.",
+      "explanation": [
+        "\"I should use it less at dinner\" has to be decided again at every dinner. \"No phones at this table\" was decided once.",
+        "The book recommends choosing places, and times, where the phone simply does not come. The table and the bedroom are good first choices. It also suggests a wake-up time for the phone: an hour in the morning before which it stays asleep."
+      ],
+      "example": "A bowl by the door where everyone drops their phone before eating.",
+      "why": "Boundaries made in advance do not need willpower later.",
+      "takeaway": "Decide the place once and stop deciding.",
+      "question": "Which place or hour would feel better without a phone in it?",
+      "context": "Start with the one you would enjoy most.",
+      "optional": [
+        "Who else would it affect?",
+        "What exception would you allow?"
+      ],
+      "objective": "Set a physical or time boundary for your phone",
+      "action": {
+        "what": "Choose one no-phone zone and keep it until bedtime.",
+        "when": "At your very next meal",
+        "how": "Say it out loud to anyone who shares the space.",
+        "why": "A zone makes the rule about the place, not about you.",
+        "notice": "What filled the space?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Keep your phone out of one room for thirty minutes.",
+        "when": "When you next enter that room"
+      },
+      "source": "Part II, Week 2",
+      "type": "From the book"
+    },
+    {
+      "day": 13,
+      "stage": "Internalise",
+      "principleId": "PH-P13",
+      "principle": "Full attention",
+      "title": "Be all the way there",
+      "teaser": "Someone in front of you is offering you their time.",
+      "explanation": [
+        "A phone on the table, even face down, says: something better might come along. The book uses the word phubbing, a mix of phone and snubbing, for the small ways we leave a conversation without leaving the room.",
+        "A useful test: does the phone add to this moment for everyone here? Showing a photo might. Checking a score probably does not."
+      ],
+      "example": "Two friends stack their phones at the edge of the table. The conversation gets past the weather.",
+      "why": "Attention is one of the kindest things you can give.",
+      "takeaway": "If it does not add to the moment, put it away.",
+      "question": "Who deserves more of your attention than your phone has been letting them have?",
+      "context": "A name, and a recent moment.",
+      "optional": [
+        "How do you feel when someone does this to you?",
+        "What do you fear missing?"
+      ],
+      "objective": "Give people your full attention",
+      "action": {
+        "what": "Have one conversation with your phone completely out of sight.",
+        "when": "The next time someone sits down with you",
+        "how": "In your bag or another room, not on the table.",
+        "why": "Out of sight frees both of you.",
+        "notice": "What did you notice about them?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Put your phone away for the first five minutes of one conversation.",
+        "when": "When you next say hello to someone"
+      },
+      "source": "Part II, Week 2",
+      "type": "From the book"
+    },
+    {
+      "day": 14,
+      "stage": "Internalise",
+      "principleId": "PH-P14",
+      "principle": "A lasting relationship",
+      "title": "Your phone agreement",
+      "teaser": "Write the terms of your new relationship.",
+      "explanation": [
+        "A break only lasts if there is something on the other side of it. The book closes by asking you to describe healthy phone habits in your own words, and to check in with yourself regularly.",
+        "Your agreement can be short. What is the phone for? Where does it sleep? What gets to interrupt you? What will you do when you slip? Because you will, and that is when an agreement helps."
+      ],
+      "example": "\"My phone sleeps in the hall. People can interrupt me, apps cannot. When I slip, I start again at the next meal.\"",
+      "why": "Writing it down turns two weeks of experiments into a way of living.",
+      "takeaway": "Your phone works for you. Put that in writing.",
+      "question": "What is your phone agreement?",
+      "context": "What it is for, where it sleeps, what may interrupt you, and how you will start again after a slip.",
+      "optional": [
+        "Which change are you proudest of?",
+        "What will be hardest to keep?"
+      ],
+      "objective": "Write your own phone agreement and plan a check-in",
+      "action": {
+        "what": "Set a monthly reminder called \"How are we doing, phone?\"",
+        "when": "As soon as you finish writing",
+        "how": "Repeat it every month. Read your agreement when it rings.",
+        "why": "A regular check-in catches old habits early.",
+        "notice": "Which rule felt most like you?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Take a photo of your agreement and make it your lock screen for a day.",
+        "when": "As soon as you finish writing"
+      },
+      "source": "Part II, Week 4",
+      "type": "From the book"
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "id": "atomic-habits",
+  "title": "Atomic Habits",
+  "shortTitle": "Atomic Habits",
+  "author": "James Clear",
+  "description": "Build a system of tiny habits that compound.",
+  "outcome": "Your personal habit system",
+  "sos": {
+    "button": "Break the chain?",
+    "title": "About to break the chain?",
+    "intro": "Three quick questions. Then one small step.",
+    "asksForItem": false,
+    "questions": [
+      {
+        "text": "Is today just harder than usual?",
+        "source": "Chapter 16 · Never miss twice",
+        "pauseIf": "yes"
+      },
+      {
+        "text": "Could you do a two-minute version instead?",
+        "source": "Chapter 13 · The two-minute rule",
+        "pauseIf": "no"
+      },
+      {
+        "text": "Is something in front of you pulling you away?",
+        "source": "Chapter 7 · Make it invisible",
+        "pauseIf": "yes"
+      }
+    ],
+    "pause": {
+      "title": "Make it tiny. Then stop.",
+      "body": "Do the first two minutes and nothing more. If even that is too much today, let it go and come back tomorrow. One miss is not the end.",
+      "source": "Chapter 16"
+    },
+    "proceed": {
+      "title": "You can do this one.",
+      "body": "Start now, before you think about it. Two minutes is enough to keep the chain.",
+      "source": "Chapter 13"
+    },
+    "remindTomorrow": false
+  },
+  "days": [
+    {
+      "day": 1,
+      "stage": "Recognise",
+      "principleId": "AH-P01",
+      "principle": "Identity-based habits",
+      "title": "Vote for the person you want to be",
+      "teaser": "Start with who you are becoming, then let the habit follow.",
+      "explanation": [
+        "Most plans begin with a result: finish the course, run the race. This book turns that around. It suggests starting with identity, the kind of person you want to be, because behaviour that fits your self-image needs far less pushing.",
+        "You do not need to believe it yet. Each small action is a piece of evidence. One page read is one vote for \"I am a reader\". No single vote decides anything, but the count slowly changes what feels normal."
+      ],
+      "example": "Someone who wants to write stops saying \"I must finish a novel\" and starts asking \"what would a writer do with the next five minutes?\"",
+      "why": "A habit that matches who you think you are is easier to keep than one that fights it.",
+      "takeaway": "Small actions are evidence of who you are becoming.",
+      "question": "What kind of person do you want your habits to prove you are?",
+      "context": "One honest sentence is enough. \"I am someone who...\"",
+      "optional": [
+        "Where in your life is this already a little bit true?",
+        "Which current habit votes against it?"
+      ],
+      "objective": "Connect one small habit to an identity you want",
+      "action": {
+        "what": "Do one two-minute thing that person would do, then say to yourself: \"that was a vote.\"",
+        "when": "After you finish your next meal",
+        "how": "Pick something tiny: one page, one stretch, one message to a friend.",
+        "why": "A completed action is better evidence than a promise.",
+        "notice": "How did it feel to count it as a vote?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Write your \"I am someone who...\" sentence on paper and put it where you will see it.",
+        "when": "Before you go to bed"
+      },
+      "source": "Chapter 2",
+      "type": "From the book"
+    },
+    {
+      "day": 2,
+      "stage": "Recognise",
+      "principleId": "AH-P02",
+      "principle": "The habit loop",
+      "title": "Spot your hidden cues",
+      "teaser": "Before you change a habit, catch it in the act.",
+      "explanation": [
+        "A habit runs in a loop: a cue gets noticed, a craving follows, you respond, and some reward closes the circle. Repeat it enough and the first step becomes invisible. You are halfway through the snack before you notice you were bored.",
+        "The book's first move is awareness, not change. List what you do in an ordinary day and mark each habit as helpful, unhelpful or neutral for the person you want to be. No judging, just looking."
+      ],
+      "example": "Wake up: neutral. Check phone in bed: unhelpful. Make tea: neutral. Fill water bottle: helpful.",
+      "why": "You cannot redesign a loop you have not noticed.",
+      "takeaway": "Awareness comes first. Change comes second.",
+      "question": "Walk through your morning. What do you do without deciding to?",
+      "context": "List a few. Small ones count.",
+      "optional": [
+        "Which one surprised you?",
+        "Which one sets the tone for your day?"
+      ],
+      "objective": "Notice the cues that start your existing habits",
+      "action": {
+        "what": "List ten things you do on autopilot and mark each one +, - or =.",
+        "when": "When you next sit down with a drink",
+        "how": "Go in order from waking up. Do not fix anything yet.",
+        "why": "Writing habits down makes the automatic ones visible.",
+        "notice": "What happened just before each minus habit?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "List just three automatic things you did today and mark them +, - or =.",
+        "when": "Right after dinner"
+      },
+      "source": "Chapters 3 and 4",
+      "type": "From the book"
+    },
+    {
+      "day": 3,
+      "stage": "Understand",
+      "principleId": "AH-P03",
+      "principle": "Environment design",
+      "title": "Make the cue obvious in the room",
+      "teaser": "Your surroundings suggest things to you all day long.",
+      "explanation": [
+        "We like to think we choose what we do. Often we simply respond to whatever is in front of us. Fruit on the counter gets eaten. Fruit in the bottom drawer goes soft.",
+        "So instead of asking for more motivation, the book asks you to redesign the view. Put the cue for a good habit where your eyes already land. If you want to practise guitar, the stand belongs in the middle of the room, not in a cupboard."
+      ],
+      "example": "Someone who kept forgetting vitamins moved the bottle next to the kettle. The reminder problem was gone.",
+      "why": "Good cues keep working on days when motivation does not.",
+      "takeaway": "Make the right thing the first thing you see.",
+      "question": "Where do your eyes land first when you enter your room?",
+      "context": "Picture walking in. What is asking for your attention?",
+      "optional": [
+        "What good habit is currently hidden away?",
+        "What tempting thing is in plain sight?"
+      ],
+      "objective": "Use your environment to make a good cue visible",
+      "action": {
+        "what": "Move one object for a habit you want so that you cannot miss it.",
+        "when": "The next time you walk into your room",
+        "how": "A book on the pillow, shoes by the door, a bottle on the desk.",
+        "why": "Visible cues get noticed, and noticed cues get acted on.",
+        "notice": "Did you see it without trying to remember?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Put one useful object on top of your bag or pillow.",
+        "when": "Just before you leave your room"
+      },
+      "source": "Chapter 6",
+      "type": "From the book"
+    },
+    {
+      "day": 4,
+      "stage": "Reflect",
+      "principleId": "AH-P04",
+      "principle": "Make it invisible",
+      "title": "Hide what pulls you away",
+      "teaser": "It is easier to avoid a temptation than to resist one.",
+      "explanation": [
+        "People who seem to have iron self-control usually have something simpler: a life with fewer temptations in it. They are not winning more battles. They are having fewer of them.",
+        "Once a habit is learned, the cue can bring it back even years later. That is why willpower works for an afternoon but not for a year. The reliable fix is to cut the cue at its source and make it invisible."
+      ],
+      "example": "A student who lost evenings to a console started putting it in the wardrobe after each use. Most nights, getting it out was not worth the effort.",
+      "why": "Removing one cue can quiet a habit you have been fighting for months.",
+      "takeaway": "Do not fight the cue. Remove it.",
+      "question": "Which temptation do you keep resisting when you could just move it?",
+      "context": "Think of something you argue with yourself about.",
+      "optional": [
+        "Where does it usually catch you?",
+        "What would \"out of sight\" look like?"
+      ],
+      "objective": "Reduce exposure to the cue of an unhelpful habit",
+      "action": {
+        "what": "Put one tempting thing out of sight for the rest of the day.",
+        "when": "Before you next sit down to work or study",
+        "how": "Another room is best. A closed drawer also works.",
+        "why": "A cue you do not see cannot start the loop.",
+        "notice": "How many times did you reach for it anyway?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Turn one tempting object face down or cover it for an hour.",
+        "when": "When you next start a task"
+      },
+      "source": "Chapter 7",
+      "type": "From the book"
+    },
+    {
+      "day": 5,
+      "stage": "Practise",
+      "principleId": "AH-P05",
+      "principle": "Implementation intention",
+      "title": "Give your habit a time and a place",
+      "teaser": "\"Someday\" is not a time. \"The kitchen table at eight\" is.",
+      "explanation": [
+        "It is easy to blame motivation when the real gap is a clear plan. \"I will exercise more\" leaves a decision for later, and later is when we are tired.",
+        "The book offers a plain sentence that removes the decision: I will do this behaviour, at this time, in this place. Once the moment arrives there is nothing to debate, because you already chose."
+      ],
+      "example": "\"I will read two pages at 9:30 pm in the chair by the window\" beats \"I should read more\".",
+      "why": "A specific plan turns a wish into an appointment.",
+      "takeaway": "Decide when and where before you have to decide whether.",
+      "question": "Which habit of yours is still waiting for \"the right moment\"?",
+      "context": "Name the habit, and what usually happens instead.",
+      "optional": [
+        "What time of day are you most reliable?",
+        "Which place already suits this habit?"
+      ],
+      "objective": "Plan a habit with a specific time and place",
+      "action": {
+        "what": "Write one sentence: \"I will ___ at ___ in ___.\" Then do it once today.",
+        "when": "At the time you write in the sentence",
+        "how": "Choose a version that takes five minutes or less.",
+        "why": "A fixed time and place do the remembering for you.",
+        "notice": "Did the time arrive and feel like a cue?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Fill in the sentence for tomorrow and set it as a phone alarm label.",
+        "when": "Tonight, when you plug in your phone"
+      },
+      "source": "Chapter 5",
+      "type": "From the book"
+    },
+    {
+      "day": 6,
+      "stage": "Practise",
+      "principleId": "AH-P06",
+      "principle": "Habit stacking",
+      "title": "Attach it to something you already do",
+      "teaser": "Borrow the momentum of a routine that never fails.",
+      "explanation": [
+        "Your day is already full of sequences that run by themselves: pouring tea, locking the door, brushing your teeth. Each one ends with a small, reliable moment.",
+        "Habit stacking uses that moment. After I do the old thing, I do the new thing. The old habit becomes the reminder, so you never have to remember from scratch. The trick is to pick an anchor that happens as often as you want the new habit to happen."
+      ],
+      "example": "\"After I set down my mug at my desk, I will write the one task that matters most today.\"",
+      "why": "When the cue is reliable, you stop negotiating with yourself.",
+      "takeaway": "Anchor a new habit to an old certainty.",
+      "question": "Which things do you do every single day, without fail?",
+      "context": "List a few. Boring ones make the best anchors.",
+      "optional": [
+        "Which anchor happens wherever you are?",
+        "What tiny habit would fit right after it?"
+      ],
+      "objective": "Attach a new habit to an existing routine",
+      "action": {
+        "what": "After you pour your morning drink, open your notes for one minute.",
+        "when": "Right after you pour it",
+        "how": "Keep the notes app or notebook beside your cup.",
+        "why": "An existing routine is a cue that already works.",
+        "notice": "Did the cue remind you without effort?",
+        "minutes": 1
+      },
+      "easier": {
+        "what": "After you sit down for your first class or task, write one line in your notes.",
+        "when": "Right after you sit down"
+      },
+      "source": "Chapter 5",
+      "type": "From the book"
+    },
+    {
+      "day": 7,
+      "stage": "Practise",
+      "principleId": "AH-P07",
+      "principle": "Temptation bundling",
+      "title": "Pair a need with a want",
+      "teaser": "Make the useful thing something you look forward to.",
+      "explanation": [
+        "We act on what we expect to enjoy. The pull comes before the reward, in the looking-forward. That means you can make a dull habit more attractive by changing what sits next to it.",
+        "The book calls this temptation bundling: link something you need to do with something you already want to do. The want only happens alongside the need, so the need starts to carry a little of its shine."
+      ],
+      "example": "Someone saves a favourite podcast for washing up, and the washing up gets done.",
+      "why": "A habit you look forward to needs much less discipline.",
+      "takeaway": "Let something you want carry something you need.",
+      "question": "What do you do for pleasure that could travel with a duller habit?",
+      "context": "Music, a drink, a place, a person.",
+      "optional": [
+        "Which useful habit feels heaviest?",
+        "When did a chore last feel easy? Why?"
+      ],
+      "objective": "Make a habit more attractive by pairing it with something enjoyable",
+      "action": {
+        "what": "Do one useful five-minute task while enjoying something you love.",
+        "when": "The next time you put your headphones on",
+        "how": "Save that song, show or drink for this task only.",
+        "why": "Anticipation is what gets us moving.",
+        "notice": "Did you start faster than usual?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Play one favourite song and tidy until it ends.",
+        "when": "When you get home"
+      },
+      "source": "Chapter 8",
+      "type": "From the book"
+    },
+    {
+      "day": 8,
+      "stage": "Practise",
+      "principleId": "AH-P08",
+      "principle": "The two-minute rule",
+      "title": "Shrink it to two minutes",
+      "teaser": "If it feels too small to fail, it is the right size.",
+      "explanation": [
+        "New habits usually die of ambition. We start with the version our most motivated self would do and then meet a tired Tuesday.",
+        "The two-minute rule says the start of a habit should be almost laughably short. \"Study\" becomes \"open the notes\". \"Run\" becomes \"put on the shoes\". You are not trying to get results yet. You are learning to show up, because a habit has to exist before it can be improved."
+      ],
+      "example": "A man went to the gym for five minutes at a time, for weeks. He became someone who goes to the gym. Then he stayed longer.",
+      "why": "Starting is the hard part, so make starting the whole habit.",
+      "takeaway": "First become someone who shows up. Then do more.",
+      "question": "Which habit have you been making too big?",
+      "context": "Write the ambitious version. Then write the two-minute one.",
+      "optional": [
+        "What stops you in the first thirty seconds?",
+        "How would it feel to stop after two minutes?"
+      ],
+      "objective": "Scale a habit down to its first two minutes",
+      "action": {
+        "what": "Do only the first two minutes of a habit you have been avoiding, then stop.",
+        "when": "After you brush your teeth",
+        "how": "Set a two-minute timer. Stopping is allowed.",
+        "why": "An easy start protects the habit on hard days.",
+        "notice": "Did you want to carry on?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Do just the very first movement: open the book, unroll the mat, pick up the pen.",
+        "when": "Right after you stand up from your chair"
+      },
+      "source": "Chapter 13",
+      "type": "From the book"
+    },
+    {
+      "day": 9,
+      "stage": "Practise",
+      "principleId": "AH-P09",
+      "principle": "The law of least effort",
+      "title": "Remove one step of friction",
+      "teaser": "Future you is lazy. Plan for them kindly.",
+      "explanation": [
+        "We drift towards whatever takes the least effort. That is not a flaw. It is how people save energy. The useful question is which behaviour your surroundings currently make easy.",
+        "Preparing the space ahead of time lowers the cost of the good habit. Laying out clothes at night takes a minute and saves a whole argument in the morning. It works the other way too: add a few steps to a bad habit and it fades."
+      ],
+      "example": "Put the colouring pens, paper and envelope in one box, and cards actually get sent.",
+      "why": "Every step you remove makes the habit more likely.",
+      "takeaway": "Make the good thing the easy thing.",
+      "question": "What small hassle keeps getting between you and a good habit?",
+      "context": "Finding the charger, clearing the desk, choosing what to do...",
+      "optional": [
+        "What could you prepare the night before?",
+        "Which bad habit is too easy right now?"
+      ],
+      "objective": "Lower the effort a good habit takes",
+      "action": {
+        "what": "Prepare everything for one habit so that tomorrow you can start in ten seconds.",
+        "when": "Before you go to bed tonight",
+        "how": "Lay it out, open the page, fill the bottle.",
+        "why": "Less friction means fewer decisions.",
+        "notice": "How quickly did you begin?",
+        "minutes": 4
+      },
+      "easier": {
+        "what": "Clear one small surface so it is ready to use.",
+        "when": "After your next meal"
+      },
+      "source": "Chapter 12",
+      "type": "From the book"
+    },
+    {
+      "day": 10,
+      "stage": "Practise",
+      "principleId": "AH-P10",
+      "principle": "Commitment devices",
+      "title": "Let one choice do the work",
+      "teaser": "Decide once, and let the decision repeat itself.",
+      "explanation": [
+        "Some actions are worth more than others because they keep paying. Unsubscribing once, moving an app once or booking a class once shapes hundreds of later moments.",
+        "The book calls this a commitment device when you lock in good behaviour ahead of time. You make the decision while you are clear-headed, so that your tired self only has to follow along."
+      ],
+      "example": "Asking the waiter to box half the meal before it arrives works better than promising to eat half.",
+      "why": "A single good decision can outlast a month of willpower.",
+      "takeaway": "Use a clear moment to protect a weak one.",
+      "question": "Which promise to yourself would be easier if you could not back out?",
+      "context": "Think about one that breaks at the same time every day.",
+      "optional": [
+        "What could you automate?",
+        "What could you book, cancel or set up today?"
+      ],
+      "objective": "Use a one-time choice to lock in better behaviour",
+      "action": {
+        "what": "Make one choice that keeps working: unsubscribe, set an automatic limit, or book something.",
+        "when": "During your next short break",
+        "how": "Pick one that takes under ten minutes and lasts for months.",
+        "why": "Automation beats remembering.",
+        "notice": "Which future moment did you just make easier?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "Delete or mute one thing that keeps interrupting you.",
+        "when": "The next time it interrupts you"
+      },
+      "source": "Chapter 14",
+      "type": "From the book"
+    },
+    {
+      "day": 11,
+      "stage": "Internalise",
+      "principleId": "AH-P11",
+      "principle": "Make it satisfying",
+      "title": "Make it satisfying today",
+      "teaser": "What feels good right away gets repeated.",
+      "explanation": [
+        "Good habits have an awkward shape: the effort is now and the reward is later. Bad habits are the other way around. Our brains strongly prefer now.",
+        "So give the good habit a small, immediate ending. Tick a box. Move a coin from one jar to another. The point is not the treat itself but the feeling of having finished something. That feeling is what brings you back tomorrow."
+      ],
+      "example": "A salesperson moved one paper clip between two jars for each call made. The moving pile kept him going.",
+      "why": "A small win now keeps you going until the big one arrives.",
+      "takeaway": "End every good habit with a tiny \"done\".",
+      "question": "What small thing makes you feel you have finished well?",
+      "context": "A tick, a closed book, a clean cup.",
+      "optional": [
+        "Which habit of yours has no visible finish?",
+        "What reward would support your identity?"
+      ],
+      "objective": "Add an immediate reward to a good habit",
+      "action": {
+        "what": "Do your chosen habit, then mark it with a visible tick, coin or X.",
+        "when": "Straight after you finish it",
+        "how": "Use paper. Keep it somewhere you pass often.",
+        "why": "Seeing progress is a reward in itself.",
+        "notice": "Did you want to make the mark?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Put one tick on today's date for anything useful you did.",
+        "when": "Before you turn off the light"
+      },
+      "source": "Chapter 15",
+      "type": "From the book"
+    },
+    {
+      "day": 12,
+      "stage": "Internalise",
+      "principleId": "AH-P12",
+      "principle": "Never miss twice",
+      "title": "Never miss twice",
+      "teaser": "Missing once is an accident. What you do next is the habit.",
+      "explanation": [
+        "Every streak breaks sooner or later. You get ill, travel, or have a terrible day. One miss barely matters. The trouble starts when one miss becomes a reason to stop.",
+        "The book's rule is simple: get back quickly. The next attempt can be tiny. A bad session still counts, because it keeps you being the sort of person who turns up."
+      ],
+      "example": "After missing a run on Monday, a five-minute walk on Tuesday keeps the story going.",
+      "why": "Recovering fast matters more than never slipping.",
+      "takeaway": "The comeback is part of the habit.",
+      "question": "What do you usually tell yourself after you miss a day?",
+      "context": "Write the actual words, if you can.",
+      "optional": [
+        "What would you say to a friend instead?",
+        "What is your smallest possible comeback?"
+      ],
+      "objective": "Return quickly after a missed day",
+      "action": {
+        "what": "Write your comeback plan: \"If I miss a day, I will ___ the next day.\" Then do that tiny version once.",
+        "when": "After your next shower",
+        "how": "Make the comeback version take under two minutes.",
+        "why": "Deciding in advance removes the guilt.",
+        "notice": "Did the small version still feel like it counted?",
+        "minutes": 4
+      },
+      "easier": {
+        "what": "Do the one-minute version of any habit you missed this week.",
+        "when": "When you next pick up your bag or keys"
+      },
+      "source": "Chapter 16",
+      "type": "From the book"
+    },
+    {
+      "day": 13,
+      "stage": "Internalise",
+      "principleId": "AH-P13",
+      "principle": "Accountability",
+      "title": "Let someone see it",
+      "teaser": "Habits get sturdier when another person knows.",
+      "explanation": [
+        "We care what people think of us, especially people we like. The book suggests using that gently. When someone knows what you said you would do, skipping has a small cost, and doing it has a small audience.",
+        "The same is true of groups. If you spend time where your habit is ordinary, it stops feeling like effort and starts feeling like fitting in."
+      ],
+      "example": "Two friends send each other a photo of an open textbook at 7 pm. No words needed.",
+      "why": "Being seen makes a promise feel real.",
+      "takeaway": "Choose company where your habit is normal.",
+      "question": "Who would be glad to see you keep this habit?",
+      "context": "One person is plenty.",
+      "optional": [
+        "Where is this habit already normal?",
+        "What would make telling them easy?"
+      ],
+      "objective": "Use a person or group to support a habit",
+      "action": {
+        "what": "Tell one person the small habit you are keeping, and ask if you can send them a daily tick.",
+        "when": "When you next message or see them",
+        "how": "Keep it light: \"I am trying this for a week.\"",
+        "why": "Someone expecting a tick makes it easier to do.",
+        "notice": "How did it feel to say it out loud?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Write the message and save it as a draft.",
+        "when": "The next time you open your messages"
+      },
+      "source": "Chapters 9 and 17",
+      "type": "From the book"
+    },
+    {
+      "day": 14,
+      "stage": "Internalise",
+      "principleId": "AH-P14",
+      "principle": "Reflection and review",
+      "title": "Your personal habit system",
+      "teaser": "Gather what worked and leave the rest.",
+      "explanation": [
+        "Habits are not a finish line you cross. They are a system you keep adjusting. What worked this fortnight may need changing when your timetable does.",
+        "That is why the book ends with review. Look back now and then, notice which small things carried you, and hold your identity loosely enough to grow. You can be someone who keeps promises to yourself without it depending on one exact routine."
+      ],
+      "example": "Once a month someone asks three questions: what went well, what did not, and what did I learn?",
+      "why": "A short review stops good habits from running on empty.",
+      "takeaway": "You do not need more goals. You need a system you will return to.",
+      "question": "What is your habit system now? Write your identity, your best stack and your best change to your surroundings.",
+      "context": "This is your page to keep. Take what it deserves.",
+      "optional": [
+        "What will you drop?",
+        "When will you look at this again?"
+      ],
+      "objective": "Describe your own habit system and plan a review",
+      "action": {
+        "what": "Put a ten-minute habit review in your calendar for one month from today.",
+        "when": "As soon as you finish writing",
+        "how": "Title it: \"What went well? What did not? What did I learn?\"",
+        "why": "Systems last when they are looked after.",
+        "notice": "Which part of your system are you proudest of?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Take a photo of your system and make it easy to find.",
+        "when": "As soon as you finish writing"
+      },
+      "source": "Chapter 20",
+      "type": "From the book"
+    }
+  ]
+}

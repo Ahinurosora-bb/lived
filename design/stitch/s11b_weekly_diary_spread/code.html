@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIVED — Weekly Diary Spread</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#181816',
+        'warm-paper': '#F9F7F1',
+        'soft-white': '#FFFEFA',
+        'warm-grey': '#8A867C',
+        'warm-grey-text': '#5E5C54',
+        'obsidian': '#0B1410',
+        'obsidian-surface': '#121E18',
+        'lab-mint': '#9EE6C2',
+        'forest-green': '#2E4A36',
+        'on-forest-green': '#FFFEFA',
+        'muted-sage': '#DCE5D7',
+        'on-muted-sage': '#181816',
+        'terracotta': '#B85D43',
+        'on-terracotta': '#060606',
+        'dusty-rose': '#EEDAD3',
+        'on-dusty-rose': '#181816',
+        'muted-gold': '#C9A962',
+        'on-muted-gold': '#181816',
+        'dark-olive': '#3D4528',
+        'on-dark-olive': '#FFFEFA',
+        'slate-blue': '#34495E',
+        'on-slate-blue': '#FFFEFA',
+        'pale-slate': '#DDE4EC',
+        'on-pale-slate': '#181816',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFEFA',
+        'light-surface': '#F9F7F1',
+        'light-on-surface': '#181816',
+        'light-surface-container-low': '#FFFEFA',
+        'light-on-surface-variant': '#5E5C54',
+        'light-outline': '#8A867C',
+        'light-outline-variant': '#DDD8CC',
+        'light-error': '#A62626',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'margin-col': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+        'caption': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '17px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .dot-grid-paper {
+      background-color: #F9F7F1;
+      background-image: radial-gradient(#D5D1C5 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="dot-grid-paper text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzotFMrzxLAEYcE7Fzn72A9TZWIUcVKR0muyjbQNpKzlUs_D2msbxiMwJlY2C3P6cQqsZAi9-VXrwBzB4oNDrna5hUuGTfh0qg_89-cvS3mhFsaSwJgEpMfmOARwEa1T84l_R1FfQnu7fB9v-BlQ_jO4RY18bpLpgZmt_2p6WnXfXfXpwH8kbBsrfm8Fdcs3YsIbXmrjfbCOKQtokvkaCp2M2src2-2Za_5E71DUKfvNlG5RArqJrjGfaw12k" alt="Lumi book-fairy companion" class="w-8 h-8 rounded-full object-cover object-top border border-ink">
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant tabular-nums">WEEKLY DIARY · 7–13 DEC</span>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close weekly diary" class="min-w-[44px] min-h-[44px] -mr-gutter-sm inline-flex items-center justify-center rounded-full text-light-on-surface hover:bg-light-outline-variant/50 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="display-lg" class="font-display text-display-lg italic text-light-on-surface">Your week,<br>as it fills</h1>
+        <span data-design-text-token="caption" class="px-2 py-0.5 bg-muted-gold/45 font-caption text-caption uppercase text-ink">WEEK 01</span>
+      </div>
+
+      <!-- 2x4 Editorial Diary Grid -->
+      <main class="grid grid-cols-2 border-t border-l border-light-outline-variant bg-light-surface-container-low">
+
+        <!-- Mon 7 -->
+        <article class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption uppercase text-light-on-surface-variant tabular-nums">MON 07</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-blue" title="Done"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-slate-blue">Identity</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Left notebook by kettle; reflection done.
+            </p>
+          </div>
+        </article>
+
+        <!-- Tue 8 -->
+        <article class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption uppercase text-light-on-surface-variant tabular-nums">TUE 08</span>
+            <span class="w-2.5 h-2.5 rounded-full border border-slate-blue bg-pale-slate" title="Partly"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-slate-blue">Cues</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Tea at hostel mess; forgot notes.
+            </p>
+          </div>
+        </article>
+
+        <!-- Wed 9 -->
+        <article class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption uppercase text-light-on-surface-variant tabular-nums">WED 09</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-blue" title="Done"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-slate-blue">Environment</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Moved charger off the nightstand.
+            </p>
+          </div>
+        </article>
+
+        <!-- Thu 10 (Today) -->
+        <article class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] bg-pale-slate/45 flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption uppercase text-slate-blue tabular-nums">THU 10 · NOW</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-blue" title="Done"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-slate-blue">Stacking</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Opened notes after morning tea.
+            </p>
+          </div>
+        </article>
+
+        <!-- Fri 11 (Empty) -->
+        <article class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption uppercase text-light-on-surface-variant tabular-nums">FRI 11</span>
+            <span class="w-2.5 h-2.5 rounded-full border border-dashed border-light-outline" aria-hidden="true"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+            <div class="border-b border-dashed border-light-outline-variant h-3" aria-hidden="true"></div>
+            <div class="border-b border-dashed border-light-outline-variant h-3" aria-hidden="true"></div>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-variant">Open</span>
+          </div>
+        </article>
+
+        <!-- Sat 12 (Empty) -->
+        <article class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption uppercase text-light-on-surface-variant tabular-nums">SAT 12</span>
+            <span class="w-2.5 h-2.5 rounded-full border border-dashed border-light-outline" aria-hidden="true"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+            <div class="border-b border-dashed border-light-outline-variant h-3" aria-hidden="true"></div>
+            <div class="border-b border-dashed border-light-outline-variant h-3" aria-hidden="true"></div>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-variant">Open</span>
+          </div>
+        </article>
+
+        <!-- Sun 13 (Empty) -->
+        <article class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption uppercase text-light-on-surface-variant tabular-nums">SUN 13</span>
+            <span class="w-2.5 h-2.5 rounded-full border border-dashed border-light-outline" aria-hidden="true"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+            <div class="border-b border-dashed border-light-outline-variant h-3" aria-hidden="true"></div>
+            <div class="border-b border-dashed border-light-outline-variant h-3" aria-hidden="true"></div>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-variant">Open</span>
+          </div>
+        </article>
+
+        <!-- 8th Cell: Behaviour -->
+        <aside class="border-r border-b border-light-outline-variant p-gutter-sm min-h-[126px] bg-light-surface flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption uppercase text-slate-blue">BEHAVIOUR</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="caption" class="font-caption text-caption text-light-on-surface tabular-nums">4/7 days</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-variant tabular-nums">3 Done · 1 Partly</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md italic text-light-on-surface-variant text-pretty">Home cues hold.</p>
+          </div>
+        </aside>
+
+      </main>
+    </div>
+
+    <footer class="pt-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[52px] px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded font-body transition-colors duration-state-change hover:bg-ink/90 active:bg-ink/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warm-paper">
+        <span data-design-text-token="body-md" class="font-body text-body-md">Read Week 1 mentor letter</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

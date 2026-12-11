@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIVED — SOS (The Psychology of Money)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#181816',
+        'warm-paper': '#F9F7F1',
+        'soft-white': '#FFFEFA',
+        'warm-grey': '#8A867C',
+        'warm-grey-text': '#5E5C54',
+        'obsidian': '#0B1410',
+        'obsidian-surface': '#121E18',
+        'lab-mint': '#9EE6C2',
+        'forest-green': '#2E4A36',
+        'on-forest-green': '#FFFEFA',
+        'muted-sage': '#DCE5D7',
+        'on-muted-sage': '#181816',
+        'terracotta': '#B85D43',
+        'on-terracotta': '#060606',
+        'dusty-rose': '#EEDAD3',
+        'on-dusty-rose': '#181816',
+        'muted-gold': '#C9A962',
+        'on-muted-gold': '#181816',
+        'dark-olive': '#3D4528',
+        'on-dark-olive': '#FFFEFA',
+        'slate-blue': '#34495E',
+        'on-slate-blue': '#FFFEFA',
+        'pale-slate': '#DDE4EC',
+        'on-pale-slate': '#181816',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFEFA',
+        'light-surface': '#F9F7F1',
+        'light-on-surface': '#181816',
+        'light-surface-container-low': '#FFFEFA',
+        'light-on-surface-variant': '#5E5C54',
+        'light-outline': '#8A867C',
+        'light-outline-variant': '#DDD8CC',
+        'light-error': '#A62626',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'margin-col': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+        'caption': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '17px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-ink text-soft-white font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Top bar: close button top left -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <button data-component-id="button-sos-close" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close SOS" class="min-w-[44px] min-h-[44px] -ml-gutter-sm inline-flex items-center justify-center rounded-full text-soft-white hover:bg-soft-white/10 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-gold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted-gold">
+            SOS · PSYCHOLOGY OF MONEY
+          </span>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcbf_MqWqbwhGtXNSc7IusdD8HCpGiVr_IUtlDN6dxA_wXVD8vTCG4lOXJ9sf1mXcEiNNfIuhdxdnuiuxs9wqwaqYdG6mr6IY8b7R06zUTsGUNengMdSihkL0TwMy7wUG6-kwV8gGXlgYfwGXJ-1n6FL13aNlZFbhwaMGZls9_rtFArCYFmaExNDRLL1QLtUk3yujxQju79eAy6QWe3wKAl9xeSrRWmw5XpGso2mDbVXvDo-GFeels32Gz" alt="Lumi in emerald-mint Psychology of Money theme" class="w-8 h-8 rounded-full object-cover object-top border border-muted-gold/70 shrink-0">
+        </div>
+      </header>
+
+      <main class="flex flex-col gap-gutter-lg">
+        <h1 data-component-id="typography-sos-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-soft-white">Before you buy.</h1>
+
+        <!-- Item & Price fields -->
+        <div class="grid grid-cols-[1fr_auto] gap-gutter-md border-b border-soft-white/20 pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-soft-white/75">ITEM</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-soft-white">Noise-cancelling headphones</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-right">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-soft-white/75">PRICE</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-muted-gold tabular-nums">₹14,900</span>
+          </div>
+        </div>
+
+        <!-- Three one-tap Yes/No questions -->
+        <div class="divide-y divide-soft-white/15">
+          <!-- Q1 -->
+          <section class="py-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-white">
+                Is part of this about being seen with it?
+              </p>
+              <span data-design-text-token="caption" class="font-caption text-caption text-soft-white/70">Chapter 8 · Man in the Car Paradox</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="min-h-[44px] rounded border border-soft-white/30 text-soft-white hover:border-muted-gold">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Yes</span>
+              </button>
+              <button type="button" class="min-h-[44px] rounded border border-muted-gold bg-muted-gold/20 text-soft-white">
+                <span data-design-text-token="body-md" class="font-body text-body-md">No</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Q2 -->
+          <section class="py-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-white">
+                Did you want it after seeing someone else&#39;s?
+              </p>
+              <span data-design-text-token="caption" class="font-caption text-caption text-soft-white/70">Chapter 9 · Wealth is What You Don&#39;t See</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="min-h-[44px] rounded border border-muted-gold bg-muted-gold/20 text-soft-white">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Yes</span>
+              </button>
+              <button type="button" class="min-h-[44px] rounded border border-soft-white/30 text-soft-white hover:border-muted-gold">
+                <span data-design-text-token="body-md" class="font-body text-body-md">No</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Q3 -->
+          <section class="py-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-white">
+                Will it give you more time or freedom?
+              </p>
+              <span data-design-text-token="caption" class="font-caption text-caption text-soft-white/70">Chapter 7 · Freedom</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="min-h-[44px] rounded border border-soft-white/30 text-soft-white hover:border-muted-gold">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Yes</span>
+              </button>
+              <button type="button" class="min-h-[44px] rounded border border-muted-gold bg-muted-gold/20 text-soft-white">
+                <span data-design-text-token="body-md" class="font-body text-body-md">No</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- One clear next step in Muted Gold block with Ink text -->
+    <footer class="pt-gutter-sm">
+      <div class="bg-muted-gold text-on-muted-gold rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-muted-gold">NEXT STEP</span>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-muted-gold">
+          Wait 24 hours. We&#39;ll remind you tomorrow.
+        </p>
+        <button type="button" class="w-full min-h-[48px] px-gutter-md py-gutter-sm bg-ink text-soft-white rounded font-body transition-colors duration-state-change hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Set 24-hour pause</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

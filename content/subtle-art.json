@@ -1,0 +1,548 @@
+{
+  "id": "subtle-art",
+  "title": "The Subtle Art of Not Giving a F*ck",
+  "shortTitle": "The Subtle Art",
+  "author": "Mark Manson",
+  "description": "Decide what actually deserves your energy.",
+  "outcome": "Your personal manifesto",
+  "sos": {
+    "button": "Worth your energy?",
+    "title": "Is this worth your energy?",
+    "intro": "Think of the thing that is bothering you. Three questions.",
+    "asksForItem": false,
+    "questions": [
+      {
+        "text": "Will this matter to you in a month?",
+        "source": "Chapter 1 · What deserves your energy",
+        "pauseIf": "no"
+      },
+      {
+        "text": "Can you do anything about it?",
+        "source": "Chapter 4 · Values you can control",
+        "pauseIf": "no"
+      },
+      {
+        "text": "Are you mostly worried about how you look?",
+        "source": "Chapter 3 · You are not special",
+        "pauseIf": "yes"
+      }
+    ],
+    "pause": {
+      "title": "Let this one go.",
+      "body": "Say \"not this one\" and return to something you chose. If it comes back, let it come back, and choose again.",
+      "source": "Chapter 1"
+    },
+    "proceed": {
+      "title": "This one deserves you.",
+      "body": "It matters and you can act. Do the smallest next thing now, without waiting to feel ready.",
+      "source": "Chapter 7"
+    },
+    "remindTomorrow": false
+  },
+  "days": [
+    {
+      "day": 1,
+      "stage": "Recognise",
+      "principleId": "SA-P01",
+      "principle": "Limited energy",
+      "title": "You have limited energy to give",
+      "teaser": "Caring about everything leaves nothing for what matters.",
+      "explanation": [
+        "Not caring is not the goal. The book is clear that indifference is usually fear in disguise. The goal is to choose, because your attention and energy are limited and many small things are happy to take them.",
+        "A rude comment, a slow queue and a missed like can use up the same energy that a friend, a craft or your health needed. Maturity, in this view, is becoming pickier about what gets in."
+      ],
+      "example": "You replay a stranger's remark all afternoon. Your friend's good news gets a thumbs-up.",
+      "why": "When you choose what matters, the rest grows quieter by itself.",
+      "takeaway": "Care deeply about a few things.",
+      "question": "What took more of your energy this week than it deserved?",
+      "context": "The small, silly ones are the best examples.",
+      "optional": [
+        "What went short because of it?",
+        "What do you wish had got that energy?"
+      ],
+      "objective": "Notice where your energy goes and whether it belongs there",
+      "action": {
+        "what": "Choose one small annoyance today and decide, on purpose, not to follow it.",
+        "when": "The next time something minor irritates you",
+        "how": "Say quietly: \"not this one\". Then return to what you were doing.",
+        "why": "Choosing once proves that you can.",
+        "notice": "What did you do with the energy instead?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Name one thing that does not deserve your evening.",
+        "when": "When you get home"
+      },
+      "source": "Chapter 1",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 2,
+      "stage": "Recognise",
+      "principleId": "SA-P02",
+      "principle": "The feedback loop",
+      "title": "Stop feeling bad about feeling bad",
+      "teaser": "The second feeling is often the heavy one.",
+      "explanation": [
+        "You feel anxious. Then you feel anxious about being anxious. Then guilty for making a fuss. The book describes this as a loop: the first feeling is ordinary, and it is the fight against it that grows.",
+        "Chasing good feelings can have the same odd effect, because it keeps reminding you of what is missing. Letting a bad moment simply be a bad moment often ends it sooner."
+      ],
+      "example": "\"I am nervous about tomorrow. Of course I am. It matters to me.\" And the shoulders come down.",
+      "why": "Accepting a feeling costs less than arguing with it.",
+      "takeaway": "It is all right to have a bad day.",
+      "question": "Which feeling do you get cross with yourself for having?",
+      "context": "Write it as you would to a friend.",
+      "optional": [
+        "When does the loop usually begin?",
+        "What would \"of course I feel this\" change?"
+      ],
+      "objective": "Let a feeling be there without fighting it",
+      "action": {
+        "what": "When a difficult feeling arrives, name it and add: \"and that is allowed.\"",
+        "when": "The next time your mood drops",
+        "how": "Say it in your head. One breath. Nothing else is needed.",
+        "why": "Naming it stops the second layer from forming.",
+        "notice": "Did the feeling change, stay or fade?",
+        "minutes": 1
+      },
+      "easier": {
+        "what": "Write down one feeling from today, with no explanation.",
+        "when": "Before you sleep"
+      },
+      "source": "Chapter 1",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 3,
+      "stage": "Understand",
+      "principleId": "SA-P03",
+      "principle": "Choose your struggle",
+      "title": "Choose your struggle",
+      "teaser": "Ask what is worth the trouble.",
+      "explanation": [
+        "Everyone wants the good part: the fit body, the great friendship, the finished degree. It tells you little about a person. The book asks a better question: which difficulties are you willing to have?",
+        "Problems do not go away. They are swapped for better ones. A good life is not free of trouble. It is full of trouble you would choose again."
+      ],
+      "example": "Someone loves the idea of playing on stage, but not the practising. Someone else quite likes scales.",
+      "why": "What you are willing to struggle for shapes your life more than what you wish for.",
+      "takeaway": "Pick the problems you would be glad to have.",
+      "question": "What hard thing do you not mind doing?",
+      "context": "The effort others complain about and you quietly enjoy.",
+      "optional": [
+        "What do you want without wanting the work?",
+        "Which of your problems is a good one?"
+      ],
+      "objective": "Decide which difficulties are worth choosing",
+      "action": {
+        "what": "Spend ten minutes on a struggle you have chosen, and call it that.",
+        "when": "At the start of your next free half hour",
+        "how": "Tell yourself: \"I am choosing this hard thing.\"",
+        "why": "Choosing a difficulty makes it lighter.",
+        "notice": "Did \"chosen\" feel different from \"forced\"?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Write one sentence: \"I am willing to struggle for...\"",
+        "when": "After your next meal"
+      },
+      "source": "Chapter 2",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 4,
+      "stage": "Reflect",
+      "principleId": "SA-P04",
+      "principle": "Ordinary is enough",
+      "title": "You do not have to be special",
+      "teaser": "Ordinary is where most of life happens.",
+      "explanation": [
+        "We see extremes all day: the best, the worst, the youngest, the richest. Beside them a normal life can look like a failure. The book calls this a kind of tyranny, and suggests a way out: accept that you are average at most things, as everyone is.",
+        "That is not defeat. Without the need to be remarkable, you can enjoy a friendship, a meal or a small skill for what it is."
+      ],
+      "example": "An ordinary evening: dal, a phone call with your sister, a chapter. Nothing to post. Quite lovely.",
+      "why": "When you drop the need to be exceptional, you can begin things badly and enjoy them.",
+      "takeaway": "Ordinary things are the real thing.",
+      "question": "Where are you tired of trying to be impressive?",
+      "context": "What would you do there if nobody was keeping score?",
+      "optional": [
+        "What ordinary thing do you love?",
+        "Whose highlights do you compare with your normal day?"
+      ],
+      "objective": "Value ordinary experiences without needing to stand out",
+      "action": {
+        "what": "Do one thing you enjoy but are not good at, and show nobody.",
+        "when": "When you next have ten spare minutes",
+        "how": "Draw, sing, cook something odd. Leave it imperfect.",
+        "why": "It frees enjoyment from performance.",
+        "notice": "What was it like with no audience?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Enjoy one ordinary thing today for a full minute.",
+        "when": "With your next drink or snack"
+      },
+      "source": "Chapter 3",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 5,
+      "stage": "Practise",
+      "principleId": "SA-P05",
+      "principle": "The self-awareness onion",
+      "title": "Peel the onion",
+      "teaser": "Under every feeling there is a value.",
+      "explanation": [
+        "The book describes self-awareness in layers. First, what do I feel? Then, why do I feel it? And deeper still: what am I measuring myself by, and did I choose that measure?",
+        "The last layer is the important one. If you feel like a failure because a friend earns more, the feeling is real, but the ruler may be borrowed. Change the ruler, and the same life looks different."
+      ],
+      "example": "\"I am upset that they did not reply. Why? I feel ignored. By what measure? I treat fast replies as proof that I matter.\"",
+      "why": "You cannot change a value you have not found.",
+      "takeaway": "Ask what you are measuring yourself by.",
+      "question": "Think of something that upset you lately. What were you measuring yourself by?",
+      "context": "Feeling, then why, then the ruler underneath.",
+      "optional": [
+        "Who gave you that ruler?",
+        "What would a kinder measure be?"
+      ],
+      "objective": "Find the value underneath an emotion",
+      "action": {
+        "what": "Take one strong feeling today and ask \"why?\" three times.",
+        "when": "When a feeling lingers for more than a few minutes",
+        "how": "On paper if you can. Stop if it stops being useful.",
+        "why": "Each \"why\" takes you closer to the real value.",
+        "notice": "Where did you end up that you did not expect?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Name one feeling and ask \"why?\" once.",
+        "when": "On your way home"
+      },
+      "source": "Chapter 4",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 6,
+      "stage": "Practise",
+      "principleId": "SA-P06",
+      "principle": "Good values",
+      "title": "Better values, better problems",
+      "teaser": "A good value is one you can act on right now.",
+      "explanation": [
+        "Some values trap us because they sit in other people's hands. Being liked by everyone. Always being right. Feeling good all the time. You can do your best and still lose.",
+        "The book offers a test. Good values are based in reality, good for others as well as you, and within your control. Honesty passes. So do curiosity and standing up for someone. You can practise them this afternoon."
+      ],
+      "example": "Swap \"I want everyone to like me\" for \"I want to be honest and kind\". The second one is possible by lunchtime.",
+      "why": "Values within your control give you something to do instead of something to worry about.",
+      "takeaway": "Choose values you can practise today.",
+      "question": "Which value do you want to live by more? Can you control it?",
+      "context": "If it depends on other people's opinions, look one layer deeper.",
+      "optional": [
+        "Which value would you like to retire?",
+        "How would someone see your new value?"
+      ],
+      "objective": "Choose values that are within your control",
+      "action": {
+        "what": "Pick one value you can control and do one small thing that shows it.",
+        "when": "In your next conversation",
+        "how": "Honesty: say what you think. Curiosity: ask one real question.",
+        "why": "Values become yours by being used.",
+        "notice": "Could someone else have noticed?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Write your value on your hand or a note for today.",
+        "when": "Before you leave the house"
+      },
+      "source": "Chapter 4",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 7,
+      "stage": "Practise",
+      "principleId": "SA-P07",
+      "principle": "Fault and responsibility",
+      "title": "It may not be your fault, but it is yours",
+      "teaser": "Fault looks back. Responsibility looks at now.",
+      "explanation": [
+        "We often treat fault and responsibility as the same thing. The book pulls them apart. Fault is about who caused it. Responsibility is about who gets to respond. Plenty of things in your life are not your fault, and your response still belongs to you.",
+        "This is not about blaming yourself, and it never excuses someone who hurt you. It is about finding the part you can move."
+      ],
+      "example": "The rain is not your fault. Getting to class is still up to you.",
+      "why": "Your response is the one part nobody can take from you.",
+      "takeaway": "Ask what is yours to choose now.",
+      "question": "What are you waiting for someone else to fix?",
+      "context": "Choose something everyday, not the most painful thing you carry.",
+      "optional": [
+        "Which part of it can you move?",
+        "What would a small response look like?"
+      ],
+      "objective": "Take responsibility for your response",
+      "action": {
+        "what": "Take one thing you have been complaining about and do one small thing about your side of it.",
+        "when": "When you next catch yourself complaining",
+        "how": "One message, one question, one change of plan.",
+        "why": "Action returns a little control to you.",
+        "notice": "How did it feel to move first?",
+        "minutes": 6
+      },
+      "easier": {
+        "what": "Finish this sentence: \"It is not my fault, but I can...\"",
+        "when": "After your next complaint"
+      },
+      "source": "Chapter 5",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 8,
+      "stage": "Practise",
+      "principleId": "SA-P08",
+      "principle": "Productive doubt",
+      "title": "What if you are wrong?",
+      "teaser": "Doubt, used well, is how you grow.",
+      "explanation": [
+        "We rarely jump from wrong to right. We just become a little less mistaken each time. The book treats certainty as a risk, because once you are sure, you stop looking.",
+        "It suggests asking yourself: what if I am wrong about this? What would it mean if I were? You do not have to change your mind. You only have to be able to hold the question for a minute."
+      ],
+      "example": "\"They ignored me on purpose.\" What if I am wrong? They might have had their earphones in.",
+      "why": "A little uncertainty makes room for other people, and for a better answer.",
+      "takeaway": "Hold your certainties loosely.",
+      "question": "What are you certain about that might not be true?",
+      "context": "Perhaps something about yourself, or about what someone thinks of you.",
+      "optional": [
+        "What would it mean if you were wrong?",
+        "What might you be protecting?"
+      ],
+      "objective": "Question a belief you have not tested",
+      "action": {
+        "what": "In one disagreement or worry, ask: \"what if I am wrong?\" before you answer.",
+        "when": "The next time you feel completely sure",
+        "how": "Wait one breath. You can still keep your opinion.",
+        "why": "The pause makes curiosity possible.",
+        "notice": "Did anything look different?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Write one belief and put a question mark after it.",
+        "when": "While you wait for something today"
+      },
+      "source": "Chapter 6",
+      "type": "From the book"
+    },
+    {
+      "day": 9,
+      "stage": "Practise",
+      "principleId": "SA-P09",
+      "principle": "The do something principle",
+      "title": "Do something",
+      "teaser": "Action does not need motivation. It makes it.",
+      "explanation": [
+        "We tend to wait until we feel inspired, then act. The book points out that the order can be reversed. Do something small, and the doing creates some feeling, which leads to a bit more doing.",
+        "The trick is to lower the bar until starting is almost certain. Any action counts as a success. The quality can come later."
+      ],
+      "example": "You cannot face the essay, so you write one bad title. Then a sentence to explain the title. Twenty minutes pass.",
+      "why": "You never need to feel ready in order to begin.",
+      "takeaway": "Act first. The motivation catches up.",
+      "question": "What are you waiting to feel ready for?",
+      "context": "And what would be the smallest \"something\"?",
+      "optional": [
+        "What is the worst version you could make?",
+        "When has starting small surprised you?"
+      ],
+      "objective": "Use small action to create motivation",
+      "action": {
+        "what": "Do the smallest possible piece of something you have been avoiding.",
+        "when": "Straight after you read this action again",
+        "how": "One line, one email subject, one dish. Badly is fine.",
+        "why": "Doing it produces the feeling you were waiting for.",
+        "notice": "What happened to your motivation after two minutes?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Open the thing you are avoiding and look at it for thirty seconds.",
+        "when": "When you next sit down"
+      },
+      "source": "Chapter 7",
+      "type": "From the book"
+    },
+    {
+      "day": 10,
+      "stage": "Practise",
+      "principleId": "SA-P10",
+      "principle": "Failing forward",
+      "title": "Let failure teach you",
+      "teaser": "You are bad at it because you are new to it.",
+      "explanation": [
+        "A child learning to walk falls constantly and never decides that walking is not for them. Somewhere later we learn to avoid the falling, and with it the learning.",
+        "The book ties progress to the number of small failures you are willing to have. It helps to choose a measure you control. \"Write something each day\" can be met. \"Be admired for it\" cannot."
+      ],
+      "example": "A student asks one question in every class. Some are clumsy. By spring they are the one who understands.",
+      "why": "If failing is allowed, you can finally try.",
+      "takeaway": "Fail small, and often, at things that matter.",
+      "question": "What would you try if you were allowed to be bad at it for a month?",
+      "context": "What has stopped you so far?",
+      "optional": [
+        "Which failure taught you something useful?",
+        "What measure could you control?"
+      ],
+      "objective": "Treat small failures as part of learning",
+      "action": {
+        "what": "Try one thing where you might fail in a small, harmless way.",
+        "when": "In your next class, meeting or outing",
+        "how": "Ask the question, try the recipe, say hello first.",
+        "why": "It shows that a small failure is survivable.",
+        "notice": "What was the real cost?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Write down one small failure from this year and what it gave you.",
+        "when": "Before dinner"
+      },
+      "source": "Chapter 7",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 11,
+      "stage": "Internalise",
+      "principleId": "SA-P11",
+      "principle": "Saying no",
+      "title": "Say no so that your yes means something",
+      "teaser": "To stand for something, you have to turn other things down.",
+      "explanation": [
+        "If you agree with everything, nobody can tell what you care about, including you. The book treats rejection as ordinary and useful: choosing one thing always means not choosing others.",
+        "It also means hearing no. Honest relationships have room for both. A no from someone who likes you is a sign of trust, not a disaster."
+      ],
+      "example": "\"I cannot come tonight, but I want to hear about it.\" The friendship carries on just fine.",
+      "why": "A clear no protects the things you have said yes to.",
+      "takeaway": "Every real yes needs a few noes around it.",
+      "question": "What did you say yes to lately when you meant no?",
+      "context": "What were you afraid would happen?",
+      "optional": [
+        "What is that yes costing?",
+        "Who handles a no from you well?"
+      ],
+      "objective": "Say no to protect what you value",
+      "action": {
+        "what": "Say one kind, clear no today, without a long excuse.",
+        "when": "The next time you are asked for something you do not want to do",
+        "how": "\"Thanks for asking. I cannot this time.\"",
+        "why": "One honest no makes the next one easier.",
+        "notice": "How did they really respond?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Wait before answering one request: \"let me check and tell you tomorrow.\"",
+        "when": "The next time someone asks for a favour"
+      },
+      "source": "Chapter 8",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 12,
+      "stage": "Internalise",
+      "principleId": "SA-P12",
+      "principle": "Boundaries",
+      "title": "Whose problem is it?",
+      "teaser": "Good boundaries are kind to both sides.",
+      "explanation": [
+        "In close relationships, problems get tangled. We take on someone's mood as our job, or expect them to repair ours. The book describes healthy boundaries as each person owning their own feelings and problems, while still supporting the other.",
+        "The difference is whether you help because you want to, or because you believe you must in order to be loved."
+      ],
+      "example": "\"You seem low. I cannot fix it, but I can sit with you.\" Support, without taking over.",
+      "why": "When each person carries their own part, caring stops being exhausting.",
+      "takeaway": "Support people. Do not carry them.",
+      "question": "Whose feelings have you been trying to manage?",
+      "context": "And who might you expect to manage yours?",
+      "optional": [
+        "What is truly yours in this?",
+        "What would support without fixing look like?"
+      ],
+      "objective": "Tell your problems apart from other people's",
+      "action": {
+        "what": "In one conversation, listen without trying to fix anything.",
+        "when": "The next time someone shares a problem",
+        "how": "Ask: \"do you want ideas, or do you want company?\"",
+        "why": "It respects that the problem is theirs.",
+        "notice": "Was it hard not to offer a solution?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "Write two columns: \"mine\" and \"not mine\". Put one worry in each.",
+        "when": "When you feel responsible for someone's mood"
+      },
+      "source": "Chapter 8",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 13,
+      "stage": "Internalise",
+      "principleId": "SA-P13",
+      "principle": "Freedom in commitment",
+      "title": "Depth over more",
+      "teaser": "Committing to less can feel like freedom.",
+      "explanation": [
+        "More options look like more freedom. In practice, too many choices leave us restless, always wondering about the one we did not take.",
+        "The book suggests that some rewards only come with staying: one craft, one place, a few people. Commitment removes the constant question of \"what else?\" and lets you pay attention to what is here."
+      ],
+      "example": "Someone unfollows forty hobbies and goes to the same pottery class for a year. The bowls get better. So do the friendships.",
+      "why": "Depth gives you what endless choice only promises.",
+      "takeaway": "Choose less, and go further in.",
+      "question": "What would you like to go deeper into?",
+      "context": "A person, a skill, a place.",
+      "optional": [
+        "What would you have to let go of?",
+        "What are you keeping open out of fear?"
+      ],
+      "objective": "Commit to something and let alternatives go",
+      "action": {
+        "what": "Drop one half-hearted commitment, and give that time to one that matters.",
+        "when": "When you next plan your week",
+        "how": "Cancel, unsubscribe or say you are stepping back.",
+        "why": "Letting one thing go is what makes the other real.",
+        "notice": "Relief, or regret?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "Spend ten minutes on one thing with no other tab, app or plan open.",
+        "when": "At your next free moment"
+      },
+      "source": "Chapter 8",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 14,
+      "stage": "Internalise",
+      "principleId": "SA-P14",
+      "principle": "What matters in the end",
+      "title": "Your manifesto",
+      "teaser": "Time is limited. That is what makes it valuable.",
+      "explanation": [
+        "The book ends by looking at the fact that life is finite. It does this not to frighten us but to clear the desk. Seen from far enough away, most worries shrink, and a few things stand out sharply.",
+        "Those few are what you have been looking for this fortnight. Write them down: what deserves your energy, what does not, and what you are willing to struggle for."
+      ],
+      "example": "\"I care about my sister, honest work and being curious. I do not care about looking busy. I will struggle for good writing.\"",
+      "why": "Knowing what matters makes it easier to let the rest go.",
+      "takeaway": "Choose what you care about while the choice is yours.",
+      "question": "What deserves your energy? Write your short manifesto.",
+      "context": "What you care about, what you will let go, and what you are willing to struggle for.",
+      "optional": [
+        "Who would recognise you in it?",
+        "What will you stop doing this week because of it?"
+      ],
+      "objective": "Write a manifesto of your values and priorities",
+      "action": {
+        "what": "Do one thing today that your manifesto says matters.",
+        "when": "As soon as you finish writing",
+        "how": "Call the person, start the page, take the walk.",
+        "why": "A manifesto begins with one action.",
+        "notice": "How does it feel to spend energy on purpose?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Read your manifesto once, slowly.",
+        "when": "As soon as you finish writing"
+      },
+      "source": "Chapter 9",
+      "type": "LIVED exercise"
+    }
+  ]
+}

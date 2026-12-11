@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIVED — Psychology of Money (Idea Lab &amp; Schema)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#181816',
+        'warm-paper': '#F9F7F1',
+        'soft-white': '#FFFEFA',
+        'warm-grey': '#8A867C',
+        'warm-grey-text': '#5E5C54',
+        'obsidian': '#0B1410',
+        'obsidian-surface': '#121E18',
+        'lab-mint': '#9EE6C2',
+        'forest-green': '#2E4A36',
+        'on-forest-green': '#FFFEFA',
+        'muted-sage': '#DCE5D7',
+        'on-muted-sage': '#181816',
+        'terracotta': '#B85D43',
+        'on-terracotta': '#060606',
+        'dusty-rose': '#EEDAD3',
+        'on-dusty-rose': '#181816',
+        'muted-gold': '#C9A962',
+        'on-muted-gold': '#181816',
+        'dark-olive': '#3D4528',
+        'on-dark-olive': '#FFFEFA',
+        'slate-blue': '#34495E',
+        'on-slate-blue': '#FFFEFA',
+        'pale-slate': '#DDE4EC',
+        'on-pale-slate': '#181816',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFEFA',
+        'light-surface': '#F9F7F1',
+        'light-on-surface': '#181816',
+        'light-surface-container-low': '#FFFEFA',
+        'light-on-surface-variant': '#5E5C54',
+        'light-outline': '#8A867C',
+        'light-outline-variant': '#DDD8CC',
+        'light-error': '#A62626',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'margin-col': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+        'caption': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '17px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian text-soft-white font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <main class="px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Top lab bar -->
+      <header class="flex items-center justify-between gap-gutter-sm border-b border-lab-mint/20 pb-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcbf_MqWqbwhGtXNSc7IusdD8HCpGiVr_IUtlDN6dxA_wXVD8vTCG4lOXJ9sf1mXcEiNNfIuhdxdnuiuxs9wqwaqYdG6mr6IY8b7R06zUTsGUNengMdSihkL0TwMy7wUG6-kwV8gGXlgYfwGXJ-1n6FL13aNlZFbhwaMGZls9_rtFArCYFmaExNDRLL1QLtUk3yujxQju79eAy6QWe3wKAl9xeSrRWmw5XpGso2mDbVXvDo-GFeels32Gz" alt="Lumi in emerald-mint Psychology of Money theme" class="w-9 h-9 rounded-full object-cover object-top border border-lab-mint/60 shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-lab-mint tabular-nums">PSYCHOLOGY OF MONEY · LAB 04</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-soft-white/70">BEHAVIOURAL SCHEMA · CH. 3</span>
+          </div>
+        </div>
+
+        <button type="button" class="min-h-[44px] px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs rounded-full bg-muted-gold text-on-muted-gold transition-colors duration-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-gold shrink-0">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">pause_circle</span>
+          <span data-design-text-token="caption" class="font-caption text-caption">Before you buy</span>
+        </button>
+      </header>
+
+      <!-- Editorial headline in dark obsidian mode -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-lab-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="display-lg" class="font-display text-display-lg italic text-soft-white">Define what<br>enough looks like</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-white/80 text-pretty">
+          Moving the goalpost turns quiet progress into endless comparison.
+        </p>
+      </section>
+
+      <!-- Idea Laboratory Molecular/Behavioural Schema Diagram -->
+      <section class="bg-obsidian-surface border border-lab-mint/25 rounded p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-lab-mint">BEHAVIOURAL MODEL · PM-P04</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-muted-gold">2D SCHEMA</span>
+        </div>
+
+        <!-- Crisp hairline node diagram -->
+        <svg viewBox="0 0 310 130" class="w-full h-auto" role="img" aria-label="Behavioural schema linking Social Comparison to Moving Goalpost to Defining Enough to Freedom">
+          <!-- Dotted vectors -->
+          <line x1="65" y1="40" x2="150" y2="40" stroke="#C9A962" stroke-width="1.2" stroke-dasharray="3 3"></line>
+          <line x1="160" y1="45" x2="160" y2="95" stroke="#9EE6C2" stroke-width="1.2"></line>
+          <line x1="165" y1="95" x2="250" y2="95" stroke="#9EE6C2" stroke-width="1.2" stroke-dasharray="3 3"></line>
+
+          <!-- Nodes -->
+          <circle cx="55" cy="40" r="8" fill="#121E18" stroke="#C9A962" stroke-width="1.5"></circle>
+          <text x="20" y="22" font-family="PT Mono, monospace" font-size="9" fill="#C9A962">COMPARISON</text>
+
+          <polygon points="160,28 172,40 160,52 148,40" fill="#121E18" stroke="#9EE6C2" stroke-width="1.5"></polygon>
+          <text x="128" y="20" font-family="PT Mono, monospace" font-size="9" fill="#9EE6C2">GOALPOST</text>
+
+          <circle cx="160" cy="95" r="8" fill="#9EE6C2"></circle>
+          <text x="115" y="118" font-family="PT Mono, monospace" font-size="9" fill="#FFFEFA">FIXED FLOOR</text>
+
+          <circle cx="255" cy="95" r="8" fill="#121E18" stroke="#9EE6C2" stroke-width="1.5"></circle>
+          <text x="232" y="118" font-family="PT Mono, monospace" font-size="9" fill="#9EE6C2">FREEDOM</text>
+        </svg>
+
+        <!-- Schema data grid -->
+        <dl class="grid grid-cols-2 gap-gutter-sm border-t border-lab-mint/20 pt-gutter-md">
+          <div class="border border-lab-mint/20 rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="caption" class="font-caption text-caption uppercase text-lab-mint">TRIGGER</dt>
+            <dd data-design-text-token="caption" class="font-caption text-caption text-soft-white">Peer upgrade envy</dd>
+          </div>
+          <div class="border border-lab-mint/20 rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="caption" class="font-caption text-caption uppercase text-lab-mint">SHIFT</dt>
+            <dd data-design-text-token="caption" class="font-caption text-caption text-soft-white">Name a fixed floor</dd>
+          </div>
+          <div class="border border-lab-mint/20 rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="caption" class="font-caption text-caption uppercase text-muted-gold">SOURCE</dt>
+            <dd data-design-text-token="caption" class="font-caption text-caption text-soft-white">Ch. 3 · Never Enough</dd>
+          </div>
+          <div class="border border-lab-mint/20 rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="caption" class="font-caption text-caption uppercase text-muted-gold">EFFORT</dt>
+            <dd data-design-text-token="caption" class="font-caption text-caption text-soft-white tabular-nums">5 min · Educational</dd>
+          </div>
+        </dl>
+      </section>
+
+      <button type="button" class="w-full min-h-[52px] px-gutter-lg py-gutter-md bg-muted-gold text-on-muted-gold rounded font-body transition-colors duration-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-gold">
+        <span data-design-text-token="body-md" class="font-body text-body-md">Start today’s lesson</span>
+      </button>
+
+    </main>
+
+    <!-- Bottom Navigation (Dark Obsidian Lab variant) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-obsidian-surface border-t border-lab-mint/20 px-gutter-md z-20">
+      <div role="tablist" aria-label="App sections" class="grid grid-cols-4 h-16 items-center">
+        <a href="#today" role="tab" aria-selected="true" class="min-h-[44px] flex flex-col items-center justify-center gap-gutter-xs text-muted-gold">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">wb_twilight</span>
+          <span data-design-text-token="caption" class="font-caption text-caption">Today</span>
+        </a>
+        <a href="#journey" role="tab" aria-selected="false" class="min-h-[44px] flex flex-col items-center justify-center gap-gutter-xs text-soft-white/65">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timeline</span>
+          <span data-design-text-token="caption" class="font-caption text-caption">Journey</span>
+        </a>
+        <a href="#journal" role="tab" aria-selected="false" class="min-h-[44px] flex flex-col items-center justify-center gap-gutter-xs text-soft-white/65">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">book_2</span>
+          <span data-design-text-token="caption" class="font-caption text-caption">Journal</span>
+        </a>
+        <a href="#books" role="tab" aria-selected="false" class="min-h-[44px] flex flex-col items-center justify-center gap-gutter-xs text-soft-white/65">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">library_books</span>
+          <span data-design-text-token="caption" class="font-caption text-caption">Books</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

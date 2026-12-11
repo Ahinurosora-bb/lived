@@ -1,0 +1,548 @@
+{
+  "id": "psychology-of-money",
+  "title": "The Psychology of Money",
+  "shortTitle": "Psychology of Money",
+  "author": "Morgan Housel",
+  "description": "Understand the behaviour behind your money decisions.",
+  "outcome": "Your money principles",
+  "sos": {
+    "button": "Before you buy",
+    "title": "Before you buy.",
+    "intro": "Three quick questions before you decide.",
+    "asksForItem": true,
+    "questions": [
+      {
+        "text": "Is part of this about being seen with it?",
+        "source": "Chapter 8 · Man in the Car Paradox",
+        "pauseIf": "yes"
+      },
+      {
+        "text": "Did you want it after seeing someone else's?",
+        "source": "Chapter 9 · Wealth is What You Don't See",
+        "pauseIf": "yes"
+      },
+      {
+        "text": "Will it give you more time or freedom?",
+        "source": "Chapter 7 · Freedom",
+        "pauseIf": "no"
+      }
+    ],
+    "pause": {
+      "title": "Wait 24 hours.",
+      "body": "If you still want it tomorrow, you can decide then. Waiting costs nothing.",
+      "source": "Chapter 3"
+    },
+    "proceed": {
+      "title": "It sounds like your own choice.",
+      "body": "It is not about being seen, and it gives you something that matters to you. Decide calmly.",
+      "source": "Chapter 7"
+    },
+    "remindTomorrow": true
+  },
+  "days": [
+    {
+      "day": 1,
+      "stage": "Recognise",
+      "principleId": "PM-P01",
+      "principle": "No one is crazy",
+      "title": "Nobody is crazy with money",
+      "teaser": "Your money habits made sense somewhere, once.",
+      "explanation": [
+        "Two sensible people can look at the same amount of money and feel opposite things. One grew up watching prices climb. Another grew up watching a parent lose a job. Each learned a lesson, and each lesson feels like plain truth.",
+        "The book opens here for a reason. Our own experience is a tiny slice of the world, yet it shapes most of what we believe about money. Seeing that makes you kinder to others, and more curious about yourself."
+      ],
+      "example": "One friend keeps cash \"just in case\". Another spends quickly \"before it loses value\". Both are repeating home.",
+      "why": "You can only question a belief once you know where it came from.",
+      "takeaway": "Your money habits have a history.",
+      "question": "What did you learn about money at home, without anyone saying it aloud?",
+      "context": "A scene is better than a theory. Who was in the room?",
+      "optional": [
+        "Which of those lessons still helps?",
+        "Which one belongs to another time?"
+      ],
+      "objective": "See how your past shapes your money decisions",
+      "action": {
+        "what": "Ask someone close to you: \"What is your first memory of money?\" Then share yours.",
+        "when": "The next time you share a meal or a call",
+        "how": "Just listen. There is nothing to correct.",
+        "why": "Hearing another history makes your own easier to see.",
+        "notice": "What did their answer explain about them?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "Write your own first money memory in two sentences.",
+        "when": "After dinner"
+      },
+      "source": "Chapter 1",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 2,
+      "stage": "Recognise",
+      "principleId": "PM-P02",
+      "principle": "Luck and risk",
+      "title": "Luck, risk and fair judgement",
+      "teaser": "Results do not tell the whole story.",
+      "explanation": [
+        "We like neat explanations. They did well, so they were clever. I did badly, so I was foolish. The book adds two quiet characters to every story: luck and risk. Both are real, and both are hard to see.",
+        "This is not a reason to stop trying. It is a reason to judge choices more gently, and to learn from broad patterns instead of copying one extreme success."
+      ],
+      "example": "Two students take the same sensible job. One company grows, the other closes. Same choice, different weather.",
+      "why": "Judging decisions by more than their result keeps you humble and calm.",
+      "takeaway": "A good decision can end badly, and the reverse.",
+      "question": "Think of a money choice you are proud of or regret. How much of the result was really up to you?",
+      "context": "Split it: my part, and luck's part.",
+      "optional": [
+        "What would you do the same way again?",
+        "Who do you judge too quickly?"
+      ],
+      "objective": "Separate the quality of a decision from its result",
+      "action": {
+        "what": "Take one past money choice and write two short lists: \"my part\" and \"not my part\".",
+        "when": "When you next have a quiet five minutes",
+        "how": "Use a small, safe example. It does not need to be painful.",
+        "why": "It loosens both pride and shame.",
+        "notice": "Which list was longer than you expected?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Name one lucky break that helped you this year.",
+        "when": "While you brush your teeth"
+      },
+      "source": "Chapter 2",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 3,
+      "stage": "Understand",
+      "principleId": "PM-P03",
+      "principle": "Enough",
+      "title": "Define what enough looks like",
+      "teaser": "A goalpost that keeps moving can never be reached.",
+      "explanation": [
+        "More feels like progress. But if what you want grows as fast as what you have, you can run for years and stay in the same place. The book calls stopping the goalpost the hardest money skill.",
+        "Comparison is what usually moves it. There is always someone with more, so a race against others has no finish line. \"Enough\" is not giving up. It is knowing when the next bit would cost you something you need."
+      ],
+      "example": "\"A safe room, good food, one trip a year and time for friends. That is my enough for now.\"",
+      "why": "Without a line of your own, other people's lives will draw it for you.",
+      "takeaway": "Decide what enough is before you get there.",
+      "question": "What would \"enough\" look like in an ordinary week of your life?",
+      "context": "Describe the week, not the number.",
+      "optional": [
+        "Who do you compare yourself with most?",
+        "What would you never risk for more?"
+      ],
+      "objective": "Name a personal sense of enough",
+      "action": {
+        "what": "Write one sentence that starts \"Enough, for me, right now, is...\" and keep it in your wallet.",
+        "when": "Before you next spend on something optional",
+        "how": "Paper is best. Read it once before you pay.",
+        "why": "A written line is harder to move.",
+        "notice": "Did it change how the purchase felt?",
+        "minutes": 4
+      },
+      "easier": {
+        "what": "Say your \"enough\" sentence to yourself once before buying something.",
+        "when": "The next time you open a shopping app or enter a shop"
+      },
+      "source": "Chapter 3",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 4,
+      "stage": "Reflect",
+      "principleId": "PM-P04",
+      "principle": "Compounding patience",
+      "title": "Small things, long time",
+      "teaser": "Patience does more than brilliance.",
+      "explanation": [
+        "Some things grow in a way our minds are bad at picturing. A little, added to itself again and again, looks like nothing for ages and then looks like magic. The book's point is that time matters more than cleverness.",
+        "This goes beyond money. Skills, trust and savings habits all build quietly. The hard part is not starting. It is not interrupting."
+      ],
+      "example": "Ten minutes of a language each day feels pointless in week two and useful in year two.",
+      "why": "Knowing that slow is normal stops you quitting in the boring middle.",
+      "takeaway": "Let time do the heavy lifting.",
+      "question": "What have you given up on just because it looked slow?",
+      "context": "Money or not. A skill counts.",
+      "optional": [
+        "What has quietly grown in your life?",
+        "What would you need to leave it alone?"
+      ],
+      "objective": "Value steady effort over time",
+      "action": {
+        "what": "Choose one small good thing and do it today with the plan of repeating it for a year.",
+        "when": "After your morning wash",
+        "how": "So small it feels silly. Mark day one somewhere visible.",
+        "why": "Long time frames begin with one ordinary day.",
+        "notice": "How does \"for a year\" change how hard you push?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Write today's date beside one thing you would like to look back on in a year.",
+        "when": "Before bed"
+      },
+      "source": "Chapter 4",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 5,
+      "stage": "Practise",
+      "principleId": "PM-P05",
+      "principle": "Staying power",
+      "title": "Getting it and keeping it",
+      "teaser": "Keeping money takes a different skill from making it.",
+      "explanation": [
+        "Getting money often asks for boldness and optimism. Keeping it asks for nearly the opposite: humility, a bit of caution, and the wish to still be standing next year.",
+        "The book puts survival first. Plans matter, but the best plans expect to go wrong in places. You can hope for a good future and still be careful about the things that might stop you reaching it."
+      ],
+      "example": "Someone hopeful about their new job still keeps a month of rent aside.",
+      "why": "Staying in the game matters more than any single win.",
+      "takeaway": "Be hopeful about the future and careful about the road.",
+      "question": "What do you already have that is worth protecting?",
+      "context": "Not only money. Think sleep, trust, time, health.",
+      "optional": [
+        "What could quietly take it away?",
+        "Where are you more confident than careful?"
+      ],
+      "objective": "Balance optimism with protecting what you have",
+      "action": {
+        "what": "Pick one thing worth protecting and do one small thing to protect it.",
+        "when": "During your next errand or admin moment",
+        "how": "Change a password, back up a file, find a lost document.",
+        "why": "Small protections prevent large setbacks.",
+        "notice": "Did it feel dull, calming, or both?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Write down one thing you would hate to lose and who could help you protect it.",
+        "when": "After your next meal"
+      },
+      "source": "Chapter 5",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 6,
+      "stage": "Practise",
+      "principleId": "PM-P06",
+      "principle": "Control over your time",
+      "title": "Money can buy your time",
+      "teaser": "The best thing it gives you is choice over your day.",
+      "explanation": [
+        "Ask what people want from money and you will hear about things. Look closer, and what lifts people most is control: doing what you like, when you like, with people you like.",
+        "Seen this way, money left unspent is not idle. It is a little freedom stored up. The freedom to wait for a better offer, to say no, or to take a slow morning."
+      ],
+      "example": "Someone turns down a better-paid role with a long commute, and has dinner at home every night.",
+      "why": "Control over your time is a steadier source of wellbeing than owning more.",
+      "takeaway": "Buy back your hours before you buy more things.",
+      "question": "When did you last feel that a day truly belonged to you?",
+      "context": "What made it possible? Who controlled the clock?",
+      "optional": [
+        "What eats your time without giving much back?",
+        "What would one free hour be for?"
+      ],
+      "objective": "Connect money with control over your time",
+      "action": {
+        "what": "Protect one hour this week that belongs to nobody but you.",
+        "when": "When you next look at your calendar",
+        "how": "Block it, name it, and tell anyone who needs to know.",
+        "why": "You practise valuing time as something you own.",
+        "notice": "What tried to take the hour away?",
+        "minutes": 4
+      },
+      "easier": {
+        "what": "Say no to one small request that would eat your evening.",
+        "when": "The next time someone asks for your time"
+      },
+      "source": "Chapter 7",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 7,
+      "stage": "Practise",
+      "principleId": "PM-P07",
+      "principle": "The car paradox",
+      "title": "Nobody is looking at you in the car",
+      "teaser": "We admire the thing and forget the owner.",
+      "explanation": [
+        "When you see someone with a beautiful car, you rarely think how impressive the driver is. You picture yourself in the seat. The book uses this to make an uncomfortable point: the admiration we hope to buy mostly never arrives.",
+        "If what you want is respect, there are more direct routes. Kindness, humility and being good company earn it far more reliably."
+      ],
+      "example": "You spend ages choosing shoes for a party. The next day nobody remembers them. They do remember that you listened.",
+      "why": "Seeing this takes the pressure off a lot of purchases.",
+      "takeaway": "People notice the thing. They remember the person.",
+      "question": "What have you bought, or wanted, partly so that others would notice?",
+      "context": "Everyone has one. Be gentle with yourself.",
+      "optional": [
+        "What did you hope they would think?",
+        "Who do you respect, and why?"
+      ],
+      "objective": "Notice when spending is about being seen",
+      "action": {
+        "what": "Give someone the respect you would like: a specific, honest compliment about who they are.",
+        "when": "When you next talk to someone you like",
+        "how": "About their character or effort, not their things.",
+        "why": "It shows where admiration really comes from.",
+        "notice": "How did they react?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Notice one expensive thing today, and whether you thought about its owner at all.",
+        "when": "The next time you are out"
+      },
+      "source": "Chapter 8",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 8,
+      "stage": "Practise",
+      "principleId": "PM-P08",
+      "principle": "Unseen wealth",
+      "title": "Wealth is what you do not see",
+      "teaser": "What is visible is spending. What is hidden is freedom.",
+      "explanation": [
+        "We judge how people are doing by what we can see: clothes, phones, trips. But all of that is money already gone. Wealth is the part that was not spent, and nobody photographs it.",
+        "This makes good examples hard to find. We can copy someone's purchases, but we cannot see their restraint. It helps to remember that the quiet person with the old phone may be the one with the options."
+      ],
+      "example": "Two flatmates earn the same. One has a new watch. The other could take three months off.",
+      "why": "When you stop reading spending as success, envy loosens its grip.",
+      "takeaway": "Not buying it leaves you with the choice.",
+      "question": "Whose life looks rich to you? What can you not see about it?",
+      "context": "Guess at the parts that would never be posted.",
+      "optional": [
+        "What do you have that nobody sees?",
+        "What would you like more of: things or options?"
+      ],
+      "objective": "Tell visible spending apart from hidden wealth",
+      "action": {
+        "what": "Skip one thing you would usually buy, and write what that money could let you choose later.",
+        "when": "The next time you are about to buy something small",
+        "how": "A snack, an add-on, an upgrade. Keep the note.",
+        "why": "It turns \"not buying\" into getting something.",
+        "notice": "Did it feel like a loss or a choice?",
+        "minutes": 2
+      },
+      "easier": {
+        "what": "Wait ten minutes before one small purchase.",
+        "when": "The next time you reach for your wallet or pay by phone"
+      },
+      "source": "Chapter 9",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 9,
+      "stage": "Practise",
+      "principleId": "PM-P09",
+      "principle": "Saving for flexibility",
+      "title": "Save without a reason",
+      "teaser": "You do not need a goal to deserve a cushion.",
+      "explanation": [
+        "We are told to save for something: a trip, a laptop, a home. The book argues that saving for nothing in particular is one of the best reasons, because the world enjoys surprises.",
+        "It also points out that savings depend less on income than on the gap between what you earn and what you feel you need. Part of that gap is ego, and that part is yours to work with."
+      ],
+      "example": "A small unnamed jar paid for a last-minute train to see a friend in hospital. No plan could have listed that.",
+      "why": "Unplanned money turns a crisis into an inconvenience.",
+      "takeaway": "Saving is buying yourself room.",
+      "question": "What would a small cushion let you worry about less?",
+      "context": "Think of a surprise from the past year.",
+      "optional": [
+        "Which of your wants is mostly about image?",
+        "What do you need less of than you thought?"
+      ],
+      "objective": "Build a habit of saving for flexibility",
+      "action": {
+        "what": "Put a small amount aside with no purpose attached. Any amount counts.",
+        "when": "The next time you receive or spend money",
+        "how": "A jar, an envelope or a separate pocket is fine. Choose an amount you will not miss.",
+        "why": "You practise the habit, not the size.",
+        "notice": "How did it feel to save it for nothing?",
+        "minutes": 3
+      },
+      "easier": {
+        "what": "Put one coin or note in a jar.",
+        "when": "When you get home and empty your pockets"
+      },
+      "source": "Chapter 10",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 10,
+      "stage": "Practise",
+      "principleId": "PM-P10",
+      "principle": "Reasonable over rational",
+      "title": "Good enough to sleep",
+      "teaser": "Choose a plan you can live with over one that looks perfect.",
+      "explanation": [
+        "On paper there is often a best answer. In life there is a person who has to carry it out, who worries at 2 am and has a family with opinions. The book prefers reasonable to strictly rational, because a reasonable plan is one you will stick to.",
+        "A useful test is whether a choice helps you sleep. That is not a technical measure, but it is an honest one."
+      ],
+      "example": "Someone keeps more cash than a spreadsheet would advise. They also sleep very well.",
+      "why": "A plan you keep beats a perfect one you abandon.",
+      "takeaway": "If it costs you your sleep, it costs too much.",
+      "question": "Which money worry visits you at night?",
+      "context": "Name it plainly. You do not have to solve it here.",
+      "optional": [
+        "What would make it one step smaller?",
+        "Where are you chasing the perfect answer?"
+      ],
+      "objective": "Prefer choices you can live with calmly",
+      "action": {
+        "what": "Take one nagging money task and do its smallest step: open the letter, check the balance, send the message.",
+        "when": "When you next sit at your desk",
+        "how": "Stop after the first step if you like.",
+        "why": "Facing it usually shrinks it.",
+        "notice": "Was it as bad as you had imagined?",
+        "minutes": 6
+      },
+      "easier": {
+        "what": "Write the worry on paper and put one possible next step beside it.",
+        "when": "An hour before bed"
+      },
+      "source": "Chapter 11",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 11,
+      "stage": "Internalise",
+      "principleId": "PM-P11",
+      "principle": "Room for error",
+      "title": "Leave room for error",
+      "teaser": "Plan on the plan not going to plan.",
+      "explanation": [
+        "A bridge is built to hold more than it needs to. Few of us give our weeks the same courtesy. We plan for everything to go right, and then call it bad luck when one thing does not.",
+        "The book describes room for error as a gap between what you expect and what you can cope with. It is not pessimism. It lets you keep going through a range of outcomes, and that is what allows you to take chances at all."
+      ],
+      "example": "Leaving for the train fifteen minutes early feels wasteful, until the day it is not.",
+      "why": "Slack is what lets you stay steady when life is not.",
+      "takeaway": "A little slack is a kind of strength.",
+      "question": "Where in your life is there no room for anything to go wrong?",
+      "context": "Money, time, energy. Pick one.",
+      "optional": [
+        "What happened the last time something slipped?",
+        "What would ten per cent more room look like?"
+      ],
+      "objective": "Add a margin of safety to a plan",
+      "action": {
+        "what": "Add slack to one plan: leave earlier, budget a bit extra, or finish a day before it is due.",
+        "when": "When you plan your next outing or task",
+        "how": "Add it quietly. Treat it as part of the plan.",
+        "why": "Margin turns surprises into details.",
+        "notice": "Did you use the extra room?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Leave ten minutes earlier than you need to, once.",
+        "when": "The next time you go out"
+      },
+      "source": "Chapter 13",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 12,
+      "stage": "Internalise",
+      "principleId": "PM-P12",
+      "principle": "You will change",
+      "title": "You will change",
+      "teaser": "Be kind to the stranger you will become.",
+      "explanation": [
+        "Looking back, we can see how much we have changed. Looking forward, we tend to assume we are finished. The book points out how often long plans are made for a person who will no longer exist.",
+        "So avoid extremes that leave no way back, and give yourself permission to change direction. Having spent years on something is not, by itself, a reason to spend more."
+      ],
+      "example": "At fifteen you wanted one career. At twenty you are studying another. Neither of you was wrong.",
+      "why": "Flexible plans survive the fact that you keep growing.",
+      "takeaway": "Leave your future self a few open doors.",
+      "question": "What did you want badly five years ago that you do not want now?",
+      "context": "What does that tell you about today's wants?",
+      "optional": [
+        "What are you holding on to because of the effort already spent?",
+        "What has stayed true throughout?"
+      ],
+      "objective": "Make plans that allow for change",
+      "action": {
+        "what": "Let go of one small thing you are only keeping because you already paid for it.",
+        "when": "When you next tidy a drawer, bag or app list",
+        "how": "A subscription, a book you will not finish, clothes that do not fit.",
+        "why": "You practise leaving past costs in the past.",
+        "notice": "What made it hard to let go?",
+        "minutes": 8
+      },
+      "easier": {
+        "what": "Write one sentence to yourself five years from now.",
+        "when": "Before you turn off the light"
+      },
+      "source": "Chapter 14",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 13,
+      "stage": "Internalise",
+      "principleId": "PM-P13",
+      "principle": "Paying the price",
+      "title": "Everything has a price",
+      "teaser": "Some prices are not printed on the label.",
+      "explanation": [
+        "Good things usually cost something besides money: uncertainty, patience, doubt, a boring afternoon. The book suggests seeing these as a fee, not a fine. A fine means you did something wrong. A fee is simply what it costs to get in.",
+        "The same thought helps with other people. They may be playing a different game, with different goals, so their choices are not instructions for you."
+      ],
+      "example": "Feeling nervous before a presentation is the ticket price for being heard.",
+      "why": "You quit less often when you expected the cost.",
+      "takeaway": "Ask what the real price is, and whether you want to pay it.",
+      "question": "What good thing in your life has a hidden price you keep resenting?",
+      "context": "Name the thing, then name its price.",
+      "optional": [
+        "Is it a fee worth paying?",
+        "Whose game have you been playing by mistake?"
+      ],
+      "objective": "See discomfort as the fee for things worth having",
+      "action": {
+        "what": "Pick one uncomfortable but worthwhile task and start it, telling yourself: \"this is the fee.\"",
+        "when": "At the start of your next work or study session",
+        "how": "Ten minutes is plenty.",
+        "why": "Naming the cost makes it easier to pay.",
+        "notice": "Did the discomfort feel different with a name?",
+        "minutes": 10
+      },
+      "easier": {
+        "what": "Name the real price of one thing you want. Write it beside the wish.",
+        "when": "When you next think \"I wish I had...\""
+      },
+      "source": "Chapters 15 and 16",
+      "type": "LIVED exercise"
+    },
+    {
+      "day": 14,
+      "stage": "Internalise",
+      "principleId": "PM-P14",
+      "principle": "Your own principles",
+      "title": "Your own money principles",
+      "teaser": "Write the rules you would like to live by.",
+      "explanation": [
+        "The book ends by admitting that there is no single right way to handle money. What suits one person would keep another awake. What helps is knowing your own reasons.",
+        "Look back over the fortnight. What is enough? What are you protecting? What do you want your time for? A short page of principles will not make choices for you. It will remind you who is choosing."
+      ],
+      "example": "\"I save a little for no reason. I do not buy to be seen. I wait a day before big things. I protect my evenings.\"",
+      "why": "Your own principles are quieter than other people's opinions, so write them down.",
+      "takeaway": "Know your reasons, and you will need fewer rules.",
+      "question": "What are your money principles? Write four or five, in your own words.",
+      "context": "Include your \"enough\", what you protect, and what you want your time for.",
+      "optional": [
+        "Which one will be tested first?",
+        "Who could you share this with?"
+      ],
+      "objective": "Write your own principles for money decisions",
+      "action": {
+        "what": "Copy your principles onto one card and keep it where you pay for things.",
+        "when": "As soon as you finish writing",
+        "how": "Beside your bank card, or as a note you can open quickly.",
+        "why": "You see your reasons at the moment you need them.",
+        "notice": "Which principle felt most like you?",
+        "minutes": 5
+      },
+      "easier": {
+        "what": "Read your principles once, out loud.",
+        "when": "As soon as you finish writing"
+      },
+      "source": "Chapters 19 and 20",
+      "type": "LIVED exercise"
+    }
+  ]
+}

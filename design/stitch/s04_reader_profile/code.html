@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIVED — Reader Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#181816',
+        'warm-paper': '#F9F7F1',
+        'soft-white': '#FFFEFA',
+        'warm-grey': '#8A867C',
+        'warm-grey-text': '#5E5C54',
+        'obsidian': '#0B1410',
+        'obsidian-surface': '#121E18',
+        'lab-mint': '#9EE6C2',
+        'forest-green': '#2E4A36',
+        'on-forest-green': '#FFFEFA',
+        'muted-sage': '#DCE5D7',
+        'on-muted-sage': '#181816',
+        'terracotta': '#B85D43',
+        'on-terracotta': '#060606',
+        'dusty-rose': '#EEDAD3',
+        'on-dusty-rose': '#181816',
+        'muted-gold': '#C9A962',
+        'on-muted-gold': '#181816',
+        'dark-olive': '#3D4528',
+        'on-dark-olive': '#FFFEFA',
+        'slate-blue': '#34495E',
+        'on-slate-blue': '#FFFEFA',
+        'pale-slate': '#DDE4EC',
+        'on-pale-slate': '#181816',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFEFA',
+        'light-surface': '#F9F7F1',
+        'light-on-surface': '#181816',
+        'light-surface-container-low': '#FFFEFA',
+        'light-on-surface-variant': '#5E5C54',
+        'light-outline': '#8A867C',
+        'light-outline-variant': '#DDD8CC',
+        'light-error': '#A62626',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'margin-col': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+        'caption': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '17px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-xl pb-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Field notes header -->
+      <header class="flex flex-col gap-gutter-xs">
+        <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">FIELD NOTES · ATOMIC HABITS</span>
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Here&#39;s what I understood</h1>
+      </header>
+
+      <!-- Sections separated by thin rules -->
+      <main class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+
+        <!-- WHY NOW -->
+        <section class="py-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">WHY NOW</span>
+            <button type="button" class="min-h-[44px] px-gutter-xs text-light-on-surface-variant underline underline-offset-4 decoration-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="caption" class="font-caption text-caption">Not quite?</span>
+            </button>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            You want evenings that feel deliberate instead of losing an hour to late-night scrolling.
+          </p>
+        </section>
+
+        <!-- SITUATIONS THAT COME UP -->
+        <section class="py-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">SITUATIONS THAT COME UP</span>
+            <button type="button" class="min-h-[44px] px-gutter-xs text-light-on-surface-variant underline underline-offset-4 decoration-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="caption" class="font-caption text-caption">Not quite?</span>
+            </button>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Morning tea at home or the hostel mess; winding down in bed with your phone nearby.
+          </p>
+        </section>
+
+        <!-- POSSIBLE PATTERNS (labelled "my guesses") -->
+        <section class="py-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">POSSIBLE PATTERNS</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-slate-blue bg-pale-slate px-gutter-xs py-gutter-xs rounded-sm">My guesses</span>
+            </div>
+            <button type="button" class="min-h-[44px] px-gutter-xs text-light-on-surface-variant underline underline-offset-4 decoration-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="caption" class="font-caption text-caption">Not quite?</span>
+            </button>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Routines hold on quiet mornings, but slip when your location or schedule shifts.
+          </p>
+        </section>
+
+        <!-- OBSTACLES -->
+        <section class="py-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">OBSTACLES</span>
+            <button type="button" class="min-h-[44px] px-gutter-xs text-light-on-surface-variant underline underline-offset-4 decoration-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="caption" class="font-caption text-caption">Not quite?</span>
+            </button>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Using your phone as an alarm pulls it onto the pillow at night.
+          </p>
+        </section>
+
+        <!-- WHERE WE'LL START -->
+        <section class="py-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-blue">WHERE WE&#39;LL START</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-variant">Days 1–3</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Small identity cues anchored to routines that travel with you, plus a 3-day calibration.
+          </p>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="flex flex-col items-center gap-gutter-xs pt-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[52px] px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded font-body transition-colors duration-state-change hover:bg-ink/90 active:bg-ink/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warm-paper">
+        <span data-design-text-token="body-md" class="font-body text-body-md">Looks right, build my path</span>
+      </button>
+
+      <!-- COMPONENT: button-tertiary -->
+      <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="min-h-[44px] px-gutter-sm py-gutter-xs text-light-on-surface-variant underline underline-offset-4 decoration-light-outline hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm">
+        <span data-design-text-token="body-md" class="font-body text-body-md">Edit</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
