@@ -2,8 +2,10 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { Lumi } from '@/components/Lumi';
+import { StreakDots } from '@/components/StreakDots';
 import { Body, Button, Caption, Choice, Heading, Label, LinkText, Row, Screen, Small, Tag, Title } from '@/components/ui';
 import { now, shortDate, today } from '@/lib/date';
+import { getMood } from '@/lib/mood';
 import { actionFor, useApp, type Status } from '@/state/store';
 import { useTheme } from '@/state/useTheme';
 import { fonts, spacing, typography } from '@/theme';
@@ -11,7 +13,7 @@ import { fonts, spacing, typography } from '@/theme';
 const CHOICES: Status[] = ['Done', 'Partly', 'Skipped'];
 
 export default function TodayScreen() {
-  const { book, records, current, isEvening } = useApp();
+  const { book, records, current, isEvening, streak, missedYesterday } = useApp();
   const theme = useTheme();
 
   if (!book) {
@@ -26,23 +28,25 @@ export default function TodayScreen() {
 
   const day = book.days[current - 1];
   const record = records[current] ?? {};
-  const action = actionFor(book, records, current);
+  const action = actionFor(book, records, current, missedYesterday);
   const hour = now().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   // Ask in the evening, or at any time if the lesson was from an earlier day.
   const reportDue = !!record.date && !record.status && (isEvening || record.date !== today());
+  const { mood, line } = getMood({ day: current, record, reportDue, missedYesterday });
   const noteDay = record.note ? current : records[current - 1]?.note ? current - 1 : null;
 
   return (
     <Screen>
-      <Row>
-        <Lumi />
-        <View>
-          <Label>{`${shortDate(today())} · Day ${current} of 14`}</Label>
-          <Caption>{book.shortTitle}</Caption>
-        </View>
-      </Row>
+      <View style={{ gap: spacing.xs }}>
+        <Label>{`${shortDate(today())} · Day ${current} of 14`}</Label>
+        <StreakDots streak={streak} />
+      </View>
       <Title style={{ fontFamily: fonts.displayItalic }}>{`${greeting}.`}</Title>
+      <Row style={{ gap: spacing.md }}>
+        <Lumi size={48} mood={mood} />
+        <Small style={{ flex: 1 }}>{line}</Small>
+      </Row>
 
       <View style={{ flexDirection: 'row', gap: spacing.md, borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.lg }}>
         <View style={{ width: 44, alignItems: 'center', gap: spacing.md }}>
@@ -97,7 +101,7 @@ export default function TodayScreen() {
           {noteDay && (
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: theme.rule, paddingTop: spacing.sm }}>
               <LinkText title="Coach’s note" onPress={() => router.push({ pathname: '/note', params: { day: noteDay } })} />
-              {action.adjusted && <Caption style={{ color: theme.accentText }}>{`Adjusted from Day ${current - 1}`}</Caption>}
+              {action.adjusted && noteDay === current - 1 && <Caption style={{ color: theme.accentText }}>{`Adjusted from Day ${noteDay}`}</Caption>}
             </View>
           )}
         </View>

@@ -28,7 +28,7 @@ export default function Note() {
         <Quote>{record.report ?? ''}</Quote>
       </Section>
 
-      <Section line margin={<Lumi label="Lumi, thinking" />}>
+      <Section line margin={<Lumi mood="Thoughtful" />}>
         <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
           <Label>What I’m noticing</Label>
           <Caption style={{ color: theme.accentText }}>My interpretation</Caption>

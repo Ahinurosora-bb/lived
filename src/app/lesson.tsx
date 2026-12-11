@@ -13,7 +13,7 @@ const STEPS = ['Learn', 'Reflect', 'Do'] as const;
 const MINUTES = ['1 min', '2 min', '1 min'];
 
 export default function Lesson() {
-  const { book, current, records, updateDay } = useApp();
+  const { book, current, records, missedYesterday, updateDay } = useApp();
   const theme = useTheme();
   const [step, setStep] = useState(0);
   const [showOptional, setShowOptional] = useState(false);
@@ -22,7 +22,7 @@ export default function Lesson() {
   const day = book.days[current - 1];
   const record = records[current] ?? {};
   const reflection = record.reflection ?? '';
-  const action = actionFor(book, records, current);
+  const action = actionFor(book, records, current, missedYesterday);
 
   const finish = () => {
     updateDay(current, { date: today(), action });
@@ -59,7 +59,7 @@ export default function Lesson() {
               <Label style={{ color: theme.accentText }}>{`Principle · ${day.principleId}`}</Label>
               <Title>{day.principle}</Title>
             </View>
-            <Lumi />
+            <Lumi mood="Curious" />
           </Row>
           {day.explanation.map((paragraph) => (
             <Body key={paragraph}>{paragraph}</Body>

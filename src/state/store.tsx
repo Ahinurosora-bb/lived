@@ -4,7 +4,8 @@ import { AppState } from 'react-native';
 
 import type { CoachOutput, PlannedAction, Status } from '@/coach/types';
 import { books, type Book } from '@/content';
-import { now, today } from '@/lib/date';
+import { addDays, now, setDayOffset, today } from '@/lib/date';
+import { getStreak } from '@/lib/streak';
 
 export type { Status };
 
@@ -25,18 +26,22 @@ export type Records = Record<number, DayRecord>;
 type Saved = {
   bookId: string | null;
   days: Record<string, Records>;
+  testDayOffset?: number; // testing only, see the Me tab
 };
 
 const KEY = 'lived-v1';
 const empty: Saved = { bookId: null, days: {} };
 
 // What the reader is asked to do on a day, after any adjustment from the day before.
-export function actionFor(book: Book, records: Records, day: number) {
+export function actionFor(book: Book, records: Records, day: number, afterMiss = false) {
   const done = records[day]?.action;
   if (done) return done;
   const changed = records[day - 1]?.note?.nextAction;
-  const { what, when, how } = book.days[day - 1].action;
-  return changed ? { ...changed, adjusted: true } : { what, when, how, adjusted: false };
+  if (changed) return { ...changed, adjusted: true };
+  const { action, easier } = book.days[day - 1];
+  // "Never miss twice": after a missed day, the next action is the smaller one.
+  if (afterMiss) return { ...easier, how: 'Keep it tiny. Beginning again is the whole goal.', adjusted: true };
+  return { what: action.what, when: action.when, how: action.how, adjusted: false };
 }
 
 function useStore() {
@@ -51,7 +56,9 @@ function useStore() {
       .then(async (raw) => {
         if (!raw) return;
         try {
-          setSaved({ ...empty, ...JSON.parse(raw) });
+          const data: Saved = { ...empty, ...JSON.parse(raw) };
+          setDayOffset(data.testDayOffset ?? 0);
+          setSaved(data);
         } catch {
           // Never throw away the reader's words: keep the unreadable copy.
           await AsyncStorage.setItem(`${KEY}-backup`, raw);
@@ -90,6 +97,17 @@ function useStore() {
   let current = 1;
   while (current < 14 && records[current]?.status && records[current]?.date !== today()) current++;
 
+  // The streak belongs to the reader, so it counts every book.
+  const allRecords = Object.values(saved.days).flatMap((days) => Object.values(days));
+  const streak = getStreak(
+    allRecords.flatMap((r) => (r.date && (r.status === 'Done' || r.status === 'Partly') ? [r.date] : [])),
+    today(),
+  );
+
+  // Something was started before, but nothing happened yesterday.
+  const dates = allRecords.flatMap((r) => (r.date ? [r.date] : []));
+  const missedYesterday = dates.length > 0 && !dates.includes(today()) && !dates.includes(addDays(today(), -1));
+
   const updateDay = (day: number, change: DayRecord) =>
     setSaved((s) => {
       if (!s.bookId) return s;
@@ -103,9 +121,16 @@ function useStore() {
     book,
     records,
     current,
+    streak,
+    missedYesterday,
     isEvening: now().getHours() >= 17,
     chooseBook: (bookId: string) => setSaved((s) => ({ ...s, bookId })),
     updateDay,
+    jumpToTomorrow: () => {
+      const testDayOffset = (saved.testDayOffset ?? 0) + 1;
+      setDayOffset(testDayOffset);
+      setSaved((s) => ({ ...s, testDayOffset }));
+    },
   };
 }
 
